@@ -333,12 +333,30 @@ ENGINE_FILES = [
     ("LIB_DEV/livecode/game_player.livecodescript", "game_player.livecodescript"),
     ("LIB_GAMES/tools/GameNotes.livecodescript", "GameNotes.livecodescript"),
 ]
+# the libraries the game player finds beside the game (Player.FindLib looks in Vibecode3D Common too, 29 Nov
+# 2026): the loading screen, the pause screen + ... > Options (LIB_SCREENS), the saved options (LIB_CONFIG).
+# From the working copies, as the engine files: Vibecode3D Common/<LIB>/<path>
+PLAYER_LIBS = ["LIB_LOADING_SCREEN/livecode/lib_loading.livecodescript",
+               "LIB_SCREENS/default/lib_screens.livecodescript",
+               "LIB_CONFIG/livecode/lib_config.livecodescript"]
 # the launcher standalone, saved by OXT-Beyond (LIB_PUBLIC/launcher/README.md)
 # 64-bit only, so OXT-Beyond writes no "Windows x86-64" folder (owner, 23 Nov: 32-bit is never coming back)
 LAUNCHER_DIR = os.path.join(PROJECTS, "LIB_PUBLIC", "launcher", "build", "Vibecode3D Library")
 # the player logs to the owner's inbox; installed, it logs to the uErrorFile the launcher sets
 PLAYER_LOG_OLD = 'GL.Projects() & "/LIB_LLMIN/LIB_DEV/GAME_PLAYER_ERRORS.txt"'
 PLAYER_LOG_NEW = 'the uErrorFile of me'
+
+
+def install_player_libs(redist, log, say=print):
+    for rel in PLAYER_LIBS:
+        src = os.path.join(PROJECTS, rel)
+        if not os.path.isfile(src):
+            say(f"  (Common: no {rel})")
+            continue
+        dst = os.path.join(redist, rel)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copy2(src, dst)
+        log.made(dst)
 
 
 def install_engine_files(dest, log, say=print):
@@ -516,6 +534,7 @@ def install(m, games=None, with_engine=True, quiet=False, include_held=False):
     # the engine the launcher plays games with (LIB_PUBLIC/launcher): Vibecode3D Common\Engine
     install_engine_files(os.path.join(redist, "Engine"), log, say)
     install_audio_files(os.path.join(redist, "Engine"), redist, log, say)
+    install_player_libs(redist, log, say)
     if with_engine and os.path.isdir(LAUNCHER_DIR):        # the exe and its Externals, beside Vibecode3D.exe
         for root, _dirs, files in os.walk(LAUNCHER_DIR):
             for fn in files:
