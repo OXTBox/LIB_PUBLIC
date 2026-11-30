@@ -70,11 +70,8 @@ of languages), running in OXT-Beyond, and it all lives at github.com/OXTBox. Tim
   revision number and a short hash, so you and your AI helper can check at a glance that you're looking
   at the same list.
 
-**In the workshop (not on GitHub yet)**
-- **VectorMap**: a day's work becomes a small neon city. One block per project, one tower per piece of
-  work, its height the work that went into it, its colour where it stands (done, in progress, waiting
-  for a look). You can fly around it, switch views and click a tower to read its story. Next: every session a city, all of them joined into one big grid of
-  passages to fly through.
+**Coming next**
+- **VectorMap**: our sessions turned into a neon city you can fly through. It gets a post of its own.
 
 **Thanks**
 - To Seth Morrow for OXT-Beyond.
