@@ -342,6 +342,7 @@ PLAYER_LIBS = ["LIB_LOADING_SCREEN/livecode/lib_loading.livecodescript",
                "LIB_SCREENS/Data/GUI/Menus/default_pause.txt",   # s1-16: the pause screen is a menu file
                "LIB_SCREENS/Data/GUI/Screen_Options/default_screen_options_page.txt",   # s1-17: the Screen page
                "LIB_SCREENS/Data/GUI/Sound_Options/default_sound_options_page.txt",     # s1-17: the Sound page
+               "LIB_SCREENS/Data/GUI/Keybind_Editor/default_keybind_editor_page.txt",   # s1-26: the Controls page
                "LIB_CONFIG/livecode/lib_config.livecodescript"]
 # the launcher standalone, saved by OXT-Beyond (LIB_PUBLIC/launcher/README.md)
 # 64-bit only, so OXT-Beyond writes no "Windows x86-64" folder (owner, 23 Nov: 32-bit is never coming back)
