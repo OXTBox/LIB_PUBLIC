@@ -343,7 +343,19 @@ PLAYER_LIBS = ["LIB_LOADING_SCREEN/livecode/lib_loading.livecodescript",
                "LIB_SCREENS/Data/GUI/Screen_Options/default_screen_options_page.txt",   # s1-17: the Screen page
                "LIB_SCREENS/Data/GUI/Sound_Options/default_sound_options_page.txt",     # s1-17: the Sound page
                "LIB_SCREENS/Data/GUI/Keybind_Editor/default_keybind_editor_page.txt",   # s1-26: the Controls page
-               "LIB_CONFIG/livecode/lib_config.livecodescript"]
+               "LIB_CONFIG/livecode/lib_config.livecodescript",
+               # a game's own keys (LIB_INPUT, owner 16 Dec 2026: CONTROLS was grey in installed copies): the library, its
+               # key names and presets, the keys window (LIB_GUI + LIB_THEME draw it), LIB_DATA where the keys are kept
+               "LIB_INPUT/livecode/lib_input.livecodescript",
+               "LIB_INPUT/Input/Default/names.txt",
+               "LIB_INPUT/Input/Default/keybind_keys.txt",
+               "LIB_INPUT/gui/input_app.gui",
+               "LIB_INPUT/gui/input_dev.gui",
+               "LIB_GUI/livecode/lib_gui.livecodescript",
+               "LIB_THEME/livecode/lib_theme.livecodescript",
+               "LIB_DATA/livecode/lib_data.livecodescript"]
+# whole folders of small text files the libraries above read (every file in them)
+PLAYER_LIB_FOLDERS = ["LIB_INPUT/Input/Default/Presets", "LIB_THEME/themes"]
 # the launcher standalone, saved by OXT-Beyond (LIB_PUBLIC/launcher/README.md)
 # 64-bit only, so OXT-Beyond writes no "Windows x86-64" folder (owner, 23 Nov: 32-bit is never coming back)
 LAUNCHER_DIR = os.path.join(PROJECTS, "LIB_PUBLIC", "launcher", "build", "Vibecode3D Library")
@@ -353,7 +365,14 @@ PLAYER_LOG_NEW = 'the uErrorFile of me'
 
 
 def install_player_libs(redist, log, say=print):
-    for rel in PLAYER_LIBS:
+    rels = list(PLAYER_LIBS)
+    for folder in PLAYER_LIB_FOLDERS:
+        src_dir = os.path.join(PROJECTS, folder)
+        if os.path.isdir(src_dir):
+            rels += [folder + "/" + n for n in sorted(os.listdir(src_dir)) if os.path.isfile(os.path.join(src_dir, n))]
+        else:
+            say(f"  (Common: no {folder})")
+    for rel in rels:
         src = os.path.join(PROJECTS, rel)
         if not os.path.isfile(src):
             say(f"  (Common: no {rel})")
@@ -577,6 +596,19 @@ def install(m, games=None, with_engine=True, quiet=False, include_held=False):
         with open(os.path.join(folder, script), "wb") as f:
             f.write(blob)
         log.made(os.path.join(folder, script))
+        # the game's own keys (LIB_INPUT actions file) beside its script: CONTROLS and its page need it (16 Dec 2026)
+        keys = script[:-len(".livecodescript")] + ".input.txt"
+        try:
+            if g["key"] in HOMES:
+                kblob = git("show", f"{HOMES[g['key']][1]}:{HOMES[g['key']][2]}{keys}", binary=True,
+                            cwd=os.path.join(PROJECTS, HOMES[g["key"]][0]))
+            else:
+                kblob = git("show", f"{ref_from}:{REPO_PREFIX}{keys}", binary=True)
+            with open(os.path.join(folder, keys), "wb") as f:
+                f.write(kblob)
+            log.made(os.path.join(folder, keys))
+        except subprocess.CalledProcessError:
+            pass                                    # most games have none
         if g["key"] in HOMES:
             repo, href, sub, datas = HOMES[g["key"]]
             for d in datas:
