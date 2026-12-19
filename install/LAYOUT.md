@@ -115,6 +115,9 @@ holds files it didn't install, without asking). The installer now installs the p
 
 ## 6. Questions for the owner
 
+- (decided 19 Dec) The rule: `Documents/My Games/Vibecode3D/...` for what the program keeps by itself (user and player settings, a
+  game's state, logs, temporary files: no file requester, or not what the app is for). `Documents/Vibecode3D/Data/Games/<Game>/` for what
+  can go to another computer, or be collected and merged with an earlier install: the user's drawing scripts, games saved as another.
 - (decided 18 Nov) Saves: `Documents\My Games\<Game>\`, the standard; game edits in
   `Documents\Vibecode3D\Data\Games\levels` etc. Until the release pass everything stays local
   to the app/project. `V:\Users\Public` is the generic test-install account on the VIBE drive.
