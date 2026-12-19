@@ -36,7 +36,7 @@ appid	key	name	kind	branch	ref	betas	data
 1300	ProbeVsCone	Probe Vs Cone	game	public	main		
 1310	PromptAndGlazeMaze	Prompt And Glaze Maze	game	public	main		
 1320	RampRider	Ramp Rider	game	public	main		
-1330	RockField	Rock Field	game	public	main		
+1330	RockField	Rock Field	game	public	main		RockField
 1340	ShaftDescent	Shaft Descent	game	public	main		
 1350	Simple_Test1	Simple Test1	tool	public	main		
 1360	Simple_Test2	Simple Test2	tool	public	main		
