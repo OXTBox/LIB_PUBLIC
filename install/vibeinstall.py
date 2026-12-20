@@ -343,6 +343,16 @@ PLAYER_LIBS = ["LIB_LOADING_SCREEN/livecode/lib_loading.livecodescript",
                "LIB_SCREENS/default/lib_screens.livecodescript",
                "LIB_SCREENS/default/script_errors.txt",          # s1-14: a menu script's mistakes in words
                "LIB_SCREENS/Data/GUI/Menus/default_pause.txt",   # s1-16: the pause screen is a menu file
+               # s1-18: the ready-made screens a menu can open
+               "LIB_SCREENS/Data/GUI/Menus/default_game_over.txt",
+               "LIB_SCREENS/Data/GUI/Menus/default_levels.txt",
+               "LIB_SCREENS/Data/GUI/Menus/default_characters.txt",
+               "LIB_SCREENS/Data/GUI/Menus/default_difficulty.txt",
+               "LIB_SCREENS/Data/GUI/Menus/default_load_game.txt",
+               "LIB_SCREENS/Data/GUI/Menus/default_save_game.txt",
+               "LIB_SCREENS/Data/GUI/Menus/default_high_scores.txt",
+               "LIB_SCREENS/Data/GUI/Menus/default_how_to_play.txt",
+               "LIB_SCREENS/Data/GUI/Menus/default_credits.txt",
                "LIB_SCREENS/Data/GUI/Screen_Options/default_screen_options_page.txt",   # s1-17: the Screen page
                "LIB_EDITOR/entity_editor/entity_editor.livecodescript",                 # ef-01: EFFECTS opens it beside the game
                "LIB_SCREENS/Data/GUI/Sound_Options/default_sound_options_page.txt",     # s1-17: the Sound page
