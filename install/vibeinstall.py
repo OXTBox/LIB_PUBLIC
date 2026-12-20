@@ -165,7 +165,10 @@ TOOLS = {"Simple_Test1", "Simple_Test2", "Ig3dEditor", "Face", "demo"}
 COMMON_LIBS = [("LIB_BIT", "main", "livecode"), ("LIB_MAP", "main", "livecode"),
                ("LIB_MOCAP", "main", "library"), ("LIB_MOCAP", "main", "livecode"),
                ("LIB_GENERICA", "main", "sets"), ("LIB_MCP", "main", "assets")]
-DATA_DIRS = {"Antack": ["Antack"], "BatDuel": ["BatDuel"], "RockField": ["RockField"], "Thrmnlra": ["Thrmnlra"], "uDead": ["uDead"],
+DATA_DIRS = {"Antack": ["Antack"], "BatDuel": ["BatDuel"], "RockField": ["RockField"],
+             "CityShield": ["CityShield"], "CrossTraffic": ["CrossTraffic"], "DeepDive": ["DeepDive"], "LongWorm": ["LongWorm"], "SkyRaiders": ["SkyRaiders"],
+             "SoftLanding": ["SoftLanding"], "StackDown": ["StackDown"], "VineRun": ["VineRun"], "WallBreaker": ["WallBreaker"],
+             "Thrmnlra": ["Thrmnlra"], "uDead": ["uDead"],
              "VectorToss": ["VectorToss", "Animations"], "PhotonBall": ["PhotonBall", "Animations"]}
 REFS = ["main"]      # every branch was merged on 16 Nov (owner: merge everything): all games are on main
 # still betas (the Library's Betas list) until the owner promotes them. 18 Nov 2026 the owner
