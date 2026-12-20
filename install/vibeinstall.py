@@ -348,6 +348,7 @@ PLAYER_LIBS = ["LIB_LOADING_SCREEN/livecode/lib_loading.livecodescript",
                "LIB_SCREENS/Data/GUI/Sound_Options/default_sound_options_page.txt",     # s1-17: the Sound page
                "LIB_SCREENS/Data/GUI/Keybind_Editor/default_keybind_editor_page.txt",   # s1-26: the Controls page
                "LIB_CONFIG/livecode/lib_config.livecodescript",
+               "LIB_FONT/Data/Scripts/GUI/Text/letters.txt",     # fo-03: the line letters of the games, menus and the Sequencer
                # a game's own keys (LIB_INPUT, owner 16 Dec 2026: CONTROLS was grey in installed copies): the library, its
                # key names and presets, the keys window (LIB_GUI + LIB_THEME draw it), LIB_DATA where the keys are kept
                "LIB_INPUT/livecode/lib_input.livecodescript",
