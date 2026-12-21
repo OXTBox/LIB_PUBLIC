@@ -353,6 +353,7 @@ PLAYER_LIBS = ["LIB_LOADING_SCREEN/livecode/lib_loading.livecodescript",
                "LIB_SCREENS/Data/GUI/Menus/default_high_scores.txt",
                "LIB_SCREENS/Data/GUI/Menus/default_how_to_play.txt",
                "LIB_SCREENS/Data/GUI/Menus/default_credits.txt",
+               "LIB_SCREENS/Data/GUI/Menus/uDead_pause.txt",     # s1-25: uDead's own pause screen (its robot run's lists)
                "LIB_SCREENS/Data/GUI/Screen_Options/default_screen_options_page.txt",   # s1-17: the Screen page
                "LIB_EDITOR/entity_editor/entity_editor.livecodescript",                 # ef-01: EFFECTS opens it beside the game
                "LIB_SCREENS/Data/GUI/Sound_Options/default_sound_options_page.txt",     # s1-17: the Sound page
