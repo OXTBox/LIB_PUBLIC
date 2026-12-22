@@ -13,8 +13,12 @@ Maker can now measure it: **Effects > Mouse lag test...** (tube s1-33).
   every 20 ms: a mouse move waits as long), and the clicks.
 
 ## The first runs
-With no game under the menu the owner felt the first lag at 600 flakes and 300 sparkles, "too awful" at 1000 and 500, where
-messages began to wait 5 ms and more. A real menu never has that many, so the snow and sparkles stay as they are.
+The owner felt no lag at all. His clicks in those runs were made by accident or to finish the test, not as marks, so the
+"first lag" and "too awful" levels in the files mean nothing. What the files do show: with no game under the menu a message
+waited under half a millisecond on average up to about 700 flakes and 350 sparkles, and a few milliseconds past 900 and 450.
+A real menu has far fewer, so the snow and sparkles stay as they are.
+
+(Corrected 22 Dec: the first version of this post read his clicks as the levels where he felt lag.)
 
 ## Changed
 LIB_SCREENS: the Maker's Effects menu, `Screens.EffectMostSet` (the most a line may ask for, for a while), test t124 (both xTalk
