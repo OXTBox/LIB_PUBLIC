@@ -6,8 +6,8 @@ Step 4 of the first-beta plan (TOP GOALS tg-04), in raylib-xtalk and its Python 
 - **The default font** (ticket 0038): `xt3d_GetFontDefault()` made a new handle at every call, so a script asking once a frame filled
   the table. Now it is one handle, always the same. It survives `xt3d_UnloadFont` and closing and opening the window.
 - **Waiting with no window** (0041): `xt3d_WaitTime` before a window was open never came back, and the IDE froze. It returns at once.
-- **Text drawn into a picture** (0084, new): this closed the whole IDE when the font's file was missing, when the text was empty, or
-  when its size was 0. A font without letters is now raylib's default font; empty text draws nothing.
+- **Text drawn into a picture** (0084, new): this closed the whole IDE when the font's file was missing, or when the text's
+  size was 0 or tiny. A font without letters is now raylib's default font; text that small draws nothing.
 
 Each was seen to fail with the old DLL and to pass with the new one. The 0.1.0 download still has the old one: 0.2 is next.
 
