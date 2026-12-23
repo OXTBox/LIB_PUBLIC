@@ -5,6 +5,7 @@ engine for xTalk, has now been opened, tried and judged by a person.
 
 ## How it was done
 - First a hidden check of all 227: script errors, warnings, speed, whether the picture moves, and how near it is to raylib's own picture.
+  The check of the play mode itself now stays hidden too (ticket 0087).
 - Then twelve play sessions, mostly of about 20. `play_python_examples.bat` (LIB_BAT) says what you should see and which keys to try, opens the example
   and writes down your word: Enter for good, or a remark.
 - They run by Windows' own Python, from a folder that `tools/windows_copy.py` makes, with raylib and numpy inside it.
