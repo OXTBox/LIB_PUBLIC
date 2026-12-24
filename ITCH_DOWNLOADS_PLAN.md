@@ -1,16 +1,16 @@
 # Two downloads for itch.io: the plan (it-01)
 
-23 December 2026, Claude (Opus). A plan only: nothing is built yet. "Untested" means just that.
+23 December 2026, Claude (Opus). The plan as first written; section 7 has the owner's answers, which come before anything above them.
 
 **Who for:** the xTalk community and curious people who never visit GitHub. Unzip, double-click one program, play; then open any script and read it.
 
 ## 1. What is in each zip
 
-| | Vibecode3D 0.9 (early access) | raylib-xtalk (games and examples) |
+| | Vibecode3D 0.9 (early access) | raylib-xtalk-games 0.2.1 |
 |---|---|---|
-| The one program | `Vibecode3D.exe` | `raylib-xtalk.exe` |
-| Plays | all our games, betas marked "beta" | the same games drawn by raylib (xRay), and the 227 raylib examples |
-| Tools in its list | the Vibecode3D editor, Menu Screen Maker, BitEditor, Energy Editor, Face Studio, Comfy Games (Make a new one needs Python) | the examples browser, the games bench |
+| The one program | `Vibecode3D.exe` | `raylib-xtalk-games.exe` |
+| Plays | all our games, betas marked "beta" | the same games, drawn by raylib (xRay) or by Vibecode3D |
+| Tools in its list | the Vibecode3D editor, Menu Screen Maker, BitEditor, Energy Editor, Face Studio, Comfy Games (Make a new one needs Python) | the same tools |
 | To read and change | every game script, library and stack file | the same, plus the extension (`.lce`, `.lcb`, DLL) for your own IDE |
 | Needs | Windows 64-bit | the same, and the Microsoft Visual C++ runtime (most PCs have it) |
 
@@ -74,10 +74,12 @@ To change on the way:
 | tg-18 Game Player kit | yes: the parts are in both zips, but "how to make it yours" is still to write |
 | tg-16 screenshots | yes: the itch.io pages need pictures you picked |
 
-## 7. Your three answers
+## 7. The owner's answers (23 December)
 
-1. **The front window:** a plain list with the keys and a Play button (like the Library), or the arcade-style GAMES list? *Suggested: the plain list, since it also has to
-   hold the tools. The GAMES list's pictures exist only on your PC.*
-2. **raylib's own example pictures, models and sounds:** they are not ours, and each has its own licence. *Suggested: leave them out and say where to get them; the examples
-   that need them run with parts missing.*
-3. **The second zip's name:** GitHub already has `raylib-xtalk-0.2.1-win64.zip` (extension and examples, no games). *Suggested: `raylib-xtalk-games-0.2.1.zip`, so nobody mixes them up.*
+1. **The front window is our Game Browser**, opened by a launcher script. It leads to the games and the tools and starts them from there.
+2. **raylib's examples stay out**, ours too: they have their own page, https://xaction.itch.io/raylib-xtalk (linked in START_HERE).
+   The second zip has only the games, and those of our tools that work with the extension.
+3. **`raylib-xtalk-games-0.2.1.zip`**, on an itch.io page of its own, with links to the others.
+4. **The AI port:** the user can turn it on and change its number. He wants to see what content can be made entirely from these programs.
+
+How it was built: `itch/` (launcher.livecodescript, make_itch.py, sweep.py, the START_HERE texts), LIB_DEV (game_browser, browser_tools.txt, FOR_AI.md).
