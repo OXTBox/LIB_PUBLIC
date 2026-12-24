@@ -1,0 +1,30 @@
+Energy Editor 0.9 (early access): make lightning, fire, plasma and sound out of lines
+Windows, 64-bit. Nothing to install.
+
+START
+1. Unzip everything first: right-click the zip, Extract All, then open the new folder.
+2. Double-click @EXE@.
+   Windows may warn you, because the program is not signed: More info, then Run anyway.
+3. Pick a power on the left (or press 1 to 9). Space fires it. Hold Space for beams, and to charge balls.
+   Click on the stage to fire at that spot. H shows all the keys.
+
+MAKE YOUR OWN
+A power is an element (its look) doing a form (its shape and motion). Choose both at the top right, then move the sliders.
+M changes the numbers a little by chance. Save keeps the power in Documents\Data\Emitters\Powers, as a small text file.
+
+PLAY
+The DUEL button opens SPELL SPLAT, a duel fought with these powers.
+
+LOOK INSIDE
+projects\LIB_EMITTERS\powers                                    the powers, one small text file each
+projects\LIB_EMITTERS\energy_editor.livecodescript              the editor
+projects\LIB_EMITTERS\livecode\lib_emitters.livecodescript      the library that draws the powers: use it in your own xTalk programs
+@NAME@.livecodescript, beside the program, is what the program runs when it starts.
+Change any of them in Notepad, save, and start the program again. The language is xTalk, from the HyperCard family.
+
+GOOD TO KNOW
+Your own powers stay in your Documents folder. To remove everything else, delete this folder.
+Tell us what looks right and what looks wrong:  https://github.com/OXTBox/LIB_EMITTERS/issues
+Our other downloads:  https://xaction.itch.io
+
+Free software under the GPL, version 3 (LICENSE.txt). The scripts here are the source. Who else had a hand in it: CREDITS.txt

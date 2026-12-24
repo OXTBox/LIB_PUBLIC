@@ -1,0 +1,5 @@
+CREDITS
+
+Made by xAction with AI models. https://github.com/OXTBox
+The program is built on the LiveCode Community engine (GPL 3), of the HyperCard family. Its source: https://github.com/livecode/livecode
+Each project's own folder has its LICENSE and says more.
