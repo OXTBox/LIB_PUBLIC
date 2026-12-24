@@ -12,6 +12,12 @@ MAKE YOUR OWN
 A power is an element (its look) doing a form (its shape and motion). Choose both at the top right, then move the sliders.
 M changes the numbers a little by chance. Save keeps the power in Documents\Data\Emitters\Powers, as a small text file.
 
+TYPE IT, OR LET AN AI DO IT
+F4 opens the console (View > Console): type Power. and press Tab for the calls, Return runs the line.
+Help > AI port lets an AI on this computer use the editor. It is off until you turn it on. While it is on, a program that has the
+password can run any script with your rights, so turn it off when you are done. The password is a small file in C:\LIB_MCP, a folder
+the port makes on your PC. Windows may ask about network access, sometimes behind other windows.
+
 PLAY
 The DUEL button opens SPELL SPLAT, a duel fought with these powers.
 
@@ -23,7 +29,8 @@ projects\LIB_EMITTERS\livecode\lib_emitters.livecodescript      the library that
 Change any of them in Notepad, save, and start the program again. The language is xTalk, from the HyperCard family.
 
 GOOD TO KNOW
-Your own powers stay in your Documents folder. To remove everything else, delete this folder.
+Your own powers stay in your Documents folder. To remove everything else, delete this folder
+(and C:\LIB_MCP, if you ever turned the AI port on).
 Tell us what looks right and what looks wrong:  https://github.com/OXTBox/LIB_EMITTERS/issues
 Our other downloads:  https://xaction.itch.io
 
