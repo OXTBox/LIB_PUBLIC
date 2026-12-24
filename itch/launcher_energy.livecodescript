@@ -37,7 +37,8 @@ end Kit.Go
 -- the program was built without the window behind "ask": take ours (projects/ask_dialog.livecodescript)
 command Kit.AskWindow pProjects
    if there is a stack "Ask Dialog" then exit Kit.AskWindow
-   if there is a file (pProjects & "/ask_dialog.livecodescript") then get the long id of stack (pProjects & "/ask_dialog.livecodescript")
+   if there is not a file (pProjects & "/ask_dialog.livecodescript") then exit Kit.AskWindow
+   set the visible of stack (pProjects & "/ask_dialog.livecodescript") to true      -- loaded, not opened; hidden (as it starts here), "ask" would not wait for it
 end Kit.AskWindow
 
 -- on a small screen: move the window to the left and up until it fits
