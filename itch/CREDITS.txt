@@ -1,7 +1,7 @@
 CREDITS
 
 Made by xAction with AI models. https://github.com/OXTBox
-The program is built on the LiveCode Community engine (GPL 3), of the HyperCard family. Its source: https://github.com/livecode/livecode
+The program runs on OXT-Beyond's engine, which comes from the LiveCode Community engine (GPL 3), of the HyperCard family. LiveCode Community's source: https://github.com/livecode/livecode
 raylib, by Ramon Santamaria and contributors (zlib licence): https://www.raylib.com
 Motion clips: Animazoo; Harold Lloyd's from the film "Safety Last!" (1923); the iGame3D team, 2008.
 The raycaster is in memory of Scott McDonald.
