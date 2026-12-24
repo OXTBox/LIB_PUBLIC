@@ -85,7 +85,8 @@ def main():
     exe = ed["name"] + ".exe"
     root = Path(a.out) / ed["zip"]
     if root.exists():
-        shutil.rmtree(root)
+        for f in root.iterdir():      # the folder itself may be open in Explorer; a file in use stops the build
+            shutil.rmtree(f) if f.is_dir() else f.unlink()
     keep = {**KEEP, **(BENCH_KEEP if a.edition == "raylib" else {})}
     leaks, count = [], 0
 
