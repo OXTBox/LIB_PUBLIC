@@ -8,6 +8,7 @@ script "@NAME@_Launcher_Script"
 ##   @EXE@ <this file> play  <Game>       the game in its own window
 ##   @EXE@ <this file> bench <Game>       the game drawn by raylib (raylib-xtalk only)
 ##   @EXE@ <this file> tool  <stack file> a tool, its path from the projects folder
+##   @EXE@ <this file> comfy <game file>  a game Comfy Games made
 ##   a number after that: the AI port that copy listens on (only while the user has the AI port on)
 ######################################################################################
 
@@ -49,7 +50,14 @@ command Kit.Go
             put Kit.Bench(tName) into tWhy
             break
          case "tool"
-            put Kit.Tool(tName) into tWhy
+            if tName contains "ComfyGames" then
+               put Kit.Comfy(empty) into tWhy
+            else
+               put Kit.Tool(tName) into tWhy
+            end if
+            break
+         case "comfy"
+            put Kit.Comfy(tName) into tWhy
             break
          default
             put Kit.Browser() into tWhy
@@ -124,6 +132,22 @@ function Kit.Tool pPath
    return empty
 end Kit.Tool
 
+-- Comfy Games, or one of its games (pGame: the game's file); its script read from the text file beside it
+function Kit.Comfy pGame
+   local tFile
+   put pGame into gVibeKit["game"]
+   put gVibeKit["projects"] & "/LIB_COMFY/Player/ComfyGames" into tFile
+   lock messages
+   go invisible stack (tFile & ".livecode")
+   unlock messages
+   set the script of stack "ComfyGames" to Kit.Text(gVibeKit["projects"] & "/LIB_COMFY/Player/comfy_games.livecodescript")
+   if the result is not empty then return "comfy_games.livecodescript does not compile:" && the result
+   if pGame is empty then show stack "ComfyGames"
+   put "ComfyGames" into gVibeKit["window"]
+   dispatch "CG.Start" to stack "ComfyGames"
+   return empty
+end Kit.Comfy
+
 command Kit.Port pPort, pStack
    start using stack (gVibeKit["projects"] & "/LIB_MCP/livecode/lib_mcp.livecodescript")
    DevServer.Start pPort, pStack
@@ -133,5 +157,6 @@ function Kit.Text pFile
    local tText
    put textDecode(URL ("binfile:" & pFile), "UTF-8") into tText
    replace numToChar(13) & numToChar(10) with return in tText
+   if line 1 of tText begins with "script " then put empty into line 1 of tText   -- a stack file's own first line
    return tText
 end Kit.Text
