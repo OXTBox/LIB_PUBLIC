@@ -20,7 +20,8 @@ EDITIONS = {
     "vibecode3d": dict(name="Vibecode3D", zip="Vibecode3D-0.9", bench="false"),
     "raylib": dict(name="raylib-xtalk-games", zip="raylib-xtalk-games-0.2.1", bench="true"),
     "energy": dict(name="Energy_Editor", zip="Energy_Editor-0.9", bench="false", launcher="launcher_energy.livecodescript", credits="CREDITS_energy.txt",
-                   keep={"LIB_EMITTERS": [""], "LIB_POWERBAR": [""], "LIB_DATA": ["livecode/", "LICENSE", "README.md"]}, drop=r"(^|/)(PLAN|NEXT)\.md$"),
+                   keep={"LIB_EMITTERS": [""], "LIB_POWERBAR": [""], "LIB_DATA": ["livecode/", "LICENSE", "README.md"],
+                         "LIB_ig3d": ["livecode/lib_console.", "livecode/lib_suggest.", "LICENSE"], "LIB_MCP": ["livecode/", "python/", "LICENSE", "README.md"]}, drop=r"(^|/)(PLAN|NEXT)\.md$"),
 }
 # project: the parts that go in ("" = all of it)
 KEEP = {
