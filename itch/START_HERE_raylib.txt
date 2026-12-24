@@ -1,0 +1,32 @@
+@NAME@ 0.2.1: our games drawn by raylib, from xTalk
+Windows, 64-bit. Needs the Microsoft Visual C++ runtime, which most PCs have: https://aka.ms/vs/17/release/vc_redist.x64.exe
+
+PLAY
+1. Unzip everything first: right-click the zip, Extract All, then open the new folder.
+2. Double-click @EXE@.
+   Windows may warn you, because the program is not signed: More info, then Run anyway.
+3. In the Game Browser, click a game to read its keys. Double-click to play it.
+   The two boxes at the top choose who draws it: xt3d (raylib) or Vibecode3d (our own line drawing, all in script). Tick both to compare.
+   Escape pauses.
+4. Under the games are the tools: menus, maps, powers, faces.
+
+LOOK INSIDE
+Every game is one text file in   projects\LIB_GAMES\Vibecode3D_Games
+Open one in Notepad, change something, save it, play it again. The same file plays with both.
+What turns a game into raylib drawing: projects\xt3D_Raylib_Livecode_Bridge\testbench
+The language is xTalk, from the HyperCard family.
+
+RAYLIB IN YOUR OWN SCRIPTS
+The extension is in   projects\xt3D_Raylib_Livecode_Bridge\extension   (the .lce file: Tools > Extension Manager > + in your xTalk IDE).
+The extension with raylib's own 227 examples in xTalk has its own page:  https://xaction.itch.io/raylib-xtalk
+
+LET AN AI WORK HERE (off until you turn it on)
+The last line of the Game Browser's list is the AI port. Turned on, an AI on your computer can write a game, start it, look at it
+and read its errors. Click the line and read what it says before you turn it on.
+
+GOOD TO KNOW
+Your settings and saved levels go to your Documents folder. To remove everything else, delete this folder.
+Press F2 in a game to write a note about it; the note is kept in Documents\Data\Games.
+More of our things:  https://xaction.itch.io    Everything, as we work on it:  https://github.com/OXTBox
+
+Free software under the GPL, version 3 (LICENSE.txt); raylib itself: the zlib licence. Who else had a hand in it: CREDITS.txt

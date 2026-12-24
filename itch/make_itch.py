@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""make_itch.py: build the two itch.io downloads (plan: ../ITCH_DOWNLOADS_PLAN.md).
+
+    python3 -I make_itch.py vibecode3d|raylib [--out FOLDER] [--ref BRANCH]
+
+Every file comes out of git (git archive), never from the working folders: main (master for the bridge), or --ref where a
+project has that branch. Files named in KEEP / DROP; the owner's own folder address is swapped for one of the same length
+that does not exist (same length: it also stands inside stack files). Stops when a file still names the owner's PC.
+The program is LIB_DEV's Script_Launcher.exe, renamed; raylib's extension comes from the published raylib-xtalk zip.
+"""
+import argparse, io, os, re, shutil, subprocess, sys, tarfile, zipfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+P = HERE.parent.parent
+BRIDGE = "xt3D_Raylib_Livecode_Bridge"
+SL = P / "LIB_DEV/Script_Launcher/Windows x86-64"
+RAYLIB_ZIP = P / BRIDGE / "dist/raylib-xtalk-0.2.1-win64.zip"
+EDITIONS = {
+    "vibecode3d": dict(name="Vibecode3D", zip="Vibecode3D-0.9", bench="false"),
+    "raylib": dict(name="raylib-xtalk-games", zip="raylib-xtalk-games-0.2.1", bench="true"),
+}
+# project: the parts that go in ("" = all of it)
+KEEP = {
+    "LIB_GAMES": [""], "LIB_SCREENS": [""], "LIB_AUDIO": [""], "LIB_BIT": [""], "LIB_CONFIG": [""], "LIB_DATA": [""],
+    "LIB_EMITTERS": [""], "LIB_FACE": [""], "LIB_FONT": [""], "LIB_INPUT": [""], "LIB_LOADING_SCREEN": [""], "LIB_MAP": [""],
+    "LIB_MENU": [""], "LIB_POWERBAR": [""], "LIB_RAYCAST": [""], "LIB_THEME": [""], "LIB_UNICODE": [""], "LIB_GENERICA": [""],
+    "LIB_SFX": ["kit/", "livecode/", "LICENSE", "README.md"], "LIB_USERS": ["livecode/", "LICENSE"], "LIB_ig3d": ["livecode/", "ENGINE_CONTRACT.md", "LICENSE"],
+    "LIB_COMFY": [""], "LIB_EDITOR": ["examples/", "maps/", "entity_editor/", "livecode/", "LICENSE", "README.md"],
+    "LIB_GIF": ["tags/", "LICENSE"],
+    "LIB_MOCAP": ["livecode/", "library/", "LICENSE", "README.md"],
+    "LIB_MCP": ["livecode/", "assets/", "python/", "LICENSE", "README.md"],
+    "LIB_DEV": ["livecode/game_", "livecode/GAME_Browser.livecode", "livecode/browser_tools.txt", "livecode/FOR_AI.md", "VectorMap/", "LICENSE"],
+    "Vibecode3D": ["livecode/VIBECODE3D_LIB_MCP_11_11_2026_742PM.livecode", "livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript",
+                   "LiveCode_Claude_Kit/", "LIB_MCP_attach.livecodescript", "LICENSE", "README.md"],
+    BRIDGE: ["testbench/vibe_engine_xt3d.livecodescript", "LICENSE"],
+}
+BENCH_KEEP = {BRIDGE: ["testbench/", "LICENSE", "README.md"], "LIB_SHADERS": [""]}
+DROP = re.compile(r"(^|/)(tests?|__pycache__|\.git[a-z]*|screens|\.claude|input|Archive|Previous_Handoffs)(/|$)|\.(exe|gif|mp4|lnk|bat)$|"
+                  r"iGame3D_XT|igame3D_2008|HANDOFF|(^|/)CLAUDE\.md$|Simple_Test|uDead_CullTest|Vibecode3D_Play_demo|:Zone", re.I)
+# the motion clips our games use, and no others (the owner, 16 Nov)
+CLIPS = {"Animazoo_Jumping_-_Hopping", "Animazoo_Running_-_Jog", "Animazoo_gangster_walk", "Animazoo_hands_on_hips", "Animazoo_talking_gesturing",
+         "Animazoo_walking_waving", "Harold_Lloyd_Safety_Last_1923", "iGame3D_reachhigh", "iGame3D_throwtoss1", "iGame3D_underHandThrow", "proc_walk"}
+OWN = re.compile(rb"(//|\\\\)(wsl\$|wsl\.localhost)([/\\])Ubuntu([/\\])home([/\\])igame3d", re.I)
+HOME = re.compile(rb"/home/igame3d", re.I)
+LEAK = re.compile(rb"igame3d(?!_?(xt|XT|2008|_|\.| |3d))[/\\]projects|home[/\\]igame3d|igame3d[a-z]{4}\b|@gmail|FOR (OWNER|BILL)", re.I)
+
+
+def same_length(m, start=b"C:/none"):
+    t = m.group(0)
+    sep = b"\\" if t.startswith(b"\\") else b"/"
+    return (b"C:" + sep + b"no_such_folder_" + b"_" * 99)[:len(t)]
+
+
+def clean(data, is_stack):
+    data = OWN.sub(same_length, data)
+    data = HOME.sub(lambda m: b"/no_such_dir_"[:len(m.group(0))].ljust(len(m.group(0)), b"_"), data)
+    if not is_stack:
+        data = re.sub(rb"FOR (OWNER|BILL) ?\| ?", b"", data)
+        data = re.sub(rb"FOR (OWNER|BILL)\b", b"FOR YOU", data)
+    return data
+
+
+def files_of(repo, ref):
+    git = ["git", "-C", str(P / repo)]
+    names = subprocess.run(git + ["branch", "--format=%(refname:short)"], capture_output=True, text=True, check=True).stdout.split()
+    use = ref if ref in names else ("master" if repo == BRIDGE else "main")
+    raw = subprocess.run(git + ["archive", use], capture_output=True, check=True).stdout
+    with tarfile.open(fileobj=io.BytesIO(raw)) as tar:
+        for m in tar:
+            if m.isfile():
+                yield m.name, tar.extractfile(m).read()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("edition", choices=EDITIONS)
+    ap.add_argument("--out", default=str(HERE / "dist"))
+    ap.add_argument("--ref", default="")
+    a = ap.parse_args()
+    ed = EDITIONS[a.edition]
+    exe = ed["name"] + ".exe"
+    root = Path(a.out) / ed["zip"]
+    if root.exists():
+        shutil.rmtree(root)
+    keep = {**KEEP, **(BENCH_KEEP if a.edition == "raylib" else {})}
+    leaks, count = [], 0
+
+    def put(rel, data):
+        nonlocal count
+        dst = root / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_bytes(data)
+        count += 1
+        if not rel.endswith((".exe", ".dll")):
+            for m in LEAK.finditer(data):
+                leaks.append("%s: %s" % (rel, data[max(0, m.start() - 30):m.end() + 30]))
+
+    for repo, parts in keep.items():
+        for name, data in files_of(repo, a.ref):
+            if DROP.search(name) or not any(name.startswith(x) for x in parts):
+                continue
+            if repo == "LIB_MOCAP" and name.startswith("library/") and name.count("/") > 1 and name.split("/")[1] not in CLIPS:
+                continue
+            put("projects/%s/%s" % (repo, name), clean(data, name.endswith((".livecode", ".oxtstack", ".rev"))))
+    if a.edition == "raylib":
+        z = zipfile.ZipFile(RAYLIB_ZIP)
+        for n in z.namelist():
+            short = n.split("/", 1)[1]
+            if short.startswith("LICENSE_"):
+                put("projects/%s/%s" % (BRIDGE, short), z.read(n))
+            if short.endswith(".lce"):
+                put("projects/%s/extension/%s" % (BRIDGE, short.split("/")[-1]), z.read(n))
+                lce = zipfile.ZipFile(io.BytesIO(z.read(n)))
+                for i in lce.namelist():
+                    if not i.endswith("/"):
+                        put("projects/%s/extension/%s" % (BRIDGE, i), lce.read(i))
+    shutil.copyfile(SL / "Script_Launcher.exe", root / exe)
+    for f in SL.rglob("*"):
+        if f.is_file() and f.suffix != ".exe":
+            put(str(f.relative_to(SL)), f.read_bytes())
+
+    def text(src):
+        t = (HERE / src).read_text(encoding="utf-8")
+        return t.replace("@NAME@", ed["name"]).replace("@EXE@", exe).replace("@BENCH@", ed["bench"]).encode()
+    put(ed["name"] + ".livecodescript", text("launcher.livecodescript"))
+    for src, dst in (("START_HERE_%s.txt" % a.edition, "START_HERE.txt"), ("CREDITS.txt", "CREDITS.txt")):
+        put(dst, text(src).replace(b"\n", b"\r\n"))
+    put("LICENSE.txt", (P / "LIB_DEV/LICENSE").read_bytes())
+    if leaks:
+        print("STOP: these still name the owner's PC:\n" + "\n".join(leaks[:60]), "\n", len(leaks))
+        return 1
+    out = root.parent / (root.name + ".zip")
+    out.unlink(missing_ok=True)
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for f in sorted(root.rglob("*")):
+            if f.is_file():
+                z.write(f, "%s/%s" % (root.name, f.relative_to(root)))
+    print("%s: %d files, %.1f MB, zip %.1f MB" % (out, count, sum(f.stat().st_size for f in root.rglob("*") if f.is_file()) / 1e6, out.stat().st_size / 1e6))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

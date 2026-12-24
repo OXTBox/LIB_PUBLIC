@@ -1,0 +1,32 @@
+@NAME@ 0.9 (early access): games you can open up
+Windows, 64-bit. Nothing to install.
+
+PLAY
+1. Unzip everything first: right-click the zip, Extract All, then open the new folder.
+2. Double-click @EXE@.
+   Windows may warn you, because the program is not signed: More info, then Run anyway.
+3. In the Game Browser, click a game to read its keys. Double-click to play it.
+   Escape pauses. The ... at the top right of a game has its options and Quit.
+4. Under the games are the tools: menus, maps, powers, faces.
+
+LOOK INSIDE
+Every game is one text file in   projects\LIB_GAMES\Vibecode3D_Games
+Open one in Notepad, change something, save it, play it again.
+Copy one under a new name (Vibecode3D_Play_MyGame.livecodescript), press Refresh in the Game Browser: it is in the list.
+How to write one: projects\Vibecode3D\LiveCode_Claude_Kit\kit\docs\game-cards.md
+@NAME@.livecodescript, beside the program, is what the program runs when it starts.
+The language is xTalk, from the HyperCard family. The files that end in .livecode are stacks: to open those yourself you
+need an xTalk IDE, such as OXT-Beyond.
+
+LET AN AI WORK HERE (off until you turn it on)
+The last line of the Game Browser's list is the AI port. Turned on, an AI on your computer can write a game, start it, look at it
+and read its errors. Click the line and read what it says before you turn it on.
+
+GOOD TO KNOW
+Your settings and saved levels go to your Documents folder. To remove everything else, delete this folder.
+Press F2 in a game to write a note about it; the note is kept in Documents\Data\Games.
+A few things need more than is in here: Comfy Games' "Make a new one" needs Python 3.
+The same games drawn by raylib, and raylib for your own xTalk scripts:  https://xaction.itch.io
+Everything, as we work on it:  https://github.com/OXTBox
+
+Free software under the GPL, version 3 (LICENSE.txt). The scripts here are the source. Who else had a hand in it: CREDITS.txt
