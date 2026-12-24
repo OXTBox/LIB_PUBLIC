@@ -61,7 +61,7 @@ command Kit.Go
       answer "@NAME@ could not open" && tName & ":" & return & tWhy
       quit
    end if
-   if tPort is an integer then Kit.Port tPort, the short name of the topStack
+   if tPort is an integer then Kit.Port tPort, gVibeKit["window"]
 end Kit.Go
 
 -- the Game Browser's window, with its script read from the text file beside it
@@ -97,6 +97,7 @@ end Kit.Browser
 
 function Kit.Play pName
    start using stack (gVibeKit["projects"] & "/LIB_DEV/livecode/game_launch.livecodescript")
+   put "Play" && pName into gVibeKit["window"]
    return GL.Open(gVibeKit["projects"], pName, true)
 end Kit.Play
 
@@ -106,9 +107,10 @@ function Kit.Bench pName
    put tDir & "/extension" into gXt3dFolder
    put true into gXbNoServer
    go stack (tDir & "/testbench/xt3d_testBench_lib_mcp.livecodescript")
+   put the short name of the topStack into gVibeKit["window"]
    wait 500 milliseconds with messages      -- raylib's view is up
-   dispatch "xbListGames" to the topStack
-   if pName is not empty then dispatch "xbPlayGame" to the topStack with pName
+   dispatch "xbListGames" to stack gVibeKit["window"]
+   if pName is not empty then dispatch "xbPlayGame" to stack gVibeKit["window"] with pName
    return empty
 end Kit.Bench
 
@@ -117,6 +119,7 @@ function Kit.Tool pPath
    put gVibeKit["projects"] & "/" & pPath into tFile
    if there is not a file tFile then return "not found:" && tFile
    go stack tFile
+   put the short name of the topStack into gVibeKit["window"]
    return empty
 end Kit.Tool
 
