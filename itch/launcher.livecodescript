@@ -119,7 +119,8 @@ function Kit.Tool pPath
    put gVibeKit["projects"] & "/" & pPath into tFile
    if there is not a file tFile then return "not found:" && tFile
    go stack tFile
-   put the short name of the topStack into gVibeKit["window"]
+   put the short name of stack tFile into gVibeKit["window"]
+   show stack gVibeKit["window"]
    return empty
 end Kit.Tool
 

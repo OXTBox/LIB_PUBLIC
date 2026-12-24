@@ -35,11 +35,21 @@ def ask(port, route, body=None):
     return subprocess.run(cmd, capture_output=True, text=True, errors="replace").stdout.strip().replace("\r", "")
 
 
+def owner(port):
+    """the Windows process listening on a port of ours"""
+    for l in subprocess.run(["netstat.exe", "-ano", "-p", "tcp"], capture_output=True, text=True, errors="replace").stdout.splitlines():
+        w = l.split()
+        if len(w) == 5 and w[3] == "LISTENING" and w[1].endswith(":%d" % port):
+            return w[4]
+    return ""
+
+
 def one(job):
     name, port = job
     t0 = time.time()
     p = subprocess.Popen([str(exe), win(front).replace("/", "\\"), a.mode, name, str(port)], cwd=F, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
+        time.sleep(2)
         while time.time() - t0 < 30 and not ask(port, "/ping").startswith("OK"):
             time.sleep(0.4)
         if time.time() - t0 >= 30:
@@ -51,11 +61,17 @@ def one(job):
         seen = ask(port, "/eval?in=server", 'the openStacks & "|" & (field "info" of stack "xt3dTestBenchLibMCP")' if a.mode == "bench" else "the openStacks")
         return name, "ok" if said.startswith("OK") else "SNAP: " + said, " ".join(seen.split())[:200]
     finally:
-        ask(port, "/run?in=server", 'send "quit" to me in 50 milliseconds')
+        t1 = time.time()
+        said = ask(port, "/run?in=server", 'send "quit" to me in 50 milliseconds')
         try:
-            p.wait(5)
+            p.wait(6)
         except subprocess.TimeoutExpired:
-            p.kill()      # only the copy started here
+            # killing p here would only end WSL's side of it and leave the Windows program running
+            pid = owner(port)
+            print("   %s: still there %.0f s after quit (answer [%s]); ending process %s" % (name, time.time() - t1, said, pid), flush=True)
+            if pid:
+                subprocess.run(["taskkill.exe", "/F", "/PID", pid], capture_output=True)
+        Path("/mnt/c/LIB_MCP/devtoken_%d.txt" % port).unlink(missing_ok=True)
 
 
 err = Path("/mnt/c/LIB_MCP/livecode_errors.txt"); size = err.stat().st_size if err.exists() else 0
