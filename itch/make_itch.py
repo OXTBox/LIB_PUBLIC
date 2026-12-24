@@ -134,6 +134,7 @@ def main():
     put(ed["name"] + ".livecodescript", text(ed.get("launcher", "launcher.livecodescript")))
     for src, dst in (("START_HERE_%s.txt" % a.edition, "START_HERE.txt"), (ed.get("credits", "CREDITS.txt"), "CREDITS.txt")):
         put(dst, text(src).replace(b"\n", b"\r\n"))
+    put("projects/ask_dialog.livecodescript", (HERE / "ask_dialog.livecodescript").read_bytes())
     put("LICENSE.txt", (P / "LIB_DEV/LICENSE").read_bytes())
     if leaks:
         print("STOP: these still name the owner's PC:\n" + "\n".join(leaks[:60]), "\n", len(leaks))

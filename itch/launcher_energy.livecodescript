@@ -23,6 +23,7 @@ command Kit.Go
       answer "The projects folder is not beside this program." & return & "Unzip everything first (right-click the zip, Extract All), then start it from the new folder."
       quit
    end if
+   Kit.AskWindow tRoot & "/projects"
    try
       go stack tFile
    catch tErr
@@ -32,6 +33,12 @@ command Kit.Go
    Kit.Fit
    show stack kEditor      -- a script opened from this program starts hidden, and the program ends when no window is left to see
 end Kit.Go
+
+-- the program was built without the window behind "ask": take ours (projects/ask_dialog.livecodescript)
+command Kit.AskWindow pProjects
+   if there is a stack "Ask Dialog" then exit Kit.AskWindow
+   if there is a file (pProjects & "/ask_dialog.livecodescript") then get the long id of stack (pProjects & "/ask_dialog.livecodescript")
+end Kit.AskWindow
 
 -- on a small screen: move the window to the left and up until it fits
 command Kit.Fit

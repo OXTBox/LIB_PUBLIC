@@ -34,6 +34,7 @@ command Kit.Go
       answer "The projects folder is not beside this program." & return & "Unzip everything first (right-click the zip, Extract All), then start it from the new folder."
       quit
    end if
+   Kit.AskWindow gVibeKit["projects"]
    try
       put $2 into tWhat
       put $3 into tName
@@ -71,6 +72,12 @@ command Kit.Go
    end if
    if tPort is an integer then Kit.Port tPort, gVibeKit["window"]
 end Kit.Go
+
+-- the program was built without the window behind "ask": take ours (projects/ask_dialog.livecodescript)
+command Kit.AskWindow pProjects
+   if there is a stack "Ask Dialog" then exit Kit.AskWindow
+   if there is a file (pProjects & "/ask_dialog.livecodescript") then get the long id of stack (pProjects & "/ask_dialog.livecodescript")
+end Kit.AskWindow
 
 -- the Game Browser's window, with its script read from the text file beside it
 function Kit.Browser
