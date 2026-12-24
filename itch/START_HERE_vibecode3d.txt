@@ -21,6 +21,8 @@ need an xTalk IDE, such as OXT-Beyond.
 LET AN AI WORK HERE (off until you turn it on)
 The last line of the Game Browser's list is the AI port. Turned on, an AI on your computer can write a game, start it, look at it
 and read its errors. Click the line and read what it says before you turn it on.
+The first time, Windows may ask whether to allow network access. The AI port is only for programs on your own computer, so you can
+say no (Cancel). The question can hide behind other windows: if a game seems stuck, look for it there.
 
 GOOD TO KNOW
 Your settings and saved levels go to your Documents folder. To remove everything else, delete this folder.
