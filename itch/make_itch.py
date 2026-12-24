@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""make_itch.py: build the two itch.io downloads (plan: ../ITCH_DOWNLOADS_PLAN.md).
+"""make_itch.py: build the itch.io downloads (plan: ../ITCH_DOWNLOADS_PLAN.md).
 
-    python3 -I make_itch.py vibecode3d|raylib [--out FOLDER] [--ref BRANCH]
+    python3 -I make_itch.py vibecode3d|raylib|energy [--out FOLDER] [--ref BRANCH]
 
 Every file comes out of git (git archive), never from the working folders: main (master for the bridge), or --ref where a
 project has that branch. Files named in KEEP / DROP; the owner's own folder address is swapped for one of the same length
@@ -19,6 +19,8 @@ RAYLIB_ZIP = P / BRIDGE / "dist/raylib-xtalk-0.2.1-win64.zip"
 EDITIONS = {
     "vibecode3d": dict(name="Vibecode3D", zip="Vibecode3D-0.9", bench="false"),
     "raylib": dict(name="raylib-xtalk-games", zip="raylib-xtalk-games-0.2.1", bench="true"),
+    "energy": dict(name="Energy_Editor", zip="Energy_Editor-0.9", bench="false", launcher="launcher_energy.livecodescript", credits="CREDITS_energy.txt",
+                   keep={"LIB_EMITTERS": [""], "LIB_POWERBAR": [""], "LIB_DATA": ["livecode/", "LICENSE", "README.md"]}, drop=r"(^|/)(PLAN|NEXT)\.md$"),
 }
 # project: the parts that go in ("" = all of it)
 KEEP = {
@@ -87,7 +89,7 @@ def main():
     if root.exists():
         for f in root.iterdir():      # the folder itself may be open in Explorer; a file in use stops the build
             shutil.rmtree(f) if f.is_dir() else f.unlink()
-    keep = {**KEEP, **(BENCH_KEEP if a.edition == "raylib" else {})}
+    keep = ed.get("keep") or {**KEEP, **(BENCH_KEEP if a.edition == "raylib" else {})}
     leaks, count = [], 0
 
     def put(rel, data):
@@ -103,6 +105,8 @@ def main():
     for repo, parts in keep.items():
         for name, data in files_of(repo, a.ref):
             if DROP.search(name) or not any(name.startswith(x) for x in parts):
+                continue
+            if ed.get("drop") and re.search(ed["drop"], name):
                 continue
             if repo == "LIB_MOCAP" and name.startswith("library/") and name.count("/") > 1 and name.split("/")[1] not in CLIPS:
                 continue
@@ -127,9 +131,10 @@ def main():
     def text(src):
         t = (HERE / src).read_text(encoding="utf-8")
         return t.replace("@NAME@", ed["name"]).replace("@EXE@", exe).replace("@BENCH@", ed["bench"]).encode()
-    put(ed["name"] + ".livecodescript", text("launcher.livecodescript"))
-    for src, dst in (("START_HERE_%s.txt" % a.edition, "START_HERE.txt"), ("CREDITS.txt", "CREDITS.txt")):
+    put(ed["name"] + ".livecodescript", text(ed.get("launcher", "launcher.livecodescript")))
+    for src, dst in (("START_HERE_%s.txt" % a.edition, "START_HERE.txt"), (ed.get("credits", "CREDITS.txt"), "CREDITS.txt")):
         put(dst, text(src).replace(b"\n", b"\r\n"))
+    put("projects/ask_dialog.livecodescript", (HERE / "ask_dialog.livecodescript").read_bytes())
     put("LICENSE.txt", (P / "LIB_DEV/LICENSE").read_bytes())
     if leaks:
         print("STOP: these still name the owner's PC:\n" + "\n".join(leaks[:60]), "\n", len(leaks))
