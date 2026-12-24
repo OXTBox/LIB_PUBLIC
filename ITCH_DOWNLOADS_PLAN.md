@@ -43,6 +43,8 @@ To change on the way:
 - the raylib bench loads its extension from `C:\xt3d`: it must load it from the zip's own folder;
 - the bench and the Vibecode3D program open a port for AI tools: off unless the person turns it on;
 - started from inside the zip: say "Extract all first".
+- in-game notes (F2): check they land in the person's Documents, since our inbox folder is not in the zip;
+- the Vibecode3D editor stack is the one of 11 November; the games run on the newer engine file. Say so beside it.
 
 ## 4. START_HERE.txt (draft)
 
