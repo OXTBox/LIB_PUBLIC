@@ -2,7 +2,7 @@ script "@NAME@_Launcher_Script"
 ######################################################################################
 ## @NAME@: the launcher script. @EXE@ opens this file, because it has the same name and sits beside it.
 ## Change anything here or in the projects folder and start @EXE@ again: nothing has to be built.
-## It opens projects/LIB_EMITTERS/energy_editor.livecodescript, and ends the program when that window is closed.
+## It opens projects/LIB_EMITTERS/energy_editor.livecodescript, and the program ends when that window is closed.
 ######################################################################################
 
 constant kEditor = "energy_editor"
@@ -30,7 +30,7 @@ command Kit.Go
       quit
    end try
    Kit.Fit
-   send "Kit.Watch" to me in 1 second
+   show stack kEditor      -- a script opened from this program starts hidden, and the program ends when no window is left to see
 end Kit.Go
 
 -- on a small screen: move the window to the left and up until it fits
@@ -43,9 +43,3 @@ command Kit.Fit
    set the left of stack kEditor to max(item 1 of tScreen, the left of stack kEditor - tDX)
    set the top of stack kEditor to max(item 2 of tScreen, the top of stack kEditor - tDY)
 end Kit.Fit
-
--- this script's own window stays hidden: without this the program would go on unseen
-command Kit.Watch
-   if kEditor is not among the lines of the openStacks then quit
-   send "Kit.Watch" to me in 1 second
-end Kit.Watch

@@ -20,7 +20,7 @@ EDITIONS = {
     "vibecode3d": dict(name="Vibecode3D", zip="Vibecode3D-0.9", bench="false"),
     "raylib": dict(name="raylib-xtalk-games", zip="raylib-xtalk-games-0.2.1", bench="true"),
     "energy": dict(name="Energy_Editor", zip="Energy_Editor-0.9", bench="false", launcher="launcher_energy.livecodescript", credits="CREDITS_energy.txt",
-                   keep={"LIB_EMITTERS": [""], "LIB_POWERBAR": [""], "LIB_DATA": ["livecode/", "LICENSE", "README.md"]}),
+                   keep={"LIB_EMITTERS": [""], "LIB_POWERBAR": [""], "LIB_DATA": ["livecode/", "LICENSE", "README.md"]}, drop=r"(^|/)(PLAN|NEXT)\.md$"),
 }
 # project: the parts that go in ("" = all of it)
 KEEP = {
@@ -105,6 +105,8 @@ def main():
     for repo, parts in keep.items():
         for name, data in files_of(repo, a.ref):
             if DROP.search(name) or not any(name.startswith(x) for x in parts):
+                continue
+            if ed.get("drop") and re.search(ed["drop"], name):
                 continue
             if repo == "LIB_MOCAP" and name.startswith("library/") and name.count("/") > 1 and name.split("/")[1] not in CLIPS:
                 continue
