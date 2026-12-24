@@ -31,7 +31,7 @@ KEEP = {
     "LIB_MOCAP": ["livecode/", "library/", "LICENSE", "README.md"],
     "LIB_MCP": ["livecode/", "assets/", "python/", "LICENSE", "README.md"],
     "LIB_DEV": ["livecode/game_", "livecode/GAME_Browser.livecode", "livecode/browser_tools.txt", "livecode/FOR_AI.md", "VectorMap/", "LICENSE"],
-    "Vibecode3D": ["livecode/VIBECODE3D_LIB_MCP_11_11_2026_742PM.livecode", "livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript",
+    "Vibecode3D": ["livecode/VIBECODE3D_LIB_MCP_11_11_2026_647PM.livecodescript",
                    "LiveCode_Claude_Kit/", "LIB_MCP_attach.livecodescript", "LICENSE", "README.md"],
     BRIDGE: ["testbench/vibe_engine_xt3d.livecodescript", "LICENSE"],
 }
