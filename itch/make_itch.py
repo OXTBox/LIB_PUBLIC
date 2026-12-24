@@ -37,7 +37,7 @@ KEEP = {
 }
 BENCH_KEEP = {BRIDGE: ["testbench/", "LICENSE", "README.md"], "LIB_SHADERS": [""]}
 DROP = re.compile(r"(^|/)(tests?|__pycache__|\.git[a-z]*|screens|\.claude|input|Archive|Previous_Handoffs)(/|$)|\.(exe|gif|mp4|lnk|bat)$|"
-                  r"iGame3D_XT|igame3D_2008|HANDOFF|(^|/)CLAUDE\.md$|Simple_Test|uDead_CullTest|Vibecode3D_Play_demo|:Zone", re.I)
+                  r"iGame3D_XT|igame3D_2008|HANDOFF|(^|/)CLAUDE\.md$|Simple_Test|_Launcher\.livecode$|uDead_CullTest|Vibecode3D_Play_demo|:Zone", re.I)
 # the motion clips our games use, and no others (the owner, 16 Nov)
 CLIPS = {"Animazoo_Jumping_-_Hopping", "Animazoo_Running_-_Jog", "Animazoo_gangster_walk", "Animazoo_hands_on_hips", "Animazoo_talking_gesturing",
          "Animazoo_walking_waving", "Harold_Lloyd_Safety_Last_1923", "iGame3D_reachhigh", "iGame3D_throwtoss1", "iGame3D_underHandThrow", "proc_walk"}
@@ -55,7 +55,10 @@ def same_length(m, start=b"C:/none"):
 def clean(data, is_stack):
     data = OWN.sub(same_length, data)
     data = HOME.sub(lambda m: b"/no_such_dir_"[:len(m.group(0))].ljust(len(m.group(0)), b"_"), data)
-    if not is_stack:
+    if is_stack:      # the same length, or the stack file breaks
+        data = data.replace(b"FOR OWNER | ", b"Vibecode3D: ").replace(b"FOR BILL ", b"FOR YOU: ")
+    else:
+        data = re.sub(rb'"FOR (OWNER|BILL) ?\|" *&& *', b"", data)
         data = re.sub(rb"FOR (OWNER|BILL) ?\| ?", b"", data)
         data = re.sub(rb"FOR (OWNER|BILL)\b", b"FOR YOU", data)
     return data

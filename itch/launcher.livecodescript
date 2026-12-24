@@ -74,7 +74,13 @@ function Kit.Browser
    set the script of stack "GAME_Browser" to Kit.Text(tFolder & "game_browser.livecodescript")
    if the result is not empty then return "game_browser.livecodescript does not compile:" && the result
    set the title of stack "GAME_Browser" to "@NAME@ | double-click a game to play it, right-click for more"
-   if there is a button "TellClaude" of stack "GAME_Browser" then hide button "TellClaude" of stack "GAME_Browser"
+   set the defaultStack to "GAME_Browser"
+   -- "Tell Claude" is for the makers' own copy: here the button jumps to the tools, under the games
+   set the script of button "TellClaude" to "on mouseUp" & return & "   GB.ToTools" & return & "end mouseUp"
+   set the label of button "TellClaude" to "Tools"
+   set the width of stack "GAME_Browser" to 542
+   set the rect of field "LLMNote" to 190, 2, 536, 197
+   set the rect of field "Feedback" to 190, 220, 536, 502
    if there is a button "xt3dCheck" of stack "GAME_Browser" then
       set the visible of button "xt3dCheck" of stack "GAME_Browser" to gVibeKit["bench"]
       set the hilite of button "xt3dCheck" of stack "GAME_Browser" to gVibeKit["bench"]
