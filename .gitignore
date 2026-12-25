@@ -9,3 +9,6 @@ __pycache__/
 *.jpg
 *.zip
 screens/Vibecode3D_xt3d_November_18_2026/
+
+# the built program (16 MB)
+itch/program/build/

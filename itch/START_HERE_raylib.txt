@@ -22,7 +22,8 @@ The extension with raylib's own 227 examples in xTalk has its own page:  https:/
 
 LET AN AI WORK HERE (off until you turn it on)
 The last line of the Game Browser's list is the AI port. Turned on, an AI on your computer can write a game, start it, look at it
-and read its errors. Click the line and read what it says before you turn it on.
+and read its errors. While it is on, a program that has the password can run any script with your rights: read, change and
+delete files. So turn it off when you are done. The password is a small file in C:\LIB_MCP, a folder the port makes on your PC.
 The first time, Windows may ask whether to allow network access. The AI port is only for programs on your own computer, so you can
 say no (Cancel). The question can hide behind other windows: if a game seems stuck, look for it there.
 

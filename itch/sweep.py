@@ -4,14 +4,15 @@ how it is, take a picture of its own window, quit it.
 
     python3 -I sweep.py FOLDER play|bench|tool [--jobs 6] [--only A,B]     (FOLDER on a Windows drive, /mnt/v/...)
 
-One line each in FOLDER/../sweep_<mode>/results.tsv. Set the owner's Documents game folders aside first: the games write there."""
+One line each in FOLDER/../sweep_<mode>/results.tsv. Set the owner's Documents game folders aside first: the games write there. The program opens the
+port only where the user has the AI port on: Documents/My Games/Vibecode3D/Config/ai_port.txt must say on<tab>true for the sweep."""
 import argparse, concurrent.futures as cf, itertools, os, re, subprocess, time
 from pathlib import Path
 
 ap = argparse.ArgumentParser()
 ap.add_argument("folder"); ap.add_argument("mode"); ap.add_argument("--jobs", type=int, default=6); ap.add_argument("--only", default="")
 a = ap.parse_args()
-F = Path(a.folder); exe = next(F.glob("*.exe")); front = F / (exe.stem + ".livecodescript")
+F = Path(a.folder); exe = next(F.glob("*.exe"))
 out = F.parent / ("sweep_%s_%s" % (exe.stem, a.mode)); out.mkdir(exist_ok=True)
 win = lambda p: re.sub(r"^/mnt/(\w)/", lambda m: m.group(1).upper() + ":/", str(p))
 if a.mode == "tool":
@@ -47,7 +48,7 @@ def owner(port):
 def one(job):
     name, port = job
     t0 = time.time()
-    p = subprocess.Popen([str(exe), win(front).replace("/", "\\"), a.mode, name, str(port)], cwd=F, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    p = subprocess.Popen([str(exe), a.mode, name, str(port)], cwd=F, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         time.sleep(2)
         while time.time() - t0 < 30 and not ask(port, "/ping").startswith("OK"):

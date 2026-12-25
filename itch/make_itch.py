@@ -6,7 +6,8 @@
 Every file comes out of git (git archive), never from the working folders: main (master for the bridge), or --ref where a
 project has that branch. Files named in KEEP / DROP; the owner's own folder address is swapped for one of the same length
 that does not exist (same length: it also stands inside stack files). Stops when a file still names the owner's PC.
-The program is LIB_DEV's Script_Launcher.exe, renamed; raylib's extension comes from the published raylib-xtalk zip.
+The program is our own Itch_Program.exe (program/README.md) under each download's name: it opens our one script and no file
+it is given. raylib's extension comes from the published raylib-xtalk zip.
 """
 import argparse, io, os, re, shutil, subprocess, sys, tarfile, zipfile
 from pathlib import Path
@@ -14,7 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 P = HERE.parent.parent
 BRIDGE = "xt3D_Raylib_Livecode_Bridge"
-SL = P / "LIB_DEV/Script_Launcher/Windows x86-64"
+PROGRAM = HERE / "program/build/Itch_Program.exe"      # not in git: program/README.md says how to build it
 RAYLIB_ZIP = P / BRIDGE / "dist/raylib-xtalk-0.2.1-win64.zip"
 EDITIONS = {
     "vibecode3d": dict(name="Vibecode3D", zip="Vibecode3D-0.9", bench="false"),
@@ -28,6 +29,7 @@ KEEP = {
     "LIB_GAMES": [""], "LIB_SCREENS": [""], "LIB_AUDIO": [""], "LIB_BIT": [""], "LIB_CONFIG": [""], "LIB_DATA": [""],
     "LIB_EMITTERS": [""], "LIB_FACE": [""], "LIB_FONT": [""], "LIB_INPUT": [""], "LIB_LOADING_SCREEN": [""], "LIB_MAP": [""],
     "LIB_MENU": [""], "LIB_POWERBAR": [""], "LIB_RAYCAST": [""], "LIB_THEME": [""], "LIB_UNICODE": [""], "LIB_GENERICA": [""],
+    "LIB_HELP": [""],
     "LIB_SFX": ["kit/", "livecode/", "LICENSE", "README.md"], "LIB_USERS": ["livecode/", "LICENSE"], "LIB_ig3d": ["livecode/", "ENGINE_CONTRACT.md", "LICENSE"],
     "LIB_COMFY": [""], "LIB_EDITOR": ["examples/", "maps/", "entity_editor/", "livecode/", "LICENSE", "README.md"],
     "LIB_GIF": ["tags/", "LICENSE"],
@@ -84,6 +86,8 @@ def main():
     ap.add_argument("--out", default=str(HERE / "dist"))
     ap.add_argument("--ref", default="")
     a = ap.parse_args()
+    if not PROGRAM.exists():
+        sys.exit("STOP: no %s (see program/README.md)" % PROGRAM)
     ed = EDITIONS[a.edition]
     exe = ed["name"] + ".exe"
     root = Path(a.out) / ed["zip"]
@@ -124,10 +128,7 @@ def main():
                 for i in lce.namelist():
                     if not i.endswith("/"):
                         put("projects/%s/extension/%s" % (BRIDGE, i), lce.read(i))
-    shutil.copyfile(SL / "Script_Launcher.exe", root / exe)
-    for f in SL.rglob("*"):
-        if f.is_file() and f.suffix != ".exe":
-            put(str(f.relative_to(SL)), f.read_bytes())
+    shutil.copyfile(PROGRAM, root / exe)
 
     def text(src):
         t = (HERE / src).read_text(encoding="utf-8")
