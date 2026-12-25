@@ -17,9 +17,9 @@ def one(folder,exe,args,how='close'):
     try: return p.wait(10)
     except subprocess.TimeoutExpired:
         subprocess.run(['taskkill.exe','/F','/PID',q],capture_output=True); p.wait(); return 'STAYED ['+w+']'
-V,E,Y=[max(x.name for x in R.glob(n+'-*') if x.is_dir()) for n in ('Vibecode3D','Energy_Editor','raylib-xtalk-games')]      # the newest of each
+V,E,Y,X=[max(x.name for x in R.glob(n+'-*') if x.is_dir()) for n in ('Vibecode3D','Energy_Editor','raylib-xtalk-games','raylib-xtalk-examples')]      # the newest of each
 alone=R/'attack_try/alone'; alone.mkdir(exist_ok=True); shutil.copy(R/V/'Vibecode3D.exe',alone/'Vibecode3D.exe')
 import concurrent.futures as cf
 print('message, Enter:',one(V,'Vibecode3D.exe',['play','../x'],'key'),' alone, Enter:',one('attack_try/alone','Vibecode3D.exe',[],'key'),flush=True)
-for f,x,a in ((V,'Vibecode3D.exe',[]),(V,'Vibecode3D.exe',['play','Canyon']),(V,'Vibecode3D.exe',['comfy','ComfyPhoton1']),(V,'Vibecode3D.exe',['tool','LIB_BIT/editor/BitEditor.livecode']),(E,'Energy_Editor.exe',[]),(Y,'raylib-xtalk-games.exe',['bench','Canyon'])):
+for f,x,a in ((V,'Vibecode3D.exe',[]),(V,'Vibecode3D.exe',['play','Canyon']),(V,'Vibecode3D.exe',['comfy','ComfyPhoton1']),(V,'Vibecode3D.exe',['tool','LIB_BIT/editor/BitEditor.livecode']),(E,'Energy_Editor.exe',[]),(Y,'raylib-xtalk-games.exe',['bench','Canyon']),(X,'raylib-xtalk-examples.exe',[])):
     print(x,*a,[one(f,x,a) for _ in range(10)],flush=True)

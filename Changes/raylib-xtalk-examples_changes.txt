@@ -1,0 +1,13 @@
+RAYLIB-XTALK-EXAMPLES: what changed, newest first
+The first "Version" line below is the version of this download. The raylib extension inside has a number of its own: raylib-xtalk 0.2.1.
+
+Version 0.2.2   25 December 2026
+  - The examples start on every Windows PC: the program now uses the raylib extension in its own folder. Before, it looked for it
+    in a folder that only the authors' PC has.
+  - The program is at the top of the folder, named raylib-xtalk-examples.exe. It opens only this list of examples, and says so if a file
+    is dropped on it.
+  - This list of changes.
+
+Version 0.2.1   23 December 2026
+  - The first upload to itch.io (raylib-xtalk-0.2.1-win64.zip): the raylib-xtalk 0.2.1 release, a program to start the examples without an IDE
+    (examples_xt/ExamplesBrowser_Launcher.exe), and the files of raylib's own examples.
