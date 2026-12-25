@@ -1,15 +1,16 @@
 script "@NAME@_Launcher_Script"
 ######################################################################################
-## @NAME@: the launcher script. @EXE@ opens this file, because it has the same name and sits beside it.
+## @NAME@: the launcher script. @EXE@ opens this file, beside it, and no other.
 ## Change anything here or in the projects folder and start @EXE@ again: nothing has to be built.
 ##
 ##   @EXE@                                the Game Browser: every game, the tools, the AI port
 ## The browser starts everything else as a second copy of the same program:
-##   @EXE@ <this file> play  <Game>       the game in its own window
-##   @EXE@ <this file> bench <Game>       the game drawn by raylib (raylib-xtalk only)
-##   @EXE@ <this file> tool  <stack file> a tool, its path from the projects folder
-##   @EXE@ <this file> comfy <game file>  a game Comfy Games made
+##   @EXE@ play  <Game>       a game of the browser's list, in its own window
+##   @EXE@ bench <Game>       the game drawn by raylib (raylib-xtalk only)
+##   @EXE@ tool  <stack file> a tool named in browser_tools.txt, its path from the projects folder
+##   @EXE@ comfy <Game>       a game of Comfy Games' list
 ##   a number after that: the AI port that copy listens on (only while the user has the AI port on)
+## Only what is in those lists is opened (Kit.Allowed); the program takes no files.
 ######################################################################################
 
 global gVibeKit, gXt3dFolder, gXbNoServer
@@ -35,13 +36,16 @@ command Kit.Go
       quit
    end if
    Kit.AskWindow gVibeKit["projects"]
-   try
-      put $2 into tWhat
-      put $3 into tName
-      put $4 into tPort
-   catch tErr
-   end try
-   replace quote with empty in tName
+   -- the program has checked their form
+   put gVibeKit["what"] into tWhat
+   put gVibeKit["who"] into tName
+   put gVibeKit["port"] into tPort
+   start using stack (gVibeKit["projects"] & "/LIB_DEV/livecode/game_launch.livecodescript")
+   if tWhat is not empty and not Kit.Allowed(tWhat, tName) then
+      answer "@NAME@ has no" && tWhat && quote & tName & quote & "." & return & "Start it by itself and choose from its list."
+      quit
+      exit Kit.Go
+   end if
    try
       switch tWhat
          case "play"
@@ -70,8 +74,35 @@ command Kit.Go
       answer "@NAME@ could not open" && tName & ":" & return & tWhy
       quit
    end if
-   if tPort is an integer then Kit.Port tPort, gVibeKit["window"]
+   -- never on the word of a command line alone
+   if tPort is an integer and Kit.PortWanted() then Kit.Port tPort, gVibeKit["window"]
 end Kit.Go
+
+-- is it in the list the user sees? (a comfy game: Kit.Comfy looks, when its list is there)
+function Kit.Allowed pWhat, pName
+   local tLine
+   if pName is empty then return false
+   if pWhat is "comfy" then return true
+   set the itemDelimiter to tab
+   if pWhat is "tool" then
+      repeat for each line tLine in Kit.Text(gVibeKit["projects"] & "/LIB_DEV/livecode/browser_tools.txt")
+         if char 1 of tLine is not "#" and item 2 of tLine is pName then return true
+      end repeat
+      return false
+   end if
+   if pWhat is "bench" and not gVibeKit["bench"] then return false
+   if there is a file (gVibeKit["projects"] & "/LIB_GAMES/Vibecode3D_Games/Vibecode3D_Play_" & pName & ".livecodescript") then return true
+   repeat for each line tLine in GL.SavedGames(gVibeKit["projects"])
+      if item 1 of tLine is pName then return true
+   end repeat
+   return false
+end Kit.Allowed
+
+-- the user turned the AI port on in the browser (and it is remembered there)
+function Kit.PortWanted
+   if not GL.UseConfig(gVibeKit["projects"]) then return false
+   return Config.Get("ai_port", "on", false) is true
+end Kit.PortWanted
 
 -- the program was built without the window behind "ask": take ours (projects/ask_dialog.livecodescript)
 command Kit.AskWindow pProjects
@@ -108,7 +139,6 @@ function Kit.Browser
 end Kit.Browser
 
 function Kit.Play pName
-   start using stack (gVibeKit["projects"] & "/LIB_DEV/livecode/game_launch.livecodescript")
    put "Play" && pName into gVibeKit["window"]
    return GL.Open(gVibeKit["projects"], pName, true)
 end Kit.Play
@@ -136,17 +166,22 @@ function Kit.Tool pPath
    return empty
 end Kit.Tool
 
--- Comfy Games, or one of its games (pGame: the game's file); its script read from the text file beside it
+-- Comfy Games, or one of its games (pGame: its name); its script read from the text file beside it
 function Kit.Comfy pGame
    local tFile
-   put pGame into gVibeKit["game"]
+   put empty into gVibeKit["game"]
    put gVibeKit["projects"] & "/LIB_COMFY/Player/ComfyGames" into tFile
    lock messages
    go invisible stack (tFile & ".livecode")
    unlock messages
    set the script of stack "ComfyGames" to Kit.Text(gVibeKit["projects"] & "/LIB_COMFY/Player/comfy_games.livecodescript")
    if the result is not empty then return "comfy_games.livecodescript does not compile:" && the result
-   if pGame is empty then show stack "ComfyGames"
+   if pGame is empty then
+      show stack "ComfyGames"
+   else
+      put value("CG.FileOf(" & quote & pGame & quote & ")", stack "ComfyGames") into gVibeKit["game"]
+      if gVibeKit["game"] is empty then return "it is not in Comfy Games' list."
+   end if
    put "ComfyGames" into gVibeKit["window"]
    dispatch "CG.Start" to stack "ComfyGames"
    return empty

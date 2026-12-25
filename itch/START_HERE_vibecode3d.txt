@@ -1,4 +1,4 @@
-@NAME@ 0.9 (early access): games you can open up
+@NAME@ @VERSION@ (early access): games you can open up
 Windows, 64-bit. Nothing to install.
 
 PLAY
@@ -20,11 +20,13 @@ need an xTalk IDE, such as OXT-Beyond.
 
 LET AN AI WORK HERE (off until you turn it on)
 The last line of the Game Browser's list is the AI port. Turned on, an AI on your computer can write a game, start it, look at it
-and read its errors. Click the line and read what it says before you turn it on.
+and read its errors. While it is on, a program that has the password can run any script with your rights: read, change and
+delete files. So turn it off when you are done. The password is a small file in C:\LIB_MCP, a folder the port makes on your PC.
 The first time, Windows may ask whether to allow network access. The AI port is only for programs on your own computer, so you can
 say no (Cancel). The question can hide behind other windows: if a game seems stuck, look for it there.
 
 GOOD TO KNOW
+What changed in this version: projects\Vibecode3D_changes.txt
 Your settings and saved levels go to your Documents folder. To remove everything else, delete this folder.
 Press F2 in a game to write a note about it; the note is kept in Documents\Data\Games.
 A few things need more than is in here: Comfy Games' "Make a new one" needs Python 3.

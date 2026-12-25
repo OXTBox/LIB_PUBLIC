@@ -1,6 +1,6 @@
 script "@NAME@_Launcher_Script"
 ######################################################################################
-## @NAME@: the launcher script. @EXE@ opens this file, because it has the same name and sits beside it.
+## @NAME@: the launcher script. @EXE@ opens this file, beside it, and no other.
 ## Change anything here or in the projects folder and start @EXE@ again: nothing has to be built.
 ## It opens projects/LIB_EMITTERS/energy_editor.livecodescript, and the program ends when that window is closed.
 ######################################################################################

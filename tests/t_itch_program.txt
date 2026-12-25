@@ -1,0 +1,79 @@
+-- sc-01: what the itch.io program takes on its command line, and what the launcher script opens
+--   python3 -I ~/projects/OXT-BEYOND/tests/oxt_headless.py --engine both ~/projects/LIB_PUBLIC/tests/t_itch_program.txt
+global gVibeKit
+put "/home/igame3d/projects" into tP
+create stack "tprog"
+set the script of stack "tprog" to textDecode(url ("binfile:" & tP & "/LIB_PUBLIC/itch/program/program_script.livecodescript"), "UTF-8")
+put ck("program compiles", the result, empty) & return after tLog
+put "play,tool,comfy" into tW
+put "good|play,Canyon,,;good|play,My-Duel_2,8772,;good|comfy,ComfyPhoton1,,;good|tool,LIB_BIT/editor/BitEditor.livecode,,;good|,,," into tCases
+put ";bad|play,../x,,;bad|play,a/b,,;bad|play,a\b,,;bad|play,-ui,,;bad|play,,,;bad|play,a b,,;bad|play,a.b,,;bad|bench,Canyon,,;bad|Play2,Canyon,," after tCases
+put ";bad|tool,../../x,,;bad|tool,/etc/x,,;bad|tool,C:/x,,;bad|tool,LIB_BIT\x,,;bad|tool,a/../b,,;bad|comfy,C:/x,,;bad|C:\x.livecodescript,,,;bad|x.livecode,play,Canyon,;bad|quit,,," after tCases
+put ";bad|play,Canyon,80,;bad|play,Canyon,99999,;bad|play,Canyon,1e4,;bad|play,Canyon,8772,more;bad|,Canyon,,;bad|,,,x" after tCases
+set the itemDelimiter to ";"
+repeat for each item tCase in tCases
+   set the itemDelimiter to "|"
+   put item 2 of tCase into tA
+   put item 1 of tCase into tWant
+   set the itemDelimiter to comma
+   put "Program.Wrong(" & quote & tW & quote into tE
+   repeat with i = 1 to 4
+      put "," & quote & item i of tA & quote after tE
+   end repeat
+   put value(tE & ")", stack "tprog") into tSaid
+   put ck("form" && tA, tSaid is empty, tWant is "good") & return after tLog
+   set the itemDelimiter to ";"
+end repeat
+-- a line break after a good name; every word refused by the Energy Editor
+put ck("name with a line break", value("Program.Wrong(" & quote & tW & quote & "," & quote & "play" & quote & "," & quote & "Canyon" & quote & " & return," & quote & quote & "," & quote & quote & ")", stack "tprog") is empty, false) & return after tLog
+put ck("energy takes no words", value("Program.Wrong(empty," & quote & "play" & quote & "," & quote & "Canyon" & quote & ",empty,empty)", stack "tprog") is empty, false) & return after tLog
+put ck("energy by itself", value("Program.Wrong(empty,empty,empty,empty,empty)", stack "tprog"), empty) & return after tLog
+-- which script: only ours, whatever else lies there
+put specialFolderPath("temporary") & "/t_itch_program" into tDir
+create folder tDir
+put "x" into url ("file:" & tDir & "/Renamed.livecodescript")
+put ck("no script of ours: none", value("Program.Script(" & quote & tDir & quote & ")", stack "tprog"), empty) & return after tLog
+put "x" into url ("file:" & tDir & "/Energy_Editor.livecodescript")
+put ck("ours is found", value("Program.Script(" & quote & tDir & quote & ")", stack "tprog"), "Energy_Editor.livecodescript:") & return after tLog
+delete file tDir & "/Energy_Editor.livecodescript"
+delete file tDir & "/Renamed.livecodescript"
+delete folder tDir
+-- the launcher script's lists
+put textDecode(url ("binfile:" & tP & "/LIB_PUBLIC/itch/launcher.livecodescript"), "UTF-8") into tS
+delete line 1 of tS
+replace "@NAME@" with "Vibecode3D" in tS
+replace "@EXE@" with "Vibecode3D.exe" in tS
+replace "@BENCH@" with "false" in tS
+create stack "tkit"
+set the script of stack "tkit" to tS
+put ck("launcher compiles", the result, empty) & return after tLog
+put tP into gVibeKit["projects"]
+put false into gVibeKit["bench"]
+start using stack (tP & "/LIB_DEV/livecode/game_launch.livecodescript")
+put "yes|play,Canyon;no|play,NoSuchGame;no|play,GameList;no|bench,Canyon;yes|tool,LIB_BIT/editor/BitEditor.livecode;no|tool,LIB_BIT/editor/Other.livecode;no|tool,LIB_DEV/livecode/GAME_Browser.livecode;no|play," into tCases
+set the itemDelimiter to ";"
+repeat for each item tCase in tCases
+   set the itemDelimiter to "|"
+   put item 2 of tCase into tA
+   put item 1 of tCase into tWant
+   set the itemDelimiter to comma
+   put ck("list" && tA, value("Kit.Allowed(" & quote & item 1 of tA & quote & "," & quote & item 2 of tA & quote & ")", stack "tkit"), tWant is "yes") & return after tLog
+   set the itemDelimiter to ";"
+end repeat
+put textDecode(url ("binfile:" & tP & "/LIB_PUBLIC/itch/launcher_energy.livecodescript"), "UTF-8") into tS
+delete line 1 of tS
+create stack "ten"
+set the script of stack "ten" to tS
+put ck("energy launcher compiles", the result, empty) & return after tLog
+-- Comfy Games: a game by its name
+create stack "tcg"
+put textDecode(url ("binfile:" & tP & "/LIB_COMFY/Player/comfy_games.livecodescript"), "UTF-8") into tS
+if line 1 of tS begins with "script " then delete line 1 of tS
+set the script of stack "tcg" to tS
+put ck("comfy_games compiles", the result, empty) & return after tLog
+put textDecode(url ("binfile:" & tP & "/LIB_DEV/livecode/game_browser.livecodescript"), "UTF-8") into tS
+if line 1 of tS begins with "script " then delete line 1 of tS
+create stack "tgb"
+set the script of stack "tgb" to tS
+put ck("game_browser compiles", the result, empty) & return after tLog
+return tLog

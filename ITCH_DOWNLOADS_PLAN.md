@@ -33,6 +33,8 @@ Vibecode3D\
 
 ## 3. The one program
 
+**Since 25 December:** the program is our own (`itch/program`): it opens our one script and no file it is given. What follows is the first plan.
+
 I suggest our **Script_Launcher.exe**, copied and renamed. It opens the script of the same name beside it, so the front window is a plain
 text file anyone can read. Nothing to build in the IDE. The front window lists games and tools; Play starts a second copy of the same program, so a game
 that stops does not take the list with it. Untested: starting that second copy with a game's name. If it fails, the game plays inside
