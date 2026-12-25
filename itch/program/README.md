@@ -14,4 +14,4 @@ The scripts in the folder are plain text, made to be changed. So a folder somebo
 **Build** (OXT-Beyond 0.2.7, Message Box, a new empty folder): `revSaveAsStandalone "Itch_Program", "<folder>", false, true`; answer "Don't Save" if it asks.
 Copy the .exe to `build/`. Then `make_itch.py` puts it into the zips.
 
-**Test:** `tests/t_itch_program.txt` (hidden, both engines), then `sweep.py` on Windows.
+**Test:** `LIB_PUBLIC/tests/t_itch_program.txt` (hidden, both engines), then on Windows `sweep.py`, `tests/attack_windows.py`, `tests/close_windows.py`.

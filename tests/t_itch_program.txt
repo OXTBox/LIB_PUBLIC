@@ -1,5 +1,5 @@
 -- sc-01: what the itch.io program takes on its command line, and what the launcher script opens
---   python3 -I ~/projects/OXT-BEYOND/tests/oxt_headless.py --engine both ~/projects/LIB_PUBLIC/itch/tests/t_itch_program.txt
+--   python3 -I ~/projects/OXT-BEYOND/tests/oxt_headless.py --engine both ~/projects/LIB_PUBLIC/tests/t_itch_program.txt
 global gVibeKit
 put "/home/igame3d/projects" into tP
 create stack "tprog"

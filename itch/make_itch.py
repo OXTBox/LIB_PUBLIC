@@ -3,8 +3,8 @@
 
     python3 -I make_itch.py vibecode3d|raylib|energy [--out FOLDER] [--ref BRANCH]
 
-Every file comes out of git (git archive), never from the working folders: main (master for the bridge), or --ref where a
-project has that branch. Files named in KEEP / DROP; the owner's own folder address is swapped for one of the same length
+Every file comes out of git (git archive), never from the working folders: main (master for the bridge), or --ref (one or more
+branches, a comma between) where a project has one of them. Files named in KEEP / DROP; the owner's own folder address is swapped for one of the same length
 that does not exist (same length: it also stands inside stack files). Stops when a file still names the owner's PC.
 The program is our own Itch_Program.exe (program/README.md) under each download's name: it opens our one script and no file
 it is given. raylib's extension comes from the published raylib-xtalk zip.
@@ -72,7 +72,7 @@ def clean(data, is_stack):
 def files_of(repo, ref):
     git = ["git", "-C", str(P / repo)]
     names = subprocess.run(git + ["branch", "--format=%(refname:short)"], capture_output=True, text=True, check=True).stdout.split()
-    use = ref if ref in names else ("master" if repo == BRIDGE else "main")
+    use = next((r for r in ref.split(",") if r in names), "master" if repo == BRIDGE else "main")
     raw = subprocess.run(git + ["archive", use], capture_output=True, check=True).stdout
     with tarfile.open(fileobj=io.BytesIO(raw)) as tar:
         for m in tar:
