@@ -23,7 +23,7 @@
 - Two old test scripts, demo and Simple_Test2, show a script error when you press a key: they look for a button that is not there.
 
 **Where it is**
-- There is no public address yet. The project is private while we get it ready; the page itself is packed for a website, and that comes next.
+- **[On itch.io](https://xaction.itch.io/vibecode3d-arcade)** (added later the same day). The project itself, LIB_WEB, is still private.
 
 **Who made it**
 - The games: the owner, with Fable 5.2, Opus 5.5, Sonnet, Spark (a 4B model), and a debt to pop culture. The browser version: Claude, with the owner.

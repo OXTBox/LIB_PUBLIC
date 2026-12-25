@@ -4,6 +4,8 @@
 
 The browser arcade now opens on a wall of 64 pictures. Click one and you're playing, with sound.
 
+**[Play it on itch.io](https://xaction.itch.io/vibecode3d-arcade)**
+
 **Start with these**
 - **Meadow Marsh:** lead a small party against goblin camps.
 - **Gem Hunter:** crack rocks for gems before the enemies do.
@@ -27,7 +29,7 @@ Our earlier post, "Our 68 games now play in a web browser", said too much. Takin
 - **Lantern and Ladders** was almost black. Now the lantern lights the tower.
 
 **Where to play it**
-- No public address yet. A page for itch.io is written and packed, and that is the next step.
+- **[Play it on itch.io](https://xaction.itch.io/vibecode3d-arcade)**, in your browser. Nothing to install.
 - Best on a computer with a keyboard. The phone buttons have not been tried on a real phone.
 
 **Who made it**
