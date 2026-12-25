@@ -18,7 +18,7 @@
 - **Glow.** Its panel opens, but the lines stay plain.
 - Questions a game asks in a window (`ask`, `answer`), and file windows.
 - The phone buttons were tried on a pretend phone only, not on a real one.
-- Two old test scripts, demo and Simple_Test2, stop with an error when you press a key: they look for a button that is not there.
+- Two old test scripts, demo and Simple_Test2, show a script error when you press a key: they look for a button that is not there.
 
 **Where it is**
 - There is no public address yet. The project is private while we get it ready; the page itself is packed for a website, and that comes next.
