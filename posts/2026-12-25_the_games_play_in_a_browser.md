@@ -1,5 +1,7 @@
 # Our 68 games now play in a web browser (25 Dec 2026)
 
+**Later the same day:** two games did not really work yet when this was written, and the glow is in now. See [Pick a picture and play](2026-12-25_pick_a_picture_and_play.md).
+
 ![Meadow Marsh playing in Chrome: a village, a party of four and goblins on the hills, all in lines](https://raw.githubusercontent.com/OXTBox/LIB_PUBLIC/main/screens/arcade_in_browser_12252026.png)
 
 **The arcade page (new project: LIB_WEB)**
