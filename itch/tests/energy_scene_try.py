@@ -1,6 +1,6 @@
 r"""energy_scene_try.py: the SCENE tab in the real Energy_Editor.exe, from a copy (V:\itch_test\try_0.9.2) whose launcher script clicks by itself and
 writes result_1.txt / result_2.txt. Needs attack_try/closew.ps1 (close_windows.py puts it there) and no other Energy Editor open.
-It saves a scene (zz_try) and poses.txt in Documents/Data/Emitters/Scenes, as a user would: take exactly those away afterwards, they win over ours."""
+It saves a scene (zz_try) and poses.txt in Documents/Data/Emitters/Scenes, as a user would, and takes exactly the files it made away again at the end."""
 import shutil,subprocess,time,sys,hashlib,glob
 from pathlib import Path
 R=Path('/mnt/v/itch_test'); T=R/'try_0.9.2'; SRC=R/'Energy_Editor-0.9.2'
@@ -155,3 +155,9 @@ for run,steps in (('1',STEPS1),('2',STEPS2)):
         for q in pids(): print('STAYED, stopping mine',subprocess.run(['/mnt/c/Windows/System32/taskkill.exe','/F','/PID',q],capture_output=True,text=True,errors='replace').stdout)
 after=snap()
 new=[k for k in after if k not in before]; print('new files',new,'changed',[k for k in before if after.get(k)!=before[k]])
+for k in new:      # only what this run made; a file that was there before stays
+    (U/k).unlink()
+for d in sorted((x for x in U.rglob('*') if x.is_dir() and str(x) not in folders0),reverse=True):
+    if not any(d.iterdir()): d.rmdir()
+if T.exists(): shutil.rmtree(T)
+print('taken away again:',new)
