@@ -1,6 +1,13 @@
 ENERGY EDITOR: what changed, newest first
 The first "Version" line below is the version of this download.
 
+Version 0.9.2   25 December 2026
+  - New: the SCENE tab, beside POWERS. Stick figures act out a cue sheet of plain lines: they walk, bump, speak, leap, and hold, drop and take
+    things. Play, loop, go one frame, or drag through time. The first scene is Meet cute.
+  - New: 17 poses, ten sliders each. Your own scenes and poses are saved in Documents, in Data/Emitters/Scenes.
+  - New: the console (F4) and the AI port know the scene calls, Act. and Ed.Scene.
+  - New: the twelve scripts of Christmas (projects/LIB_EMITTERS/christmas), 12 small scenes to send through the AI port.
+
 Version 0.9.1   25 December 2026
   - Safer: the program opens only the Energy Editor. It no longer opens a script because it was renamed after it, nor a file dropped on it
     or named on its command line.

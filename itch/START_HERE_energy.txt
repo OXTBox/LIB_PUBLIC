@@ -12,6 +12,11 @@ MAKE YOUR OWN
 A power is an element (its look) doing a form (its shape and motion). Choose both at the top right, then move the sliders.
 M changes the numbers a little by chance. Save keeps the power in Documents\Data\Emitters\Powers, as a small text file.
 
+MAKE A SCENE
+Click SCENE, beside POWERS, then press Space: two stick figures act out Meet cute. The sheet under the stage is the whole scene, one cue
+a line. Change a line and press PLAY; all the cues are listed on the right. Click a pose to change it with its sliders.
+New starts a scene of your own. Save keeps it in Documents\Data\Emitters\Scenes.
+
 TYPE IT, OR LET AN AI DO IT
 F4 opens the console (View > Console): type Power. and press Tab for the calls, Return runs the line.
 Help > AI port lets an AI on this computer use the editor. It is off until you turn it on. While it is on, a program that has the
@@ -23,6 +28,8 @@ The DUEL button opens SPELL SPLAT, a duel fought with these powers.
 
 LOOK INSIDE
 projects\LIB_EMITTERS\powers                                    the powers, one small text file each
+projects\LIB_EMITTERS\scenes                                    the scenes and poses, and a guide (README.md)
+projects\LIB_EMITTERS\christmas                                 twelve small scenes to send through the AI port
 projects\LIB_EMITTERS\energy_editor.livecodescript              the editor
 projects\LIB_EMITTERS\livecode\lib_emitters.livecodescript      the library that draws the powers: use it in your own xTalk programs
 @NAME@.livecodescript, beside the program, is what the program runs when it starts.
@@ -30,7 +37,7 @@ Change any of them in Notepad, save, and start the program again. The language i
 
 GOOD TO KNOW
 What changed in this version: projects\Energy_Editor_changes.txt
-Your own powers stay in your Documents folder. To remove everything else, delete this folder
+Your own powers, scenes and poses stay in your Documents folder. To remove everything else, delete this folder
 (and C:\LIB_MCP, if you ever turned the AI port on).
 Tell us what looks right and what looks wrong:  https://github.com/OXTBox/LIB_EMITTERS/issues
 Our other downloads:  https://xaction.itch.io
