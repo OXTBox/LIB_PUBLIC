@@ -8,6 +8,6 @@ Version 0.2.2   25 December 2026
     is dropped on it.
   - This list of changes.
 
-Version 0.2.1   23 December 2026
+Version 0.2.1   24 December 2026
   - The first upload to itch.io (raylib-xtalk-0.2.1-win64.zip): the raylib-xtalk 0.2.1 release, a program to start the examples without an IDE
     (examples_xt/ExamplesBrowser_Launcher.exe), and the files of raylib's own examples.
