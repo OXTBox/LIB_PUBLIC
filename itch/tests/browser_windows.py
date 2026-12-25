@@ -14,8 +14,8 @@ def wait(port):
         if ask(port,'/ping').startswith('OK'): return True
         time.sleep(.5)
     return False
-for folder,exe,jobs in (('Vibecode3D-0.9','Vibecode3D.exe',['GB.PlayVibe "Canyon"','GB.StartKit "tool","LIB_BIT/editor/BitEditor.livecode","x"','GB.StartKit "tool","LIB_COMFY/Player/ComfyGames.livecode","x"']),
-                        ('raylib-xtalk-games-0.2.1','raylib-xtalk-games.exe',['GB.PlayXt3d "Canyon"','GB.PlayVibe "RockField"'])):
+for folder,exe,jobs in ((max(x.name for x in R.glob('Vibecode3D-*') if x.is_dir()),'Vibecode3D.exe',['GB.PlayVibe "Canyon"','GB.StartKit "tool","LIB_BIT/editor/BitEditor.livecode","x"','GB.StartKit "tool","LIB_COMFY/Player/ComfyGames.livecode","x"']),
+                        (max(x.name for x in R.glob('raylib-xtalk-games-*') if x.is_dir()),'raylib-xtalk-games.exe',['GB.PlayXt3d "Canyon"','GB.PlayVibe "RockField"'])):
     p=subprocess.Popen([str(R/folder/exe)],cwd=R/folder,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     print(exe,'browser port:',wait(8771))
     for j in jobs:

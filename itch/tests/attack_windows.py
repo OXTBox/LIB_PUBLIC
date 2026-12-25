@@ -1,10 +1,13 @@
 """attack_windows.py: the real programs on Windows, given things they must refuse. A planted script writes RAN.txt if it ever runs.
-    python3 -I attack_windows.py      (the three unzipped downloads in V:/itch_test; copy evil.livecodescript and wins.ps1 into V:/itch_test/attack_try)
+    python3 -I attack_windows.py      (the three unzipped downloads in V:/itch_test)
 25 Dec 2026: the old Script_Launcher programs ran it (renamed, and by file); the new ones never. RAN must be False, and a window (the message) seen."""
 import subprocess,time,shutil,re,sys
 from pathlib import Path
 T=Path('/mnt/v/itch_test/attack_try'); RAN=T/'RAN.txt'
 R=Path('/mnt/v/itch_test')
+R_FILES=('evil.livecodescript','wins.ps1','closew.ps1')
+(R/'attack_try').mkdir(exist_ok=True)
+for f in R_FILES: shutil.copy(Path(__file__).parent/f,R/'attack_try'/f)
 PS='/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe'
 def pids(name):
     o=subprocess.run(['tasklist.exe','/fo','csv','/nh'],capture_output=True,text=True,errors='replace').stdout
@@ -20,7 +23,7 @@ def run(folder,exe,args,wait=5):
         subprocess.run(['taskkill.exe','/F','/PID',q],capture_output=True)
     p.wait()
     print('%-22s %-46s RAN=%s windows: %s'%(exe,' '.join(args)[:46],RAN.exists(),w),flush=True)
-V='Vibecode3D-0.9'; E='Energy_Editor-0.9'; Y='raylib-xtalk-games-0.2.1'
+V,E,Y=[max(x.name for x in R.glob(n+'-*') if x.is_dir()) for n in ('Vibecode3D','Energy_Editor','raylib-xtalk-games')]      # the newest of each
 evil='V:\\itch_test\\attack_try\\evil.livecodescript'
 run(V,'Vibecode3D.exe',[]); run(E,'Energy_Editor.exe',[]); run(Y,'raylib-xtalk-games.exe',[])
 shutil.copy(T/'evil.livecodescript',R/V/'Evil.livecodescript'); shutil.copy(R/V/'Vibecode3D.exe',R/V/'Evil.exe')

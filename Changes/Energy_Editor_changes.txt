@@ -1,0 +1,10 @@
+ENERGY EDITOR: what changed, newest first
+The first "Version" line below is the version of this download.
+
+Version 0.9.1   25 December 2026
+  - Safer: the program opens only the Energy Editor. It no longer opens a script because it was renamed after it, nor a file dropped on it
+    or named on its command line.
+  - This list of changes, and BUILT_FROM.txt: exactly which sources this download was made from.
+
+Version 0.9   24 December 2026
+  - The first build: 17 ready powers, sliders to make your own, the console, the AI port (off until you turn it on), and the duel SPELL SPLAT.

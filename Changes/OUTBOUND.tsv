@@ -1,0 +1,8 @@
+# Every download that went out or may go out: one line a zip, oldest first. Kept by LIB_PUBLIC/itch/make_itch.py; README.md says how.
+# built	product	version	file	bytes	sha256	posted	where
+2026-11-28	raylib-xtalk	0.1.0	raylib-xtalk-0.1.0-win64.zip	1827505	8aa7abfe310fbcb6fb88de1507205d2032ab03b16b2a834e40aa9a531cfb13fb	2026-11-28	https://github.com/OXTBox/raylib-xtalk/releases/tag/v0.1.0
+2026-12-22	raylib-xtalk	0.2.0	raylib-xtalk-0.2.0-win64.zip	3373453	2c291c9ef2883997022b3c44fd0b1b4ec4569233487a6341c91dbe8c83a22fe9	2026-12-22	https://github.com/OXTBox/raylib-xtalk/releases/tag/v0.2.0
+2026-12-22	raylib-xtalk	0.2.1	raylib-xtalk-0.2.1-win64.zip	3374267	980e25ad78f54ff3feed2da698f640ca6918aaf546d6d92f18f7a205c5ced828	2026-12-22	https://github.com/OXTBox/raylib-xtalk/releases/tag/v0.2.1
+2026-12-24	Vibecode3D	0.9	Vibecode3D-0.9.zip	17764274	2b53d777b0ea3a66b331233002326bd66f4e0099f6c66b8e055c34727cbc845e	2026-12-24	https://xaction.itch.io/vibecode3dgames
+2026-12-24	raylib-xtalk-games	0.2.1	raylib-xtalk-games-0.2.1.zip	19467109	a41250d2ce7d603ca8080efb6e84ed79d61b61192766d1b51531f221bfe44603	2026-12-24	https://xaction.itch.io/raylibxtalkgames
+2026-12-24	Energy_Editor	0.9	Energy_Editor-0.9.zip	7645039	cc77e5dc4f3e6e9b8971bba3296a982b6934a5aaf0f6db0ada252106739a49df	-	-

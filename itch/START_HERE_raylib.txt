@@ -1,4 +1,4 @@
-@NAME@ 0.2.1: our games drawn by raylib, from xTalk
+@NAME@ @VERSION@: our games drawn by raylib, from xTalk
 Windows, 64-bit. Needs the Microsoft Visual C++ runtime, which most PCs have: https://aka.ms/vs/17/release/vc_redist.x64.exe
 
 PLAY
@@ -28,6 +28,7 @@ The first time, Windows may ask whether to allow network access. The AI port is 
 say no (Cancel). The question can hide behind other windows: if a game seems stuck, look for it there.
 
 GOOD TO KNOW
+What changed in this version: projects\raylib-xtalk-games_changes.txt
 Your settings and saved levels go to your Documents folder. To remove everything else, delete this folder.
 Press F2 in a game to write a note about it; the note is kept in Documents\Data\Games.
 More of our things:  https://xaction.itch.io    Everything, as we work on it:  https://github.com/OXTBox

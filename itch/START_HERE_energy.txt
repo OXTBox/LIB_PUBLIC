@@ -1,4 +1,4 @@
-Energy Editor 0.9 (early access): make lightning, fire, plasma and sound out of lines
+Energy Editor @VERSION@ (early access): make lightning, fire, plasma and sound out of lines
 Windows, 64-bit. Nothing to install.
 
 START
@@ -29,6 +29,7 @@ projects\LIB_EMITTERS\livecode\lib_emitters.livecodescript      the library that
 Change any of them in Notepad, save, and start the program again. The language is xTalk, from the HyperCard family.
 
 GOOD TO KNOW
+What changed in this version: projects\Energy_Editor_changes.txt
 Your own powers stay in your Documents folder. To remove everything else, delete this folder
 (and C:\LIB_MCP, if you ever turned the AI port on).
 Tell us what looks right and what looks wrong:  https://github.com/OXTBox/LIB_EMITTERS/issues

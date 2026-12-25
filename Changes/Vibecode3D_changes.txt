@@ -1,0 +1,19 @@
+VIBECODE3D: what changed, newest first
+The first "Version" line below is the version of this download.
+
+Version 0.9.1   25 December 2026
+  Safer
+  - The program opens only its own front window script. It no longer opens a script because it was renamed after it, nor a file dropped on it
+    or named on its command line. Had 0.9? Please use this one instead.
+  - Games and tools start by name, and only those in the lists you see.
+  - The AI port opens only if you turned it on in the Game Browser. START_HERE.txt says plainly what it allows.
+  BitEditor
+  - New Help menu: an index and pages you can search.
+  - Painting a cell is much quicker: only that piece of the 3D level is built again. The window shows before the level is built.
+  - An AI port of its own, off until you turn it on. The Pack window shows.
+  Also
+  - The program ends more carefully when a game's window closes.
+  - This list of changes, and BUILT_FROM.txt: exactly which sources this download was made from.
+
+Version 0.9   24 December 2026
+  - The first download: more than 60 games in one window, the Menu Screen Maker, BitEditor, Energy Editor, Face Studio and Comfy Games.

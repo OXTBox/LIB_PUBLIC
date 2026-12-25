@@ -1,4 +1,4 @@
-@NAME@ 0.9 (early access): games you can open up
+@NAME@ @VERSION@ (early access): games you can open up
 Windows, 64-bit. Nothing to install.
 
 PLAY
@@ -26,6 +26,7 @@ The first time, Windows may ask whether to allow network access. The AI port is 
 say no (Cancel). The question can hide behind other windows: if a game seems stuck, look for it there.
 
 GOOD TO KNOW
+What changed in this version: projects\Vibecode3D_changes.txt
 Your settings and saved levels go to your Documents folder. To remove everything else, delete this folder.
 Press F2 in a game to write a note about it; the note is kept in Documents\Data\Games.
 A few things need more than is in here: Comfy Games' "Make a new one" needs Python 3.
