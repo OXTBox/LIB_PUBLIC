@@ -1,6 +1,6 @@
 # Itch_Program: the program in the itch.io downloads
 
-One small program, the same in all three zips, under each download's name. It opens the one script of ours beside it and nothing else:
+One small program, the same in all zips, under each download's name. It opens the one script of ours beside it and nothing else:
 no file dropped on it, no path on the command line, whatever the program is called. What it takes is at the top of `program_script.livecodescript`.
 
 The scripts in the folder are plain text, made to be changed. So a folder somebody else has changed is somebody else's program, as with any download.

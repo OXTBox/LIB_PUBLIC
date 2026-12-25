@@ -1,0 +1,26 @@
+@NAME@ @VERSION@: raylib's 227 examples, played from xTalk
+Windows, 64-bit. Nothing to install. Needs the Microsoft Visual C++ runtime, which most PCs have:
+https://aka.ms/vs/17/release/vc_redist.x64.exe
+
+START
+1. Unzip everything first: right-click the zip, Extract All, then open the new folder.
+2. Double-click @EXE@.
+   Windows may warn you, because the program is not signed: More info, then Run anyway.
+3. Pick an example, press "Run in xt3d". Its keys are beside the list. Esc in the raylib window ends it. One at a time.
+   ("Run in Python" is for the authors' own PC and stays grey.)
+
+LOOK INSIDE
+Every example is one text file in   examples_xt
+Open one in Notepad, change something, save it, run it again. The language is xTalk, from the HyperCard family.
+
+RAYLIB IN YOUR OWN XTALK PROGRAMS
+README.txt says how to add the extension to your IDE (OXT-Beyond, OpenXTalk, LiveCode 9).
+
+GOOD TO KNOW
+What changed in this version: @NAME@_changes.txt
+raylib's own pictures, models, sounds and fonts are here so that all examples show what they should. They are not ours: each has its
+own licence, some need a credit and some are not for commercial use. See LICENSE.md in each   examples_xt\raylib_examples\...\resources
+Our games drawn by raylib:  https://xaction.itch.io/raylibxtalkgames
+Source and issues:  https://github.com/OXTBox/raylib-xtalk
+
+raylib-xtalk: GPL, version 3 (LICENSE). raylib: Ramon Santamaria and contributors (LICENSE_raylib.txt).

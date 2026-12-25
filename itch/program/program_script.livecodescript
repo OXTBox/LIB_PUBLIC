@@ -1,6 +1,6 @@
 ######################################################################################
 ## STACK SCRIPT: "Itch_Program"  (LIB_PUBLIC/itch, 25 Dec 2026, Claude Opus; tube sc-01)
-## The program in our itch.io downloads. One build serves all three; make_itch.py names the copies.
+## The program in our itch.io downloads. One build serves them all; make_itch.py names the copies.
 ## It opens ONE script, and which one is written here (Program.Known), never taken from the program's own
 ## name: a renamed copy opens the same script. It opens no file it is given: not on the command line, not dropped on it.
 ## What it takes on the command line (our browser starts a second copy of the program for each game or tool):
@@ -34,7 +34,8 @@ end Program.IsExe
 function Program.Known
    return "Vibecode3D.livecodescript:play,tool,comfy" & return & \
          "raylib-xtalk-games.livecodescript:play,bench,tool,comfy" & return & \
-         "Energy_Editor.livecodescript:"
+         "Energy_Editor.livecodescript:" & return & \
+         "raylib-xtalk-examples.livecodescript:"
 end Program.Known
 
 command Program.Go

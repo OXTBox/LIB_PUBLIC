@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """make_itch.py: build the itch.io downloads (plan: ../ITCH_DOWNLOADS_PLAN.md).
 
-    python3 -I make_itch.py vibecode3d|raylib|energy [--out FOLDER] [--ref BRANCH]
+    python3 -I make_itch.py vibecode3d|raylib|energy|examples [--out FOLDER] [--ref BRANCH]
     python3 -I make_itch.py posted FILE.zip WHERE        after an upload: the registry says where that zip went, and its number is closed
 
 The version is the first "Version" line of ../Changes/<Product>_changes.txt (which goes into the zip too). ../Changes/OUTBOUND.tsv has a line
@@ -29,7 +29,10 @@ EDITIONS = {
     "energy": dict(name="Energy_Editor", bench="false", launcher="launcher_energy.livecodescript", credits="CREDITS_energy.txt",
                    keep={"LIB_EMITTERS": [""], "LIB_POWERBAR": [""], "LIB_DATA": ["livecode/", "LICENSE", "README.md"],
                          "LIB_ig3d": ["livecode/lib_console.", "livecode/lib_suggest.", "LICENSE"], "LIB_MCP": ["livecode/", "python/", "LICENSE", "README.md"]}, drop=r"(^|/)(PLAN|NEXT)\.md$"),
+    # the raylib-xtalk release as it is on GitHub, with a program to start it and the files raylib's own examples load
+    "examples": dict(name="raylib-xtalk-examples", bench="false", launcher="launcher_examples.livecodescript", release=True),
 }
+RAYLIB_FILES = P / "LIB_BIN/raylib/6.5-dev-master/examples"
 # project: the parts that go in ("" = all of it)
 KEEP = {
     "LIB_GAMES": [""], "LIB_SCREENS": [""], "LIB_AUDIO": [""], "LIB_BIT": [""], "LIB_CONFIG": [""], "LIB_DATA": [""],
@@ -85,6 +88,20 @@ def files_of(repo, ref, sources):
         for m in tar:
             if m.isfile():
                 yield m.name, tar.extractfile(m).read()
+
+
+def release_readme(data):
+    """the release's README, told about the program and the files this download adds"""
+    t = data.decode("utf-8").replace("\r\n", "\n")
+    for a, b in ((r"Start by opening examples_xt\\ExamplesBrowser_Launcher\.livecode \(double-click\nit, or File > Open Stack\); it opens the browser:",
+                  "Start raylib-xtalk-examples.exe, or in your IDE\nopen examples_xt\\\\ExamplesBrowser.livecodescript:"),
+                 (r"78 examples load raylib's pictures.*?\(see the note inside it\)\. The shader\nfiles the examples need ARE included \(zlib, like raylib\)\.",
+                  "78 examples load raylib's pictures, models, sounds or fonts. Those files are raylib's, each under its own licence\n"
+                  "(some need a credit, some are not for commercial use): see LICENSE.md in each examples_xt\\\\raylib_examples\\\\...\\\\resources.")):
+        t, n = re.subn(a, b, t, flags=re.S)
+        if n != 1:
+            sys.exit("STOP: the release's README.txt changed; look at release_readme()")
+    return t.replace("\n", "\r\n").encode("utf-8")
 
 
 def version_of(product):
@@ -148,6 +165,25 @@ def main():
             for m in LEAK.finditer(data):
                 leaks.append("%s: %s" % (rel, data[max(0, m.start() - 30):m.end() + 30]))
 
+    if ed.get("release"):
+        keep = {}
+        z = zipfile.ZipFile(RAYLIB_ZIP)
+        for n in z.namelist():
+            short = n.split("/", 1)[1]
+            if n.endswith("/") or "ExamplesBrowser_Launcher" in n or "PUT_RAYLIB" in n:
+                continue
+            data = z.read(n)
+            if short == "README.txt":
+                data = release_readme(data)
+            put(short, data)
+            if short.endswith(".lce"):
+                lce = zipfile.ZipFile(io.BytesIO(data))
+                for i in lce.namelist():
+                    if not i.endswith("/"):
+                        put("extension/" + i, lce.read(i))
+        for f in sorted(RAYLIB_FILES.glob("*/resources/**/*")):
+            if f.is_file() and ":Zone" not in f.name:
+                put("examples_xt/raylib_examples/%s" % f.relative_to(RAYLIB_FILES), f.read_bytes())
     for repo, parts in keep.items():
         for name, data in files_of(repo, a.ref, sources):
             if DROP.search(name) or not any(name.startswith(x) for x in parts):
@@ -175,13 +211,18 @@ def main():
         t = (HERE / src).read_text(encoding="utf-8")
         return t.replace("@NAME@", ed["name"]).replace("@EXE@", exe).replace("@BENCH@", ed["bench"]).replace("@VERSION@", version).encode()
     put(ed["name"] + ".livecodescript", text(ed.get("launcher", "launcher.livecodescript")))
-    for src, dst in (("START_HERE_%s.txt" % a.edition, "START_HERE.txt"), (ed.get("credits", "CREDITS.txt"), "CREDITS.txt")):
+    if ed.get("release"):
+        put("START_HERE.txt", text("START_HERE_examples.txt").replace(b"\n", b"\r\n"))
+        put(ed["name"] + "_changes.txt", (CHANGES / (ed["name"] + "_changes.txt")).read_bytes().replace(b"\n", b"\r\n"))
+        sources.append("raylib-xtalk\trelease v0.2.1")
+    for src, dst in () if ed.get("release") else (("START_HERE_%s.txt" % a.edition, "START_HERE.txt"), (ed.get("credits", "CREDITS.txt"), "CREDITS.txt")):
         put(dst, text(src).replace(b"\n", b"\r\n"))
-    put("projects/%s_changes.txt" % ed["name"], (CHANGES / (ed["name"] + "_changes.txt")).read_bytes().replace(b"\n", b"\r\n"))
     made_from = "%s %s was made from these projects (https://github.com/OXTBox), each at this commit:\n\n%s\n" % (ed["name"], version, "\n".join(sources))
-    put("projects/BUILT_FROM.txt", made_from.encode().replace(b"\n", b"\r\n"))
-    put("projects/ask_dialog.livecodescript", (HERE / "ask_dialog.livecodescript").read_bytes())
-    put("LICENSE.txt", (P / "LIB_DEV/LICENSE").read_bytes())
+    if not ed.get("release"):
+        put("projects/%s_changes.txt" % ed["name"], (CHANGES / (ed["name"] + "_changes.txt")).read_bytes().replace(b"\n", b"\r\n"))
+        put("projects/BUILT_FROM.txt", made_from.encode().replace(b"\n", b"\r\n"))
+        put("projects/ask_dialog.livecodescript", (HERE / "ask_dialog.livecodescript").read_bytes())
+        put("LICENSE.txt", (P / "LIB_DEV/LICENSE").read_bytes())
     if leaks:
         print("STOP: these still name the owner's PC:\n" + "\n".join(leaks[:60]), "\n", len(leaks))
         return 1
