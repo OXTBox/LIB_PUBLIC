@@ -1,5 +1,5 @@
 """attack_windows.py: the real programs on Windows, given things they must refuse. A planted script writes RAN.txt if it ever runs.
-    python3 -I attack_windows.py      (the three unzipped downloads in V:/itch_test)
+    python3 -I attack_windows.py      (the four unzipped downloads in V:/itch_test)
 25 Dec 2026: the old Script_Launcher programs ran it (renamed, and by file); the new ones never. RAN must be False, and a window (the message) seen."""
 import subprocess,time,shutil,re,sys
 from pathlib import Path
@@ -23,7 +23,7 @@ def run(folder,exe,args,wait=5):
         subprocess.run(['taskkill.exe','/F','/PID',q],capture_output=True)
     p.wait()
     print('%-22s %-46s RAN=%s windows: %s'%(exe,' '.join(args)[:46],RAN.exists(),w),flush=True)
-V,E,Y=[max(x.name for x in R.glob(n+'-*') if x.is_dir()) for n in ('Vibecode3D','Energy_Editor','raylib-xtalk-games')]      # the newest of each
+V,E,Y,X=[max(x.name for x in R.glob(n+'-*') if x.is_dir()) for n in ('Vibecode3D','Energy_Editor','raylib-xtalk-games','raylib-xtalk-examples')]      # the newest of each
 evil='V:\\itch_test\\attack_try\\evil.livecodescript'
 run(V,'Vibecode3D.exe',[]); run(E,'Energy_Editor.exe',[]); run(Y,'raylib-xtalk-games.exe',[])
 shutil.copy(T/'evil.livecodescript',R/V/'Evil.livecodescript'); shutil.copy(R/V/'Vibecode3D.exe',R/V/'Evil.exe')
@@ -33,3 +33,7 @@ for a in ([evil],[evil,'play','Canyon'],['Evil'],['Evil.livecodescript'],['play'
     run(V,'Vibecode3D.exe',a)
 (R/V/'Evil.livecodescript').unlink()
 run(E,'Energy_Editor.exe',[evil]); run(E,'Energy_Editor.exe',['play','Canyon']); run(Y,'raylib-xtalk-games.exe',[evil]); run(Y,'raylib-xtalk-games.exe',['bench','../x'])
+shutil.copy(T/'evil.livecodescript',R/X/'Evil.livecodescript'); shutil.copy(R/X/'raylib-xtalk-examples.exe',R/X/'Evil.exe')
+run(X,'raylib-xtalk-examples.exe',[]); run(X,'Evil.exe',[])
+for a in ([evil],['Evil'],['play','Canyon'],['bench','Canyon'],['tool','../../x']): run(X,'raylib-xtalk-examples.exe',a)
+(R/X/'Evil.exe').unlink(); (R/X/'Evil.livecodescript').unlink()
