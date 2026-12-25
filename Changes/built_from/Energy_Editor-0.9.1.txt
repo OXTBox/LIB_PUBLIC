@@ -1,0 +1,7 @@
+Energy_Editor 0.9.1 was made from these projects (https://github.com/OXTBox), each at this commit:
+
+LIB_EMITTERS	d4169c54685714eae383eb4bfbe4c0ac55e2fcd4 2026-12-24
+LIB_POWERBAR	690204f8da8d0f2c869bd8a480ece9e8f040ee4c 2026-12-23
+LIB_DATA	fbb8312d7ed64b7d955f9d7c2547b4a0d03b984f 2026-12-23
+LIB_ig3d	6785d946ec989d8b484afbf99b84dc489cd05171 2026-12-23
+LIB_MCP	41e424cb2acd3a0efb5162ea2c4cb4c572ed0995 2026-12-24
