@@ -1,4 +1,10 @@
-# LIB_PUBLIC
+# Vibecode3D Arcade
+
+**[Play now, in your browser](https://xaction.itch.io/vibecode3d-arcade)**: more than 60 small games drawn in glowing lines. Nothing to install.
+
+[![The arcade's wall of game pictures](screens/web_arcade_wall_12252026.png)](https://xaction.itch.io/vibecode3d-arcade)
+
+## About LIB_PUBLIC
 
 The home of the Vibecode3D Library, a window that lists our vector games and plays them (0.9, early access), and of our news posts; there is no download of it yet.
 
@@ -7,7 +13,7 @@ The home of the Vibecode3D Library, a window that lists our vector games and pla
 **You need:** nothing, to read. The Library itself will be for Windows; its program is not signed, so Windows will warn when you start it.
 
 **Start it:**
-1. **Players:** the Library is not here to download yet. To play a game today, follow the first page of [LIB_GAMES](https://github.com/OXTBox/LIB_GAMES).
+1. **Players:** [play in your browser](https://xaction.itch.io/vibecode3d-arcade), or [download the games](https://xaction.itch.io/vibecode3dgames) and the tools we make them with. The Library itself is not here to download yet.
 2. **Developers:** the Library is one script, `launcher/vibe_launcher.livecodescript`; `launcher/README.md` says what it does and how it is built, `install/LAYOUT.md` where everything goes on a PC.
 3. **News:** the newest file in `posts/` says what changed last.
 
