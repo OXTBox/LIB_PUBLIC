@@ -1,9 +1,9 @@
-r"""energy_scene_try.py: the SCENE tab in the real Energy_Editor.exe, from a copy (V:\itch_test\try_0.9.2) whose launcher script clicks by itself and
+r"""energy_scene_try.py: the SCENE tab in the real Energy_Editor.exe, from a copy (V:\itch_test\try_0.9.3) whose launcher script clicks by itself and
 writes result_1.txt / result_2.txt. Needs attack_try/closew.ps1 (close_windows.py puts it there) and no other Energy Editor open.
 It saves a scene (zz_try) and poses.txt in Documents/Data/Emitters/Scenes, as a user would, and takes exactly the files it made away again at the end."""
 import shutil,subprocess,time,sys,hashlib,glob
 from pathlib import Path
-R=Path('/mnt/v/itch_test'); T=R/'try_0.9.2'; SRC=R/'Energy_Editor-0.9.2'
+R=Path('/mnt/v/itch_test'); T=R/'try_0.9.3'; SRC=R/'Energy_Editor-0.9.3'
 U=Path(glob.glob('/mnt/c/Users/*/Documents/Data/Emitters')[0])
 snap=lambda:{str(f.relative_to(U)):hashlib.md5(f.read_bytes()).hexdigest() for f in U.rglob('*') if f.is_file()}
 HARNESS=r'''
