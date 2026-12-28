@@ -158,7 +158,7 @@ def load_persona(name):
 
 # ---------------------------------------------------------------- the catalog
 
-TOOLS = {"Simple_Test1", "Simple_Test2", "Ig3dEditor", "Face", "demo"}
+TOOLS = {"Simple_Test1", "Simple_Test2", "Ig3dEditor", "Face", "demo", "uDead_CullTest"}
 # what the games load from other LIBs, shipped in Vibecode3D Common as <LIB>/<path>
 # (LIB_MOCAP/library holds Animazoo-derived clips: rights unsettled, fine on this drive, a
 #  release blocker for a public build)
@@ -168,7 +168,7 @@ COMMON_LIBS = [("LIB_BIT", "main", "livecode"), ("LIB_BIT", "main", "editor/maps
 DATA_DIRS = {"Antack": ["Antack"], "BatDuel": ["BatDuel"], "RockField": ["RockField"],
              "CityShield": ["CityShield"], "CrossTraffic": ["CrossTraffic"], "DeepDive": ["DeepDive"], "LongWorm": ["LongWorm"], "SkyRaiders": ["SkyRaiders"],
              "SoftLanding": ["SoftLanding"], "StackDown": ["StackDown"], "VineRun": ["VineRun"], "WallBreaker": ["WallBreaker"],
-             "Thrmnlra": ["Thrmnlra"], "uDead": ["uDead"],
+             "Thrmnlra": ["Thrmnlra"], "uDead": ["uDead"], "uDead_CullTest": ["uDead"],
              "VectorToss": ["VectorToss", "Animations", "PromptGlaze"], "PhotonBall": ["PhotonBall", "Animations", "PromptGlaze"]}
 REFS = ["main"]      # every branch was merged on 16 Nov (owner: merge everything): all games are on main
 # still betas (the Library's Betas list) until the owner promotes them. 18 Nov 2026 the owner
@@ -197,7 +197,8 @@ def git(*args, cwd=GAMES_REPO, binary=False):
 def pretty(key):
     special = {"uDead": "uDead", "Ig3dEditor": "iGame3D XT", "VectorPong3D": "Vector Pong 3D",   # iGame3D XT: owner, 16 Nov
                # p1-26 (23 Nov): the fast lean Dot Maze (30 fps) takes the name, the slow original moves to the end
-               "DotMazeLean": "Dot Maze", "DotMaze": "Dot Maze Original"}
+               "DotMazeLean": "Dot Maze", "DotMaze": "Dot Maze Original",
+               "ConeProbe3D": "Cone Probe 3D", "LanternLadders": "Lantern and Ladders", "uDead_CullTest": "uDead Hiding Test"}
     if key in special:
         return special[key]
     s = key.replace("_", " ")
@@ -363,6 +364,9 @@ PLAYER_LIBS = ["LIB_LOADING_SCREEN/livecode/lib_loading.livecodescript",
                "LIB_SCREENS/Data/GUI/Sound_Options/default_sound_options_page.txt",     # s1-17: the Sound page
                "LIB_SCREENS/Data/GUI/Keybind_Editor/default_keybind_editor_page.txt",   # s1-26: the Controls page
                "LIB_CONFIG/livecode/lib_config.livecodescript",
+               "LIB_RAYCAST/livecode/lib_raycast.livecodescript",        # Corridor Lab draws with it (27 Dec: all games ship)
+               "LIB_POWERBAR/livecode/lib_powerbar.livecodescript",      # Cone Probe 3D's power bar
+               "LIB_EMITTERS/livecode/lib_emitters.livecodescript",      # Meadow Marsh's spells (and powers/ below)
                "LIB_BIT/editor/livecode/lib_cellmap.livecodescript",     # Amazing Couple's mazes (tg-13, 27 Dec: it did not start)
                "LIB_BIT/editor/data/tags_default.txt",
                "LIB_FONT/Data/Scripts/GUI/Text/letters.txt",     # fo-03: the line letters of the games, menus and the Sequencer
@@ -377,7 +381,7 @@ PLAYER_LIBS = ["LIB_LOADING_SCREEN/livecode/lib_loading.livecodescript",
                "LIB_THEME/livecode/lib_theme.livecodescript",
                "LIB_DATA/livecode/lib_data.livecodescript"]
 # whole folders of small text files the libraries above read (every file in them)
-PLAYER_LIB_FOLDERS = ["LIB_INPUT/Input/Default/Presets", "LIB_THEME/themes"]
+PLAYER_LIB_FOLDERS = ["LIB_INPUT/Input/Default/Presets", "LIB_THEME/themes", "LIB_EMITTERS/powers"]
 # the launcher standalone, saved by OXT-Beyond (LIB_PUBLIC/launcher/README.md)
 # 64-bit only, so OXT-Beyond writes no "Windows x86-64" folder (owner, 23 Nov: 32-bit is never coming back)
 LAUNCHER_DIR = os.path.join(PROJECTS, "LIB_PUBLIC", "launcher", "build", "Vibecode3D Library")

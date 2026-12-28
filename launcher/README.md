@@ -42,8 +42,8 @@ It never uses a path to the owner's PC, but the games' own data lookups still do
 ## Build (OXT-Beyond)
 
 The stack's `cRevStandaloneSettings` are: name `Vibecode3D Library`, Windows only, inclusions
-searched. Run `revSaveAsStandalone "Vibecode3D_Launcher", <LIB_PUBLIC/launcher/build>`, then
+searched. Open the stack so that you see it (a hidden stack makes a program without a window). Run `revSaveAsStandalone "Vibecode3D_Launcher", <LIB_PUBLIC/launcher/build>`, then
 `python3 -I install/vibeinstall.py install` to put it on V:.
 
-Test: `OXT-BEYOND/tests/t27_vibe_launcher.txt` runs headless on the V: install: 50 titles,
+Test: `OXT-BEYOND/tests/t27_vibe_launcher.txt` runs headless on the V: install: the titles,
 the filters, Verify, and Bounce Rally opened and drawn from the installed engine.
