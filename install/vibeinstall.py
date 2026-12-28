@@ -176,7 +176,7 @@ REFS = ["main"]      # every branch was merged on 16 Nov (owner: merge everythin
 BETAS = {"DeadDays", "GridSprint", "InterceptorRun", "PhotonBall"}
 # betas that so far live only on their own LIB_GAMES branch (not on main): key -> branch.
 # PhotonBall: Vector Toss made dangerous (20 Nov 2026, branch photon-ball, waiting for the owner)
-BETA_BRANCHES = {"PhotonBall": "photon-ball"}
+BETA_BRANCHES = {}                  # PhotonBall is on main (27 Dec: the row still took the older branch copy)
 # held back from shipping (still in catalog.tsv, never installed). Ig3dEditor: owner, 16 Nov:
 # it ships as the standalone edition (LIB_EDITOR main; the earlier one is tag edition/known-works)
 HOLD = {"Ig3dEditor"}
