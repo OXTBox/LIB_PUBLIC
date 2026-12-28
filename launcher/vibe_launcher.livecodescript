@@ -1044,7 +1044,8 @@ function VL.OpenComfy pGame
    if pGame is empty then
       show stack "ComfyGames"
    else
-      put value("CG.FileOf(" & quote & pGame & quote & ")", stack "ComfyGames") into gVibeKit["game"]
+      dispatch function "CG.FileOf" to stack "ComfyGames" with pGame
+      put the result into gVibeKit["game"]
       if gVibeKit["game"] is empty then return "it is not in Comfy Games' list."
    end if
    put "ComfyGames" into gVibeKit["window"]

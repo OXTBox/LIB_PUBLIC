@@ -7,8 +7,9 @@ Version 0.9.3   not finished
   - Your own games are in the list: the ones kept with "Save game as...", and whole ones you or an AI wrote. New filter: My games.
   - The tools are in the list: Menu Screen Maker, BitEditor, Energy Editor, Face Studio and Comfy Games with its 35 games.
     What you make with them is saved in Documents. New filter: Tools.
+  - Amazing Couple plays the mazes you change in BitEditor.
   - Comfy Games: "Make a new one" works (it needs Python 3 on your computer).
-  - How to write a game is in the install, and the editing examples with their maps.
+  - How to write a game is in the install, and the map editing lessons (E01 to E15, text files to read).
   - 66 titles: uDead Hiding Test, a test of our own, is out.
 
 Version 0.9.2   27 December 2026   (a trial, never public)
