@@ -11,3 +11,4 @@
 - 27 Dec 2026: opened (Opus).
 - 27 Dec 2026, evening: LIB_GENERICA public, 15 games added, merged (Opus).
 - 27 Dec 2026, late: Windows installer, program and xtsfx built; all 69 titles played from it (Opus).
+- 28 Dec 2026: the installer is on itch.io and works on a Windows 11 laptop (the owner). Open: the same file as a GitHub release, if wanted.

@@ -25,7 +25,7 @@ switched off, the 15 new ones among them: all start, draw their first screen and
 ## The Windows installer, 27 December, late
 Made by `make_setup.py` from a second, fresh download, with the program and the sound maker built that evening. `windows/test_setup.py`: all pass (installs, updates, uninstalls, refuses
 a folder with other things in it, keeps games somebody changed). All 69 titles of that evening were started from what it installs and seen drawing their game; all close clean. PLAY in the library works. A game from
-outside the library: it asks first. Not tried: Program Files with Windows' permission question, a PC that is not ours, Windows 11, Windows' warning for an unsigned file from the internet, the pause screen, Controls, sound by ear.
+outside the library: it asks first. Then the owner put it on itch.io, downloaded it on a Windows 11 laptop, installed it, played many games and opened the editors: it works (28 Dec).
 
 ## Good to know
 - `verify` checks a game's data only when the program is there. "owner PC only" in its list means: found in the projects folder it was pointed at.
