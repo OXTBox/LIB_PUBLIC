@@ -426,8 +426,8 @@ command VL.BuildUI
       set the textSize of it to 20
       set the textStyle of it to "bold"
       set the rect of it to 16, 10, 400, 44
-      put "VIBECODE3D  LIBRARY" into it
    end if
+   put "VIBECODE3D  LIBRARY" into field "Header" of me
    if there is not a button "Filter" of me then
       create button "Filter" in card 1 of me
       set the style of it to "menu"
@@ -974,6 +974,7 @@ command VL.PortSwitch pOn
       if "LIB_MCP" is not among the lines of the stacksInUse then start using stack VL.PortLib()
       DevServer.Start VL.Port(), the short name of me
       put the result into tSaid
+      if VL.PortOn() then put "The AI port is on, number" && VL.Port() & ". This computer only." into tSaid
    else if VL.PortOn() then
       DevServer.Stop
       put "The AI port is closed. A game already open keeps its own until you close it." into tSaid
