@@ -46,8 +46,16 @@ end openStack
 
 on closeStackRequest
    set the destroyStack of me to true
+   -- the program ends with its window. With the AI port on it stayed, unseen, its port open (28 Dec 2026)
+   if the environment is "standalone application" then send "VL.Quit" to me in 10 milliseconds
    pass closeStackRequest
 end closeStackRequest
+
+-- the setting stays: a port left on is on again next time
+command VL.Quit
+   if VL.PortOn() then DevServer.Stop
+   quit
+end VL.Quit
 
 command VL.Start
    local tFolder, tWhy, tPort
@@ -974,7 +982,9 @@ command VL.PortSwitch pOn
       if "LIB_MCP" is not among the lines of the stacksInUse then start using stack VL.PortLib()
       DevServer.Start VL.Port(), the short name of me
       put the result into tSaid
-      if VL.PortOn() then put "The AI port is on, number" && VL.Port() & ". This computer only." into tSaid
+      if VL.PortOn() then
+         put "The AI port is on, number" && VL.Port() & ". This computer only." into tSaid
+      end if
    else if VL.PortOn() then
       DevServer.Stop
       put "The AI port is closed. A game already open keeps its own until you close it." into tSaid
