@@ -1,0 +1,24 @@
+# Installed from GitHub only, 27 December 2026 (tg-13)
+
+`get_everything.bat` from GitHub, run on Windows without a login, into an empty folder; then `vibeinstall.py install --user Public` with `VIBE_PROJECTS` on that folder.
+54 titles installed. 17 were started as real programs with the way back to our own PC switched off: all 17 play and close clean. The library window opens and lists all 54.
+
+## Found
+| | What a stranger meets | Now |
+|---|---|---|
+| 1 | **The program is not on GitHub**, only its stack; without it nothing starts, and the installer did not say so | it says so; for this test the program was built in OXT-Beyond from the downloaded stack. Open: a release with the program in it |
+| 2 | The installer stopped halfway: LIB_GENERICA is not public | goes on without it (branch install-from-github) |
+| 3 | It stopped again at Photon Ball: a fresh download has only the main branches | takes main |
+| 4 | Amazing Couple did not start: three parts were never packed | packed, plays |
+| 5 | Photon Ball and Vector Toss played without their stamina rules | packed |
+| 6 | `get_everything.bat` asks for LIB_GENERICA: a login window opens. It says "Done" even when every download fails | open |
+| 7 | Genetic Anomaly asks for LIB_GENERICA's word sets; it plays without them | open, with 6 |
+| 8 | The sound editor's sound maker (xtsfx) has no built copy on GitHub | open |
+| 9 | 15 games on GitHub are not in the installer's list (`catalog.tsv`) | open: which ones ship? |
+| 10 | The installer runs in Linux (WSL) only | open: a stranger needs a Windows installer, or a zip |
+
+## Good to know
+- `verify` checks a game's data only when the program is there. "owner PC only" in its list means: found in the projects folder it was pointed at.
+- Build the program with its stack visible; an invisible stack makes a program without a window. The builder never overwrites: a second build goes to `Vibecode3D Library1`.
+- Not tried: a second Windows account, the "not signed" warning of a file from a browser, the other 37 titles, sound.
+- Seen once: in Vector Toss the STAMINA line runs over the words under it.
