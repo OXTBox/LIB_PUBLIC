@@ -1,7 +1,7 @@
 script "Vibecode3D_Launcher"
 ######################################################################################
 ## STACK SCRIPT: "Vibecode3D_Launcher"  (LIB_PUBLIC/launcher, 15 Nov 2026, Opus)
-## The Vibecode3D library app for an installed PC (the V: simulation, LIB_PUBLIC/install/
+## The Vibecode3D library app for an installed PC (the V: simulation, LIB_INSTALLER/
 ## LAYOUT.md): Steam's library window, made in OXT-Beyond and saved as a standalone that sits
 ## beside Vibecode3D.exe in  Program Files (x86)\Vibecode3D\.
 ##
@@ -10,6 +10,14 @@ script "Vibecode3D_Launcher"
 ## Started with a game folder  that game in its own window (one game per program: the engine
 ##   ( -game <folder>  or       keeps its state in globals). Play starts a second copy of this
 ##     just <folder> )          program this way, so closing the library leaves games running.
+## Started with  -mine <name>  the same for a game of the user's own (below), by its name.
+##   a number after those      the AI port that copy listens on; it counts only while the user has the AI port on.
+##
+## THE USER'S OWN GAMES: Documents\Vibecode3D\Data\Games\<name>\ (LIB_CONFIG, Config.GamesFolder). Its game.txt says
+##   base <tab> <Game>         a game kept with "Save game as...": the script of that game, its own look, or
+##   script <tab> <file>       a whole game, made by the user or by an AI. The program's own folder may not be writable.
+##   Being there makes a game one of the library's: it plays without the question a game from elsewhere gets.
+## THE AI PORT (LIB_MCP, in Vibecode3D Common): the button at the top right. Off until the user turns it on.
 ##
 ## Where things are (all found from the program's own folder, never from one PC's paths):
 ##   <install>\vibeapps\                     the default library; more in libraryfolders.txt
@@ -24,6 +32,7 @@ constant kW = 960
 constant kH = 600
 constant kListW = 300
 constant kCommonRel = "Vibecode3D Common/Engine"
+constant kPort = 8771          -- LIB_PORTS/ports.tsv: the AI port of the downloads; a game takes the next one up
 
 local sRoot, sGames, sOrder, sFilter, sSel, sTestRoot
 
@@ -41,8 +50,9 @@ on closeStackRequest
 end closeStackRequest
 
 command VL.Start
-   local tFolder, tWhy
+   local tFolder, tWhy, tPort
    put VL.GameArg() into tFolder
+   put VL.PortArg() into tPort
    if the environment is "standalone application" then VL.Log "started:" && $# && "arguments: [" & $1 & "] [" & $2 & "] game folder: [" & tFolder & "]"
    if tFolder is not empty then
       hide me
@@ -62,6 +72,8 @@ command VL.Start
             answer "Vibecode3D could not start this game:" & return & tWhy
             quit
          end if
+      else if tPort is not empty then
+         VL.GamePort tPort
       end if
       -- this copy only plays the game: once its window is open, the library stack goes
       -- (destroyStack true); if no game window opened, this copy closes and quits
@@ -70,6 +82,7 @@ command VL.Start
    end if
    VL.BuildUI
    VL.Refresh
+   VL.PortStart
 end VL.Start
 
 -- the game folder from the command line: -game <folder>, or a folder holding game.txt
@@ -82,9 +95,30 @@ function VL.GameArg
       return empty
    end try
    if tA is "-game" then return tB
+   if tA is "-mine" then
+      -- a name only, never a path
+      if tB is empty or tB contains "/" or tB contains "\" or tB contains ".." then return empty
+      if VL.MineFolder() is empty then return empty
+      return VL.MineFolder() & "/" & tB
+   end if
    if tA is not empty and there is a file (tA & "/game.txt") then return tA
    return empty
 end VL.GameArg
+
+-- the number after -game <folder> or -mine <name>: never on the word of a command line alone
+function VL.PortArg
+   local tPort, tErr
+   try
+      if $1 is not "-game" and $1 is not "-mine" then return empty
+      put $3 into tPort
+   catch tErr
+      return empty
+   end try
+   if not VL.PortValid(tPort) then return empty
+   if not VL.UseConfig() then return empty
+   if Config.Get("ai_port_library", "on", false) is not true then return empty
+   return tPort
+end VL.PortArg
 
 -- is this folder one of the library folders' own games? (directly in <library>/common, no ".." in it)
 function VL.InLibrary pFolder
@@ -99,6 +133,7 @@ function VL.InLibrary pFolder
    repeat for each line tLib in VL.Libraries()
       if toLower(item 1 to -2 of pFolder) is toLower(tLib & "/common") then return true
    end repeat
+   if VL.MineFolder() is not empty and toLower(item 1 to -2 of pFolder) is toLower(VL.MineFolder()) then return true
    return false
 end VL.InLibrary
 
@@ -114,6 +149,33 @@ function VL.Root
    replace "\" with "/" in sRoot
    return sRoot
 end VL.Root
+
+-- the first library's shared folder: the engine and the LIBs, for games that have none beside them
+function VL.Common
+   return VL.Root() & "/vibeapps/common/Vibecode3D Common"
+end VL.Common
+
+function VL.UseConfig
+   local tFile, tErr
+   if "LIB_CONFIG" is among the lines of the stacksInUse then return true
+   put VL.Common() & "/LIB_CONFIG/livecode/lib_config.livecodescript" into tFile
+   if there is not a file tFile then return false
+   try
+      start using stack tFile
+   catch tErr
+      return false
+   end try
+   return true
+end VL.UseConfig
+
+-- where the user's own games are; empty: not known
+function VL.MineFolder
+   local tPath
+   if not VL.UseConfig() then return empty
+   put Config.GamesFolder() into tPath
+   replace "\" with "/" in tPath
+   return tPath
+end VL.MineFolder
 
 -------------------------------------------------------------------- reading the libraries
 
@@ -196,14 +258,51 @@ command VL.Scan
          put (tM["installdir"] is not empty) into sGames[tId]["manifest"]
       end repeat
    end repeat
+   VL.ScanMine
 end VL.Scan
 
--- the ids shown for the filter (All, Games, Betas, Tools), by name
+-- the user's own games: saved with "Save game as...", or whole ones
+command VL.ScanMine
+   local tDir, tG, tId
+   if VL.MineFolder() is empty or there is not a folder VL.MineFolder() then exit VL.ScanMine
+   repeat for each line tDir in folders(VL.MineFolder())
+      if char 1 of tDir is "." or tDir is empty then next repeat
+      put VL.ReadKV(VL.MineFolder() & "/" & tDir & "/game.txt") into tG
+      if tG["base"] is empty and tG["script"] is empty then next repeat      -- only the user's changes to a game
+      if tG["base"] is not empty and VL.IdOfKey(tG["base"]) is empty then next repeat     -- the game it is made from is not here
+      put "mine:" & tDir into tId
+      put tG into sGames[tId]
+      if tG["name"] is empty then put tDir into sGames[tId]["name"]
+      put "game" into sGames[tId]["kind"]
+      put "mine" into sGames[tId]["branch"]
+      put tDir into sGames[tId]["mine"]
+      put VL.MineFolder() & "/" & tDir into sGames[tId]["folder"]
+      put true into sGames[tId]["manifest"]
+   end repeat
+end VL.ScanMine
+
+-- the title whose script is Vibecode3D_Play_<key>; empty: none
+function VL.IdOfKey pKey
+   local tId
+   repeat for each key tId in sGames
+      if sGames[tId]["script"] is "Vibecode3D_Play_" & pKey & ".livecodescript" and sGames[tId]["mine"] is empty then return tId
+   end repeat
+   return empty
+end VL.IdOfKey
+
+-- a title's script file: a saved game has the one of the game it is made from
+function VL.ScriptOf pId
+   if sGames[pId]["base"] is not empty then return VL.ScriptOf(VL.IdOfKey(sGames[pId]["base"]))
+   return sGames[pId]["folder"] & "/" & sGames[pId]["script"]
+end VL.ScriptOf
+
+-- the ids shown for the filter (All, Games, My games, Betas, Tools), by name
 function VL.Ordered pFilter
    local tId, tOut
    repeat for each key tId in sGames
       if pFilter is "Games" and sGames[tId]["kind"] is not "game" then next repeat
       if pFilter is "Tools" and sGames[tId]["kind"] is not "tool" then next repeat
+      if pFilter is "My games" and sGames[tId]["mine"] is empty then next repeat
       if pFilter is "Betas" and sGames[tId]["branch"] is not "beta" then next repeat
       -- a title marked "listed last" in its game.txt goes after the rest (p1-26: the old Dot Maze)
       if sGames[tId]["listed"] is "last" then put "2" after tOut else put "1" after tOut
@@ -223,7 +322,7 @@ end VL.Ordered
 -- what a game's script header says (as LIB_DEV's GL.Info): about, keys, rules
 function VL.Info pId
    local tScript, tInfo, tLine, tText, tMode
-   put VL.ReadText(sGames[pId]["folder"] & "/" & sGames[pId]["script"]) into tScript
+   put VL.ReadText(VL.ScriptOf(pId)) into tScript
    repeat for each line tLine in line 1 to 30 of tScript
       if not (tLine begins with "##") then
          if tLine is not empty then exit repeat
@@ -250,9 +349,9 @@ function VL.Check pId
    local tOut, tF, tD
    put sGames[pId]["folder"] into tF
    if there is not a file (tF & "/game.txt") then put "no game.txt" & return after tOut
-   if sGames[pId]["script"] is empty then
+   if sGames[pId]["script"] is empty and sGames[pId]["base"] is empty then
       put "game.txt names no script" & return after tOut
-   else if VL.ReadText(tF & "/" & sGames[pId]["script"]) is empty then
+   else if VL.ReadText(VL.ScriptOf(pId)) is empty then
       put "missing: " & sGames[pId]["script"] & return after tOut
    end if
    set the itemDelimiter to comma
@@ -274,6 +373,8 @@ function VL.EngineFile pFolder, pName
    if item -1 of tPath is empty then delete item -1 of tPath
    delete item -1 of tPath
    put tPath & "/" & kCommonRel & "/" & pName into tPath
+   if there is a file tPath then return tPath
+   put VL.Common() & "/Engine/" & pName into tPath      -- a game of the user's own has no Common beside it
    if there is a file tPath then return tPath
    return empty
 end VL.EngineFile
@@ -331,7 +432,7 @@ command VL.BuildUI
       create button "Filter" in card 1 of me
       set the style of it to "menu"
       set the menuMode of it to "option"
-      set the text of it to "All titles" & return & "Games" & return & "Betas" & return & "Tools"
+      set the text of it to "All titles" & return & "Games" & return & "My games" & return & "Betas" & return & "Tools"
       set the label of it to "All titles"
       set the rect of it to 16, 52, kListW, 76
    end if
@@ -370,6 +471,27 @@ command VL.BuildUI
    set the rect of button "Folder" of me to kListW + 156, 96, kListW + 276, 128
    set the label of button "Verify" of me to "Verify Files"
    set the rect of button "Verify" of me to kListW + 288, 96, kListW + 408, 128
+   -- the AI port: its button at the top right, and its page's own controls, in the place of the three above
+   repeat for each item tObj in "AIPort,PortSwitch,PortCopy,PortChange"
+      if there is not a button tObj of me then
+         create button tObj in card 1 of me
+         set the style of it to "standard"
+      end if
+   end repeat
+   set the rect of button "AIPort" of me to kW - 196, 12, kW - 16, 40
+   set the rect of button "PortSwitch" of me to kListW + 24, 96, kListW + 144, 128
+   set the label of button "PortCopy" of me to "Copy How to Connect"
+   set the rect of button "PortCopy" of me to kListW + 156, 96, kListW + 336, 128
+   set the label of button "PortChange" of me to "Set Number"
+   set the rect of button "PortChange" of me to kListW + 416, 96, kListW + 516, 128
+   if there is not a field "PortNumber" of me then
+      create field "PortNumber" in card 1 of me
+      set the backgroundColor of it to "28,31,42"
+      set the textSize of it to 16
+      set the autoTab of it to true
+      set the rect of it to kListW + 348, 98, kListW + 410, 126
+   end if
+   VL.PortPage false
    if there is not a field "Details" of me then
       create field "Details" in card 1 of me
       set the lockText of it to true
@@ -399,6 +521,7 @@ command VL.Refresh
       add 1 to tN
       put tN & tab & sGames[tId]["name"] into tSel
       if sGames[tId]["branch"] is "beta" then put "   (beta)" after tSel
+      if sGames[tId]["branch"] is "mine" then put "   (yours)" after tSel
       put tSel & return after tList
    end repeat
    delete last char of tList
@@ -409,6 +532,7 @@ command VL.Refresh
       VL.Say "0 titles"
       exit VL.Refresh
    end if
+   set the wholeMatches to true
    put lineOffset(sSel, sOrder) into tSel
    if sSel is empty or tSel is 0 then put 1 into tSel
    VL.Select tSel
@@ -420,6 +544,7 @@ command VL.Select pLine
    put line pLine of sOrder into tId
    if tId is empty then exit VL.Select
    put tId into sSel
+   VL.PortPage false
    set the hilitedLine of field "Games" of me to pLine
    put pLine & "  " & sGames[tId]["name"] into field "Title" of me
    put VL.Info(tId) into tInfo
@@ -427,14 +552,20 @@ command VL.Select pLine
    if tInfo["keys"] is not empty then put "CONTROLS" & return & tInfo["keys"] & return after tText
    if tInfo["rules"] is not empty then put "RULES" & return & tInfo["rules"] & return after tText
    put "----" & return after tText
-   put "App" && tId && "|" && sGames[tId]["kind"] after tText
+   if sGames[tId]["mine"] is empty then
+      put "App" && tId && "|" && sGames[tId]["kind"] after tText
+   else if sGames[tId]["base"] is not empty then
+      put "Your own, saved from" && sGames[VL.IdOfKey(sGames[tId]["base"])]["name"] after tText
+   else
+      put "Your own game" after tText
+   end if
    if sGames[tId]["branch"] is "beta" then put "  |  beta (" & sGames[tId]["ref"] & ")" after tText
    put return after tText
    if sGames[tId]["updated"] is not empty then put "Updated" && sGames[tId]["updated"] & return after tText
    if sGames[tId]["size"] is not empty then put "Size" && VL.Size(sGames[tId]["size"]) & return after tText
    put VL.WinPath(sGames[tId]["folder"]) after tText
    put tText into field "Details" of me
-   set the enabled of button "Play" of me to (sGames[tId]["script"] is not empty)
+   set the enabled of button "Play" of me to (sGames[tId]["script"] is not empty or sGames[tId]["base"] is not empty)
 end VL.Select
 
 function VL.Size pBytes
@@ -468,6 +599,19 @@ on mouseUp
          break
       case "Verify"
          VL.VerifyAll
+         break
+      case "AIPort"
+         VL.PortPage true
+         break
+      case "PortSwitch"
+         VL.PortSwitch (not VL.PortOn())
+         break
+      case "PortCopy"
+         set the clipboardData["text"] to VL.PortHowTo()
+         VL.Say "Copied. Paste it to your AI."
+         break
+      case "PortChange"
+         VL.PortSet word 1 of field "PortNumber" of me
          break
    end switch
 end mouseUp
@@ -504,7 +648,7 @@ command VL.PlaySelected
    local tWhy
    if sSel is empty then exit VL.PlaySelected
    if the environment is "standalone application" then
-      put VL.LaunchCopy(sGames[sSel]["folder"]) into tWhy
+      put VL.LaunchCopy(sGames[sSel]["folder"], sGames[sSel]["mine"]) into tWhy
    else
       put VL.Play(sGames[sSel]["folder"], false) into tWhy
    end if
@@ -519,7 +663,8 @@ end VL.PlaySelected
 -- returns at once: this library is then free to answer the copy's relaunch message (a new copy
 -- waits for that answer). 'launch ... with' kept the library busy, and the first Play only
 -- opened another library (16 Nov).
-function VL.LaunchCopy pFolder
+-- pMine: a game of the user's own goes by its name (its path may hold letters the command line loses)
+function VL.LaunchCopy pFolder, pMine
    local tExe, tErr, tCmd, tOut
    put the effective filename of me into tExe
    if tExe is empty then return "this program's own file is unknown"
@@ -533,7 +678,13 @@ function VL.LaunchCopy pFolder
       end try
       return empty
    end if
-   put "start " & quote & quote & space & quote & VL.WinPath(tExe) & quote & " -game " & quote & VL.WinPath(pFolder) & quote into tCmd
+   put "start " & quote & quote & space & quote & VL.WinPath(tExe) & quote into tCmd
+   if pMine is empty then
+      put " -game " & quote & VL.WinPath(pFolder) & quote after tCmd
+   else
+      put " -mine " & quote & pMine & quote after tCmd
+   end if
+   if VL.PortOn() then put " " & VL.Port() + 1 after tCmd
    VL.Log "play:" && tCmd
    set the hideConsoleWindows to true
    try
@@ -606,12 +757,24 @@ end VL.VerifyAll
 -- a game's folder in its own window (as LIB_DEV's GL.Open, from the install's own files).
 -- pQuitOnClose: closing the window ends the program. Returns empty, or why it could not.
 function VL.Play pFolder, pQuitOnClose
-   local tG, tFile, tScript, tEngine, tPlayer, tNotes, tName, tStack, tInfo, tErr, tLevels, tAt
+   local tVersion, tG, tFile, tScript, tEngine, tPlayer, tNotes, tName, tStack, tInfo, tErr, tLevels, tAt
    global gV3DSkin
    replace "\" with "/" in pFolder
    if char -1 of pFolder is "/" then delete char -1 of pFolder
    put VL.ReadKV(pFolder & "/game.txt") into tG
+   if tG["base"] is not empty then
+      -- saved with "Save game as...": the script of the game it is made from, under its own name
+      set the itemDelimiter to "/"
+      put item -1 of pFolder into tVersion
+      set the itemDelimiter to comma
+      if sGames is empty then VL.Scan
+      put VL.IdOfKey(tG["base"]) into tAt
+      if tAt is empty then return "the game it is made from is not here:" && tG["base"]
+      put sGames[tAt]["folder"] into pFolder
+      put sGames[tAt]["script"] into tG["script"]
+   end if
    if tG["script"] is empty then return "not a game folder (no game.txt):" && pFolder
+   if tG["script"] contains "/" or tG["script"] contains "\" then return "game.txt: the script is a file beside it, without a folder"
    put pFolder & "/" & tG["script"] into tFile
    put VL.ReadText(tFile) into tScript
    if tScript is empty then return "no game script:" && tFile
@@ -640,6 +803,7 @@ function VL.Play pFolder, pQuitOnClose
    put item 1 of tName into tName
    VL.Audio pFolder, tName, tFile
    put "Play" && tName into tStack
+   if tVersion is not empty then put "Play" && tVersion into tStack
    if there is a stack tStack then close stack tStack
    lock messages
    create invisible stack tStack
@@ -671,7 +835,12 @@ function VL.Play pFolder, pQuitOnClose
       if tAt is an integer and tAt > 0 and tAt < 100 then put tAt into tLevels
    end if
    set the uGame of stack tStack to tName
+   if tVersion is not empty then
+      set the uBase of stack tStack to tName
+      set the uGame of stack tStack to tVersion
+   end if
    set the uScriptFile of stack tStack to tFile
+   set the uLibs of stack tStack to VL.Common()
    set the uLevels of stack tStack to tLevels
    set the uQuitOnClose of stack tStack to (pQuitOnClose is true)
    set the uErrorFile of stack tStack to VL.ErrorFile()
@@ -732,6 +901,178 @@ command VL.Log pText
    catch tErr
    end try
 end VL.Log
+
+-------------------------------------------------------------------- the AI port (LIB_MCP), as in LIB_DEV's Game Browser
+
+function VL.PortValid pPort
+   return pPort is an integer and pPort >= 1024 and pPort <= 65534
+end VL.PortValid
+
+function VL.PortOn
+   local tErr
+   try
+      return DevServer.Running()
+   catch tErr
+      return false
+   end try
+end VL.PortOn
+
+function VL.Port
+   local tPort
+   put kPort into tPort
+   if VL.UseConfig() then put Config.Get("ai_port_library", "port", kPort) into tPort
+   if not VL.PortValid(tPort) then return kPort
+   return tPort
+end VL.Port
+
+function VL.PortLib
+   return VL.Common() & "/LIB_MCP/livecode/lib_mcp.livecodescript"
+end VL.PortLib
+
+-- its button says at all times whether it is on
+command VL.PortShow
+   if there is not a button "AIPort" of me then exit VL.PortShow
+   if VL.PortOn() then
+      set the label of button "AIPort" of me to "AI port: ON (" & VL.Port() & ")"
+      set the backgroundColor of button "AIPort" of me to "255,190,60"
+      set the foregroundColor of button "AIPort" of me to "20,16,0"
+      set the label of button "PortSwitch" of me to "TURN OFF"
+   else
+      set the label of button "AIPort" of me to "AI port: off"
+      set the backgroundColor of button "AIPort" of me to "44,49,66"
+      set the foregroundColor of button "AIPort" of me to "220,226,240"
+      set the label of button "PortSwitch" of me to "TURN ON"
+   end if
+end VL.PortShow
+
+-- pOn: the port's page in the place of a game's; false: its controls away, the game's back
+command VL.PortPage pOn
+   local tObj
+   repeat for each item tObj in "Play,Folder,Verify"
+      set the visible of button tObj of me to not pOn
+   end repeat
+   repeat for each item tObj in "PortSwitch,PortCopy,PortChange"
+      set the visible of button tObj of me to pOn
+   end repeat
+   set the visible of field "PortNumber" of me to pOn
+   VL.PortShow
+   if not pOn then exit VL.PortPage
+   set the hilitedLine of field "Games" of me to empty
+   put "AI port" into field "Title" of me
+   put VL.Port() into field "PortNumber" of me
+   put VL.PortText() into field "Details" of me
+end VL.PortPage
+
+-- remembered: a library closed with the port on opens with it on
+command VL.PortSwitch pOn
+   local tSaid
+   if pOn then
+      if there is not a file VL.PortLib() then
+         VL.Say "Not found:" && VL.WinPath(VL.PortLib())
+         exit VL.PortSwitch
+      end if
+      if "LIB_MCP" is not among the lines of the stacksInUse then start using stack VL.PortLib()
+      DevServer.Start VL.Port(), the short name of me
+      put the result into tSaid
+   else if VL.PortOn() then
+      DevServer.Stop
+      put "The AI port is closed. A game already open keeps its own until you close it." into tSaid
+   end if
+   if VL.UseConfig() then Config.Set "ai_port_library", "on", VL.PortOn()
+   VL.PortShow
+   if the visible of button "PortSwitch" of me then put VL.PortText() into field "Details" of me
+   VL.Say tSaid
+end VL.PortSwitch
+
+command VL.PortSet pPort
+   if not VL.PortValid(pPort) then
+      VL.Say "A port is a whole number from 1024 to 65534."
+      put VL.Port() into field "PortNumber" of me
+      exit VL.PortSet
+   end if
+   if not VL.UseConfig() then exit VL.PortSet
+   Config.Set "ai_port_library", "port", pPort
+   if VL.PortOn() then VL.PortSwitch true
+   VL.PortPage true
+   VL.Say "The AI port's number is" && pPort & "."
+end VL.PortSet
+
+command VL.PortStart
+   if VL.UseConfig() and Config.Get("ai_port_library", "on", false) is true then VL.PortSwitch true
+end VL.PortStart
+
+-- the copy that plays a game: its own port, for as long as its window is open
+command VL.GamePort pPort
+   local tLine
+   if there is not a file VL.PortLib() then exit VL.GamePort
+   repeat for each line tLine in the openStacks
+      if tLine begins with "Play " then
+         start using stack VL.PortLib()
+         DevServer.Start pPort, tLine
+         VL.Log "the game's AI port:" && the result
+         exit repeat
+      end if
+   end repeat
+end VL.GamePort
+
+function VL.PortText
+   local tOn
+   put "off" into tOn
+   if VL.PortOn() then put "ON" into tOn
+   return "The AI port is" && tOn & ". Its number:" && VL.Port() & return & return & \
+         "It lets an AI on this computer make and change games: write one, start it, look at it and read the errors." & return & return & \
+         "BEFORE YOU TURN IT ON" & return & \
+         "A program that uses it can run any script with the same rights as you: read, change and delete files." && \
+         "It answers this computer only, and only with the password in its token file (new each time). Turn it off when you are done." & return & return & \
+         "Copy How to Connect: paste that to your AI." & return & \
+         "A game started while the port is on listens on the next number up." & return & \
+         "Left on, it is on again the next time you open Vibecode3D." & return & return & \
+         "Games made by you or your AI are in" & return & VL.WinPath(VL.MineFolder())
+end VL.PortText
+
+function VL.PortHowTo
+   return "Vibecode3D is running on this computer and listens on http://127.0.0.1:" & VL.Port() & return & \
+         "Every request needs the header X-Token: line 1 of C:\LIB_MCP\devtoken_" & VL.Port() & ".txt" & return & \
+         "A game started from it listens on" && VL.Port() + 1 && "(its own token file, the same way)." & return & \
+         "Read this first:" && VL.WinPath(VL.Common() & "/LIB_PUBLIC/launcher/FOR_AI.md") & return & \
+         "New games go in" && VL.WinPath(VL.MineFolder())
+end VL.PortHowTo
+
+-- what an AI needs of the library: the titles, and play one by its name
+function VL.Titles
+   return field "Games" of me
+end VL.Titles
+
+function VL.PlayNamed pName
+   local tId, tN
+   put "All titles" into sFilter
+   set the label of button "Filter" of me to sFilter
+   VL.Refresh
+   repeat for each line tId in sOrder
+      add 1 to tN
+      if sGames[tId]["name"] is pName or (sGames[tId]["mine"] is not empty and sGames[tId]["mine"] is pName) then
+         VL.Select tN
+         VL.PlaySelected
+         return field "Status" of me
+      end if
+   end repeat
+   return "not in the library:" && pName
+end VL.PlayNamed
+
+-- the port's /run and /eval land here, so they can use this stack's own handlers
+on DevServer.Exec pCode
+   local tErr
+   try
+      do pCode
+      return the result
+   catch tErr
+      return "ERROR:" & return & tErr
+   end try
+end DevServer.Exec
+
+function DevServer.Eval pCode
+   return value(pCode)
+end DevServer.Eval
 
 -------------------------------------------------------------------- test hooks
 

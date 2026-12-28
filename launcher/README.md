@@ -20,6 +20,9 @@ Vibecode3D install on V:, made in OXT-Beyond. Draft 1, Opus, 15 Nov 2026.
 - **Play** (or Enter, or a double-click) starts a second copy of the program with the game's
   folder. That's one game per program, because the engine keeps its state in globals.
   Closing the library leaves games running.
+- **Your own games** (Documents\Vibecode3D\Data\Games): the ones kept with "Save game as..." and whole ones, marked (yours).
+  They play without the question a game from elsewhere gets.
+- **AI port** (top right): LIB_MCP on 8771, off until the user turns it on; a game takes the next number. `FOR_AI.md` is what an AI reads.
 - **Show Folder** opens the game's folder in Explorer.
 - **Verify Files** checks every folder: game.txt, the script, the data folders, the manifest
   and the engine in Vibecode3D Common.
