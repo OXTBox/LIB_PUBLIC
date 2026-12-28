@@ -7,7 +7,10 @@ in for any PC's C:), and a simulation of what real people do to it. Made 2026-11
 |---|---|
 | `LAYOUT.md` | where everything goes, Steam and Windows side by side; what broke; the proposed design; questions |
 | `vibeinstall.py` | the installer: `install`, `verify`, `status`, `uninstall [--purge]`, `manifests`, `catalog`. Public games come from LIB_GAMES `install-findfile` while it exists (else main) |
-| `catalog.tsv` | the 50 titles with app ids, from LIB_GAMES `main` (public) and the `spark-roadtrip` and `vector-toss` branches (betas) |
+| `windows/` | **the installer for real PCs**: `Vibecode3D-Setup.exe`, no WSL needed; its README says how to build and test it |
+| `make_setup.py` | builds that installer from a GitHub download |
+| `catalog.tsv` | the titles with app ids |
+| `GITHUB_INSTALL_RESULTS.md` | what broke when we installed from a GitHub download |
 | `escape_sim.py` | gives each persona a simulated PC (`V:\_SimPCs\<id>\C`, `D`, `E`), plays out their habits, then runs real Windows probes |
 | `ESCAPES_RESULTS.md` | the last run: each persona TODAY and with the PROPOSED design, and the probe results |
 
