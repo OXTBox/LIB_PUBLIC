@@ -51,7 +51,7 @@ KEEP = {
 }
 BENCH_KEEP = {BRIDGE: ["testbench/", "LICENSE", "README.md"], "LIB_SHADERS": [""]}
 DROP = re.compile(r"(^|/)(tests?|__pycache__|\.git[a-z]*|screens|\.claude|input|Archive|Previous_Handoffs)(/|$)|\.(exe|gif|mp4|lnk|bat)$|"
-                  r"iGame3D_XT|igame3D_2008|HANDOFF|(^|/)CLAUDE\.md$|Simple_Test|_Launcher\.livecode$|uDead_CullTest|Vibecode3D_Play_demo|:Zone", re.I)
+                  r"iGame3D_XT|igame3D_2008|HANDOFF|(^|/)CLAUDE\.md$|Simple_Test|_Launcher\.livecode$|uDead_CullTest|:Zone", re.I)
 # the motion clips our games use, and no others (the owner, 16 Nov)
 CLIPS = {"Animazoo_Jumping_-_Hopping", "Animazoo_Running_-_Jog", "Animazoo_gangster_walk", "Animazoo_hands_on_hips", "Animazoo_talking_gesturing",
          "Animazoo_walking_waving", "Harold_Lloyd_Safety_Last_1923", "iGame3D_reachhigh", "iGame3D_throwtoss1", "iGame3D_underHandThrow", "proc_walk"}

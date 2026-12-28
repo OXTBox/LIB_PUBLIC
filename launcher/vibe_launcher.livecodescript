@@ -46,6 +46,15 @@ command VL.Start
    if the environment is "standalone application" then VL.Log "started:" && $# && "arguments: [" & $1 & "] [" & $2 & "] game folder: [" & tFolder & "]"
    if tFolder is not empty then
       hide me
+      -- a game that is not in a library folder: somebody else may have made it, so ask first (27 Dec 2026)
+      if the environment is "standalone application" and not VL.InLibrary(tFolder) then
+         answer warning "This game is not in your Vibecode3D library:" & return & VL.WinPath(tFolder) & return & return & \
+               "A game can do whatever a program can. Play it only if you know where it comes from." with "Play it" or "Cancel"
+         if it is not "Play it" then
+            quit
+            exit VL.Start
+         end if
+      end if
       put VL.Play(tFolder, true) into tWhy
       if tWhy is not empty then
          VL.Log "could not start" && tFolder & ":" && tWhy
@@ -76,6 +85,22 @@ function VL.GameArg
    if tA is not empty and there is a file (tA & "/game.txt") then return tA
    return empty
 end VL.GameArg
+
+-- is this folder one of the library folders' own games? (directly in <library>/common, no ".." in it)
+function VL.InLibrary pFolder
+   local tLib, tDir
+   replace "\" with "/" in pFolder
+   repeat while char -1 of pFolder is "/"
+      delete char -1 of pFolder
+   end repeat
+   set the itemDelimiter to "/"
+   put item -1 of pFolder into tDir
+   if tDir is empty or tDir is "." or tDir is ".." then return false
+   repeat for each line tLib in VL.Libraries()
+      if toLower(item 1 to -2 of pFolder) is toLower(tLib & "/common") then return true
+   end repeat
+   return false
+end VL.InLibrary
 
 -- the install folder: beside the program (standalone), else the simulated PC's V: drive
 function VL.Root

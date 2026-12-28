@@ -158,7 +158,7 @@ def load_persona(name):
 
 # ---------------------------------------------------------------- the catalog
 
-TOOLS = {"Simple_Test1", "Simple_Test2", "Ig3dEditor", "Face", "demo", "uDead_CullTest"}
+TOOLS = {"Simple_Test1", "Ig3dEditor", "Face", "uDead_CullTest"}
 # what the games load from other LIBs, shipped in Vibecode3D Common as <LIB>/<path>
 # (LIB_MOCAP/library holds Animazoo-derived clips: rights unsettled, fine on this drive, a
 #  release blocker for a public build)
