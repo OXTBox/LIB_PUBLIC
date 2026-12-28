@@ -390,6 +390,23 @@ PLAYER_LOG_OLD = 'GL.Projects() & "/LIB_LLMIN/LIB_DEV/GAME_PLAYER_ERRORS.txt"'
 PLAYER_LOG_NEW = 'the uErrorFile of me'
 
 
+TEXT_FILES = (".livecodescript", ".txt", ".tsv", ".gui", ".json", ".md", ".xml")
+
+
+def file_bytes(path):
+    """A project file as it goes into the install. Git on Windows hands text files out with Windows line ends,
+    and the libraries read them raw, so every name got an invisible character at its end (27 Dec 2026: Meadow
+    Marsh found no spells). Text goes in with plain line ends, as our own copies have them."""
+    with open(path, "rb") as f:
+        data = f.read()
+    return data.replace(b"\r\n", b"\n") if path.lower().endswith(TEXT_FILES) else data
+
+
+def copy_clean(src, dst):
+    with open(dst, "wb") as f:
+        f.write(file_bytes(src))
+
+
 def install_player_libs(redist, log, say=print):
     rels = list(PLAYER_LIBS)
     for folder in PLAYER_LIB_FOLDERS:
@@ -405,7 +422,7 @@ def install_player_libs(redist, log, say=print):
             continue
         dst = os.path.join(redist, rel)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
-        shutil.copy2(src, dst)
+        copy_clean(src, dst)
         log.made(dst)
 
 
@@ -449,7 +466,7 @@ def install_audio_files(engine_dir, base, log, say=print):
             continue
         dst = os.path.join(engine_dir, name)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
-        shutil.copy2(src, dst)
+        copy_clean(src, dst)
         log.made(dst)
     if os.path.isfile(os.path.join(XTSFX_EXT, "module.lcm")):
         for root, _dirs, files in os.walk(XTSFX_EXT):
@@ -474,12 +491,15 @@ def install_audio_files(engine_dir, base, log, say=print):
                 src = os.path.join(root, fn)
                 dst = os.path.join(base, sub, os.path.relpath(src, src_dir))
                 os.makedirs(os.path.dirname(dst), exist_ok=True)
-                copy_unless_same(src, dst, say)
+                if src.lower().endswith(TEXT_FILES):
+                    copy_clean(src, dst)
+                else:
+                    copy_unless_same(src, dst, say)
                 log.made(dst)
                 n += 1
     if os.path.isfile(os.path.join(KIT, "kit.txt")):
         dst = os.path.join(base, "Sounds", "KIT_RECIPE.txt")   # not kit.txt: Windows sees KIT.txt as the same file
-        shutil.copy2(os.path.join(KIT, "kit.txt"), dst)
+        copy_clean(os.path.join(KIT, "kit.txt"), dst)
         log.made(dst)
     return n
 

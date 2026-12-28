@@ -19,13 +19,14 @@ switched off, the 15 new ones among them: all start, draw their first screen and
 | 7 | Genetic Anomaly asks for LIB_GENERICA's word sets; it plays without them | packed |
 | 8 | The sound editor's sound maker (xtsfx) has no built copy on GitHub | open |
 | 9 | 15 games on GitHub are not in the installer's list (`catalog.tsv`) | all 15 are in, with what three of them need: LIB_RAYCAST (Corridor Lab), LIB_POWERBAR (Cone Probe 3D), LIB_EMITTERS (Meadow Marsh) |
+| 11 | Meadow Marsh played without its spells: Git on Windows gives text files Windows line ends, our libraries read them raw, so every name ended in an invisible character. 45 other installed files had it too (menus, themes, key names, sounds) | the installer writes plain line ends. Open: anything run straight from the downloaded folder, without the installer (the Energy Editor, for one) still meets them; `get_everything.bat` could switch it off with `git clone -c core.autocrlf=false` |
 | 10 | The installer runs in Linux (WSL) only | open: a stranger needs a Windows installer, or a zip |
 
 ## Good to know
 - `verify` checks a game's data only when the program is there. "owner PC only" in its list means: found in the projects folder it was pointed at.
 - Build the program with its stack visible; an invisible stack makes a program without a window. The builder never overwrites: a second build goes to `Vibecode3D Library1`.
 - `V:\from_github\projects\LIB_PUBLIC` holds the changed installer and list and the built program: no longer what GitHub gives.
-- Files copied from the Windows download have Windows line endings, files taken through git do not: the install mixes both. No trouble seen.
+- A first picture proves little: Meadow Marsh looked right without its spells. A game that goes on without a library should say so somewhere.
 - The installed scripts can still find our projects folder on this PC (their last way out). It was off for the test plays and is on again.
 - Not tried: PLAY clicked in the library window, the Desktop shortcut, the pause screen, Controls, a second Windows account, the "not signed" warning of a file from a browser, the other 37 titles, sound.
 - Seen once: in Vector Toss the STAMINA line runs over the words under it.
