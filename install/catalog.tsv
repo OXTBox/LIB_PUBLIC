@@ -32,7 +32,7 @@ appid	key	name	kind	branch	ref	betas	data
 1270	LongWorm	Long Worm	game	public	main		LongWorm
 1280	MatrixLock	Matrix Lock	game	public	main		
 1290	NeonDriftWastes	Neon Drift Wastes	game	public	main		
-1540	PhotonBall	Photon Ball	game	beta	photon-ball	photon-ball	PhotonBall,Animations
+1540	PhotonBall	Photon Ball	game	beta	photon-ball	photon-ball	PhotonBall,Animations,PromptGlaze
 1300	ProbeVsCone	Probe Vs Cone	game	public	main		
 1310	PromptAndGlazeMaze	Prompt And Glaze Maze	game	public	main		
 1320	RampRider	Ramp Rider	game	public	main		
@@ -50,7 +50,7 @@ appid	key	name	kind	branch	ref	betas	data
 1440	uDead	uDead	game	public	main		uDead
 1450	VectorBlobApocalypse	Vector Blob Apocalypse	game	public	main		
 1460	VectorPong3D	Vector Pong 3D	game	public	main		
-1470	VectorToss	Vector Toss	game	public	main		VectorToss,Animations
+1470	VectorToss	Vector Toss	game	public	main		VectorToss,Animations,PromptGlaze
 1480	VineRun	Vine Run	game	public	main		VineRun
 1490	WallBreaker	Wall Breaker	game	public	main		WallBreaker
 1500	WreckRing	Wreck Ring	game	public	main		
