@@ -4,7 +4,7 @@ Everything here is plain xTalk (the HyperCard family of languages), running in O
 all lives at github.com/OXTBox.
 
 **New games**
-- **Corridor Lab**: a first-person corridor shooter drawn by our new raycaster. Three looks: solid
+- **Corridor Lab**: a first-person corridor game drawn by our new raycaster. Three looks: solid
   walls, see-through Vibecode3D "glass", or lines only. It runs at about 30 fps.
   Dedicated to the memory of **Scott McDonald** (The LiveCode Lab). Level 1 is his own map.
 - **Meadow Marsh**: the first playable step of a "make your own RPG/MMO" tutorial. Command a horde
