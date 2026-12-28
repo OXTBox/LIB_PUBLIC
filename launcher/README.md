@@ -1,13 +1,13 @@
 # Vibecode3D Library (the launcher)
 
-The library app for an installed PC (`install/LAYOUT.md`): Steam's library window for the
+The library app for an installed PC (`LIB_INSTALLER/LAYOUT.md`): Steam's library window for the
 Vibecode3D install on V:, made in OXT-Beyond. Draft 1, Opus, 15 Nov 2026.
 
 - `vibe_launcher.livecodescript` is the whole app: the stack script makes its window
   the first time it opens.
 - `Vibecode3D_Launcher.livecode` is the stack saved with that script, which is what gets built.
 - `build/Vibecode3D Library/Vibecode3D Library.exe` is the standalone (64-bit only: Windows 32-bit off in the
-  standalone settings, so there is no `Windows x86-64` folder; owner, 23 Nov). `install/vibeinstall.py`
+  standalone settings, so there is no `Windows x86-64` folder; owner, 23 Nov). `LIB_INSTALLER/vibeinstall.py`
   copies it to `Program Files (x86)\Vibecode3D\` beside `Vibecode3D.exe`.
 
 ## What it does
@@ -46,7 +46,7 @@ searched. Open the stack so that you see it (a hidden stack makes a program with
 `revIDESetUnedited the long id of stack "Vibecode3D_Launcher"`, then
 `revSaveAsStandalone "Vibecode3D_Launcher", <LIB_PUBLIC/launcher/build>, false, true`. If a program is there already,
 the new one lands beside it as `Vibecode3D Library1`: move the old one away first. If it asks to save, answer "Don't Save". Then
-`python3 -I install/vibeinstall.py install` to put it on V:.
+`python3 -I ../LIB_INSTALLER/vibeinstall.py install` to put it on V:.
 
 Test: `OXT-BEYOND/tests/t27_vibe_launcher.txt` runs headless on the V: install: the titles,
 the filters, Verify, and Bounce Rally opened and drawn from the installed engine.

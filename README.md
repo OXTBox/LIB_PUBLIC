@@ -14,7 +14,7 @@ The home of the Vibecode3D Library, a window that lists our vector games and pla
 
 **Start it:**
 1. **Players:** [play in your browser](https://xaction.itch.io/vibecode3d-arcade), or [download the games](https://xaction.itch.io/vibecode3dgames) and the tools we make them with. The Library itself is not here to download yet.
-2. **Developers:** the Library is one script, `launcher/vibe_launcher.livecodescript`; `launcher/README.md` says what it does and how it is built, `install/LAYOUT.md` where everything goes on a PC.
+2. **Developers:** the Library is one script, `launcher/vibe_launcher.livecodescript`; `launcher/README.md` says what it does and how it is built, [LIB_INSTALLER](https://github.com/OXTBox/LIB_INSTALLER) where everything goes on a PC and how the installer is made.
 3. **News:** the newest file in `posts/` says what changed last.
 
 **Ask or report:** [Issues](https://github.com/OXTBox/LIB_PUBLIC/issues) for bugs, [Discussions](https://github.com/orgs/OXTBox/discussions) for questions.
@@ -33,7 +33,7 @@ Say xTalk / HyperCard in public text.
 | `index.html` | the page |
 | `screens/` | screenshots and face bitmaps the page shows |
 | `about_LIB_PUBLIC.txt` | the owner's brief |
-| `install/` | a simulated Steam-style install of Vibecode3D and its games on V:, and the people who escape it (`install/README.md`) |
+| `install/` | moved to [LIB_INSTALLER](https://github.com/OXTBox/LIB_INSTALLER) |
 
 ## Licence
 
