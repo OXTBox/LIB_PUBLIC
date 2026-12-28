@@ -158,25 +158,25 @@ def load_persona(name):
 
 # ---------------------------------------------------------------- the catalog
 
-TOOLS = {"Simple_Test1", "Simple_Test2", "Ig3dEditor", "Face", "demo"}
+TOOLS = {"Simple_Test1", "Simple_Test2", "Ig3dEditor", "Face", "demo", "uDead_CullTest"}
 # what the games load from other LIBs, shipped in Vibecode3D Common as <LIB>/<path>
 # (LIB_MOCAP/library holds Animazoo-derived clips: rights unsettled, fine on this drive, a
 #  release blocker for a public build)
-COMMON_LIBS = [("LIB_BIT", "main", "livecode"), ("LIB_MAP", "main", "livecode"),
+COMMON_LIBS = [("LIB_BIT", "main", "livecode"), ("LIB_BIT", "main", "editor/maps/amazing_couple_mazes"), ("LIB_MAP", "main", "livecode"),
                ("LIB_MOCAP", "main", "library"), ("LIB_MOCAP", "main", "livecode"),
                ("LIB_GENERICA", "main", "sets"), ("LIB_MCP", "main", "assets")]
 DATA_DIRS = {"Antack": ["Antack"], "BatDuel": ["BatDuel"], "RockField": ["RockField"],
              "CityShield": ["CityShield"], "CrossTraffic": ["CrossTraffic"], "DeepDive": ["DeepDive"], "LongWorm": ["LongWorm"], "SkyRaiders": ["SkyRaiders"],
              "SoftLanding": ["SoftLanding"], "StackDown": ["StackDown"], "VineRun": ["VineRun"], "WallBreaker": ["WallBreaker"],
-             "Thrmnlra": ["Thrmnlra"], "uDead": ["uDead"],
-             "VectorToss": ["VectorToss", "Animations"], "PhotonBall": ["PhotonBall", "Animations"]}
+             "Thrmnlra": ["Thrmnlra"], "uDead": ["uDead"], "uDead_CullTest": ["uDead"],
+             "VectorToss": ["VectorToss", "Animations", "PromptGlaze"], "PhotonBall": ["PhotonBall", "Animations", "PromptGlaze"]}
 REFS = ["main"]      # every branch was merged on 16 Nov (owner: merge everything): all games are on main
 # still betas (the Library's Betas list) until the owner promotes them. 18 Nov 2026 the owner
 # approved the rest of the road trip games and Vector Toss (GAME_NOTES); these three keep open notes
 BETAS = {"DeadDays", "GridSprint", "InterceptorRun", "PhotonBall"}
 # betas that so far live only on their own LIB_GAMES branch (not on main): key -> branch.
 # PhotonBall: Vector Toss made dangerous (20 Nov 2026, branch photon-ball, waiting for the owner)
-BETA_BRANCHES = {"PhotonBall": "photon-ball"}
+BETA_BRANCHES = {}                  # PhotonBall is on main (27 Dec: the row still took the older branch copy)
 # held back from shipping (still in catalog.tsv, never installed). Ig3dEditor: owner, 16 Nov:
 # it ships as the standalone edition (LIB_EDITOR main; the earlier one is tag edition/known-works)
 HOLD = {"Ig3dEditor"}
@@ -197,7 +197,8 @@ def git(*args, cwd=GAMES_REPO, binary=False):
 def pretty(key):
     special = {"uDead": "uDead", "Ig3dEditor": "iGame3D XT", "VectorPong3D": "Vector Pong 3D",   # iGame3D XT: owner, 16 Nov
                # p1-26 (23 Nov): the fast lean Dot Maze (30 fps) takes the name, the slow original moves to the end
-               "DotMazeLean": "Dot Maze", "DotMaze": "Dot Maze Original"}
+               "DotMazeLean": "Dot Maze", "DotMaze": "Dot Maze Original",
+               "ConeProbe3D": "Cone Probe 3D", "LanternLadders": "Lantern and Ladders", "uDead_CullTest": "uDead Hiding Test"}
     if key in special:
         return special[key]
     s = key.replace("_", " ")
@@ -212,7 +213,11 @@ def src_ref(ref):
     """Where a public game is installed from: PUBLIC_REF (the Game.FindFile branch) while it
     exists, else main. Betas come from their own branch."""
     if ref != "main":
-        return ref
+        try:
+            git("rev-parse", "--verify", "-q", ref)
+            return ref
+        except subprocess.CalledProcessError:
+            pass                       # a fresh download has only main (tg-13, 27 Dec)
     if "main" not in _SRC:
         try:
             git("rev-parse", "--verify", "-q", PUBLIC_REF)
@@ -359,6 +364,11 @@ PLAYER_LIBS = ["LIB_LOADING_SCREEN/livecode/lib_loading.livecodescript",
                "LIB_SCREENS/Data/GUI/Sound_Options/default_sound_options_page.txt",     # s1-17: the Sound page
                "LIB_SCREENS/Data/GUI/Keybind_Editor/default_keybind_editor_page.txt",   # s1-26: the Controls page
                "LIB_CONFIG/livecode/lib_config.livecodescript",
+               "LIB_RAYCAST/livecode/lib_raycast.livecodescript",        # Corridor Lab draws with it (27 Dec: all games ship)
+               "LIB_POWERBAR/livecode/lib_powerbar.livecodescript",      # Cone Probe 3D's power bar
+               "LIB_EMITTERS/livecode/lib_emitters.livecodescript",      # Meadow Marsh's spells (and powers/ below)
+               "LIB_BIT/editor/livecode/lib_cellmap.livecodescript",     # Amazing Couple's mazes (tg-13, 27 Dec: it did not start)
+               "LIB_BIT/editor/data/tags_default.txt",
                "LIB_FONT/Data/Scripts/GUI/Text/letters.txt",     # fo-03: the line letters of the games, menus and the Sequencer
                # a game's own keys (LIB_INPUT, owner 16 Dec 2026: CONTROLS was grey in installed copies): the library, its
                # key names and presets, the keys window (LIB_GUI + LIB_THEME draw it), LIB_DATA where the keys are kept
@@ -371,13 +381,30 @@ PLAYER_LIBS = ["LIB_LOADING_SCREEN/livecode/lib_loading.livecodescript",
                "LIB_THEME/livecode/lib_theme.livecodescript",
                "LIB_DATA/livecode/lib_data.livecodescript"]
 # whole folders of small text files the libraries above read (every file in them)
-PLAYER_LIB_FOLDERS = ["LIB_INPUT/Input/Default/Presets", "LIB_THEME/themes"]
+PLAYER_LIB_FOLDERS = ["LIB_INPUT/Input/Default/Presets", "LIB_THEME/themes", "LIB_EMITTERS/powers"]
 # the launcher standalone, saved by OXT-Beyond (LIB_PUBLIC/launcher/README.md)
 # 64-bit only, so OXT-Beyond writes no "Windows x86-64" folder (owner, 23 Nov: 32-bit is never coming back)
 LAUNCHER_DIR = os.path.join(PROJECTS, "LIB_PUBLIC", "launcher", "build", "Vibecode3D Library")
 # the player logs to the owner's inbox; installed, it logs to the uErrorFile the launcher sets
 PLAYER_LOG_OLD = 'GL.Projects() & "/LIB_LLMIN/LIB_DEV/GAME_PLAYER_ERRORS.txt"'
 PLAYER_LOG_NEW = 'the uErrorFile of me'
+
+
+TEXT_FILES = (".livecodescript", ".txt", ".tsv", ".gui", ".json", ".md", ".xml")
+
+
+def file_bytes(path):
+    """A project file as it goes into the install. Git on Windows hands text files out with Windows line ends,
+    and the libraries read them raw, so every name got an invisible character at its end (27 Dec 2026: Meadow
+    Marsh found no spells). Text goes in with plain line ends, as our own copies have them."""
+    with open(path, "rb") as f:
+        data = f.read()
+    return data.replace(b"\r\n", b"\n") if path.lower().endswith(TEXT_FILES) else data
+
+
+def copy_clean(src, dst):
+    with open(dst, "wb") as f:
+        f.write(file_bytes(src))
 
 
 def install_player_libs(redist, log, say=print):
@@ -395,7 +422,7 @@ def install_player_libs(redist, log, say=print):
             continue
         dst = os.path.join(redist, rel)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
-        shutil.copy2(src, dst)
+        copy_clean(src, dst)
         log.made(dst)
 
 
@@ -439,7 +466,7 @@ def install_audio_files(engine_dir, base, log, say=print):
             continue
         dst = os.path.join(engine_dir, name)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
-        shutil.copy2(src, dst)
+        copy_clean(src, dst)
         log.made(dst)
     if os.path.isfile(os.path.join(XTSFX_EXT, "module.lcm")):
         for root, _dirs, files in os.walk(XTSFX_EXT):
@@ -464,12 +491,15 @@ def install_audio_files(engine_dir, base, log, say=print):
                 src = os.path.join(root, fn)
                 dst = os.path.join(base, sub, os.path.relpath(src, src_dir))
                 os.makedirs(os.path.dirname(dst), exist_ok=True)
-                copy_unless_same(src, dst, say)
+                if src.lower().endswith(TEXT_FILES):
+                    copy_clean(src, dst)
+                else:
+                    copy_unless_same(src, dst, say)
                 log.made(dst)
                 n += 1
     if os.path.isfile(os.path.join(KIT, "kit.txt")):
         dst = os.path.join(base, "Sounds", "KIT_RECIPE.txt")   # not kit.txt: Windows sees KIT.txt as the same file
-        shutil.copy2(os.path.join(KIT, "kit.txt"), dst)
+        copy_clean(os.path.join(KIT, "kit.txt"), dst)
         log.made(dst)
     return n
 
@@ -562,6 +592,9 @@ def install(m, games=None, with_engine=True, quiet=False, include_held=False):
     redist = os.path.join(common, "Vibecode3D Common")
     extract(src_ref("main"), REPO_PREFIX + "Sequencer", os.path.join(redist, "Sequencer"), log)
     for repo, ref, sub in COMMON_LIBS:
+        if not os.path.isdir(os.path.join(PROJECTS, repo)):     # not every project is public (tg-13, 27 Dec)
+            say(f"  (Common: no {repo} project)")
+            continue
         try:
             extract(ref, sub, os.path.join(redist, repo, sub), log, repo=os.path.join(PROJECTS, repo))
         except subprocess.CalledProcessError:
@@ -703,6 +736,9 @@ def install(m, games=None, with_engine=True, quiet=False, include_held=False):
     write(log, os.path.join(m.install_dir, "uninstall.log"), "\r\n".join(log.lines) + "\r\n", "")
     if pruned:
         say(f"  removed {pruned} files the last install made and this one doesn't")
+    if with_engine and not os.path.isfile(os.path.join(m.install_dir, "Vibecode3D.exe")):
+        say(f"  NO PROGRAM: there is no {os.path.join(LAUNCHER_DIR, 'Vibecode3D Library.exe')}; the games are "
+            "installed, but nothing can start them")
     say(f"installed {len(cat)} titles + common into {m.win(m.install_dir)}; {len(log.lines)} files logged")
     return log
 

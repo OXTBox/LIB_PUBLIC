@@ -2,6 +2,7 @@ appid	key	name	kind	branch	ref	betas	data
 1010	Amazing_Couple	Amazing Couple	game	public	main		
 1020	Antack	Antack	game	public	main		Antack
 1520	AntackFresh	Antack Fresh	game	public	main		
+1570	BankShotBounce	Bank Shot Bounce	game	public	main		
 1030	BatDuel	Bat Duel	game	public	main		BatDuel
 1040	BigBallOfVectors	Big Ball Of Vectors	game	public	main		
 1050	BlockCityHustle	Block City Hustle	game	public	main		
@@ -10,6 +11,8 @@ appid	key	name	kind	branch	ref	betas	data
 1080	CityShield	City Shield	game	public	main		CityShield
 1090	CoastRoad	Coast Road	game	public	main		
 1530	ComfyPong1	Comfy Pong1	game	public	main		
+1580	ConeProbe3D	Cone Probe 3D	game	public	main		
+1590	CorridorLab	Corridor Lab	game	public	main		
 1100	CraterCrawler	Crater Crawler	game	public	main		
 1110	CrossTraffic	Cross Traffic	game	public	main		CrossTraffic
 1510	DeadDays	Dead Days	game	beta	main		
@@ -18,8 +21,10 @@ appid	key	name	kind	branch	ref	betas	data
 1140	DodgeTunnel	Dodge Tunnel	game	public	main		
 1150	DotMaze	Dot Maze Original	game	public	main		
 1560	DotMazeLean	Dot Maze	game	public	main		
+1600	EagleDive	Eagle Dive	game	public	main		
 1160	Face	Face	tool	public	main		
 1170	FareDash	Fare Dash	game	public	main		
+1610	FireflyJar	Firefly Jar	game	public	main		
 1180	FloppyFlynn	Floppy Flynn	game	public	main		
 1190	FuelLine	Fuel Line	game	public	main		
 1200	GeneticAnomaly	Genetic Anomaly	game	public	main		
@@ -28,11 +33,14 @@ appid	key	name	kind	branch	ref	betas	data
 1230	Ig3dEditor	iGame3D XT	tool	public	main		
 1240	InterceptorRun	Interceptor Run	game	beta	main		
 1250	JaiAlaiBlock	Jai Alai Block	game	public	main		
+1620	LanternLadders	Lantern and Ladders	game	public	main		
 1260	LightTrailArena	Light Trail Arena	game	public	main		
 1270	LongWorm	Long Worm	game	public	main		LongWorm
 1280	MatrixLock	Matrix Lock	game	public	main		
+1630	MeadowMarsh	Meadow Marsh	game	public	main		
 1290	NeonDriftWastes	Neon Drift Wastes	game	public	main		
-1540	PhotonBall	Photon Ball	game	beta	photon-ball	photon-ball	PhotonBall,Animations
+1640	NineBall	Nine Ball	game	public	main		
+1540	PhotonBall	Photon Ball	game	beta	main		PhotonBall,Animations,PromptGlaze
 1300	ProbeVsCone	Probe Vs Cone	game	public	main		
 1310	PromptAndGlazeMaze	Prompt And Glaze Maze	game	public	main		
 1320	RampRider	Ramp Rider	game	public	main		
@@ -42,15 +50,22 @@ appid	key	name	kind	branch	ref	betas	data
 1360	Simple_Test2	Simple Test2	tool	public	main		
 1370	SkyRaiders	Sky Raiders	game	public	main		SkyRaiders
 1380	SoftLanding	Soft Landing	game	public	main		SoftLanding
+1650	SonnetArcade	Sonnet Arcade	game	public	main		
+1660	SonnetGlaze	Sonnet Glaze	game	public	main		
+1670	SonnetPassword	Sonnet Password	game	public	main		
+1680	SonnetRain	Sonnet Rain	game	public	main		
+1690	SonnetRuntime	Sonnet Runtime	game	public	main		
+1700	SonnetSquad	Sonnet Squad	game	public	main		
 1390	SquadBuggy	Squad Buggy	game	public	main		
 1400	StackDown	Stack Down	game	public	main		StackDown
 1410	TabletopRacers	Tabletop Racers	game	public	main		
 1420	Thrmnlra	Thrmnlra	game	public	main		Thrmnlra
 1430	TrenchRun	Trench Run	game	public	main		
 1440	uDead	uDead	game	public	main		uDead
+1710	uDead_CullTest	uDead Hiding Test	tool	public	main		uDead
 1450	VectorBlobApocalypse	Vector Blob Apocalypse	game	public	main		
 1460	VectorPong3D	Vector Pong 3D	game	public	main		
-1470	VectorToss	Vector Toss	game	public	main		VectorToss,Animations
+1470	VectorToss	Vector Toss	game	public	main		VectorToss,Animations,PromptGlaze
 1480	VineRun	Vine Run	game	public	main		VineRun
 1490	WallBreaker	Wall Breaker	game	public	main		WallBreaker
 1500	WreckRing	Wreck Ring	game	public	main		
