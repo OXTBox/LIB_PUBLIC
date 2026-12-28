@@ -387,7 +387,7 @@ class SetupWindow : Form
     public SetupWindow()
     {
         Text = "Vibecode3D " + Program.Version + " Setup"; FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = false;
-        AutoScaleMode = AutoScaleMode.Dpi; AutoScaleDimensions = new SizeF(96, 96);
+        AutoScaleMode = AutoScaleMode.None;      // scaled by hand at the end
         ClientSize = new Size(520, 262); StartPosition = FormStartPosition.CenterScreen; Font = new Font("Segoe UI", 9.75f);
         BackColor = Color.FromArgb(18, 20, 28); ForeColor = Color.FromArgb(225, 230, 235);
         try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch (Exception) { }
@@ -408,6 +408,7 @@ class SetupWindow : Form
         say = new Label(); say.SetBounds(22, 206, 350, 44);
         go = Make("Install", 398, 212, 100); go.BackColor = Color.FromArgb(40, 140, 90); go.Click += Go; AcceptButton = go;
         Controls.AddRange(new Control[] { t, i, l, where, pick, desk, bar, say, go });
+        using (Graphics g = CreateGraphics()) { float f = g.DpiX / 96f; if (f != 1f) Scale(new SizeF(f, f)); }      // the text grows with Windows' scale: the window too
         FormClosing += delegate(object o, FormClosingEventArgs e) { if (busy) e.Cancel = true; };
     }
 
