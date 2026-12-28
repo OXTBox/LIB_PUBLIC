@@ -17,7 +17,6 @@ appid	key	name	kind	branch	ref	betas	data
 1110	CrossTraffic	Cross Traffic	game	public	main		CrossTraffic
 1510	DeadDays	Dead Days	game	beta	main		
 1120	DeepDive	Deep Dive	game	public	main		DeepDive
-1130	demo	Demo	tool	public	main		
 1140	DodgeTunnel	Dodge Tunnel	game	public	main		
 1150	DotMaze	Dot Maze Original	game	public	main		
 1560	DotMazeLean	Dot Maze	game	public	main		
@@ -47,7 +46,6 @@ appid	key	name	kind	branch	ref	betas	data
 1330	RockField	Rock Field	game	public	main		RockField
 1340	ShaftDescent	Shaft Descent	game	public	main		
 1350	Simple_Test1	Simple Test1	tool	public	main		
-1360	Simple_Test2	Simple Test2	tool	public	main		
 1370	SkyRaiders	Sky Raiders	game	public	main		SkyRaiders
 1380	SoftLanding	Soft Landing	game	public	main		SoftLanding
 1650	SonnetArcade	Sonnet Arcade	game	public	main		

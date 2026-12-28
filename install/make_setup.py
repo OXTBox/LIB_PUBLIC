@@ -12,7 +12,7 @@ vibeinstall.py lays out the install in a new folder under --out; this cleans it 
 rules of ../itch/make_itch.py), stops when anything still names our PC, packs it, and compiles windows/Setup.cs around it with the
 C# compiler that is part of Windows. The version is the first "Version" line of ../Changes/Vibecode3D-Setup_changes.txt.
 """
-import argparse, datetime, hashlib, os, subprocess, sys, zipfile
+import argparse, datetime, hashlib, os, shutil, subprocess, sys, zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -113,6 +113,7 @@ def main():
         itch.save(head, [x for x in rows if not (x[1] == PRODUCT and x[2] == version)] + [row])
         (itch.CHANGES / "built_from" / ("%s-%s.txt" % (PRODUCT, version))).write_text(made_from, encoding="utf-8")
     games = sum(1 for r in files if r.startswith("vibeapps/common/") and r.endswith("/game.txt") and r.count("/") == 3) - 1
+    shutil.rmtree(work)      # only the .exe stays; a build that stops leaves its work folder to look at
     print("%s: %d titles, %d files, %.1f MB, %.1f MB unpacked" % (out, games, len(files), len(data) / 1e6, sum(map(len, files.values())) / 1e6))
 
 

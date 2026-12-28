@@ -3,7 +3,7 @@ The first "Version" line below is the version of this installer.
 
 Version 0.9.2   27 December 2026
   - The first installer: one program, for Windows 10 and 11, 64-bit. Start Menu, Desktop shortcut, Uninstall.
-  - 69 titles, 15 of them new to the library: Bank Shot Bounce, Cone Probe 3D, Corridor Lab, Eagle Dive, Firefly Jar,
+  - 67 titles, 15 of them new to the library: Bank Shot Bounce, Cone Probe 3D, Corridor Lab, Eagle Dive, Firefly Jar,
     Lantern and Ladders, Meadow Marsh, Nine Ball, the Sonnet Arcade and its five games, uDead Hiding Test.
   - The sound editor has its sound maker.
   - A game from outside the library: Vibecode3D asks before it plays it.
