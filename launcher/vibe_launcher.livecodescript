@@ -11,6 +11,8 @@ script "Vibecode3D_Launcher"
 ##   ( -game <folder>  or       keeps its state in globals). Play starts a second copy of this
 ##     just <folder> )          program this way, so closing the library leaves games running.
 ## Started with  -mine <name>  the same for a game of the user's own (below), by its name.
+## Started with  tool <file>   a tool of browser_tools.txt (Vibecode3D Common/LIB_DEV/livecode), and only one of those
+## Started with  comfy <name>  one of Comfy Games' games: its window starts this program so
 ##   a number after those      the AI port that copy listens on; it counts only while the user has the AI port on.
 ##
 ## THE USER'S OWN GAMES: Documents\Vibecode3D\Data\Games\<name>\ (LIB_CONFIG, Config.GamesFolder). Its game.txt says
@@ -35,6 +37,8 @@ constant kCommonRel = "Vibecode3D Common/Engine"
 constant kPort = 8771          -- LIB_PORTS/ports.tsv: the AI port of the downloads; a game takes the next one up
 
 local sRoot, sGames, sOrder, sFilter, sSel, sTestRoot
+
+global gVibeKit        -- tells a tool that this program opened it, as the itch.io launcher does: ["exe"] ["projects"] ["name"] ["game"]
 
 -------------------------------------------------------------------- start
 
@@ -62,6 +66,11 @@ command VL.Start
    put VL.GameArg() into tFolder
    put VL.PortArg() into tPort
    if the environment is "standalone application" then VL.Log "started:" && $# && "arguments: [" & $1 & "] [" & $2 & "] game folder: [" & tFolder & "]"
+   if tFolder is empty and VL.ToolArg() is not empty then
+      hide me
+      VL.StartTool $1, $2, tPort
+      exit VL.Start
+   end if
    if tFolder is not empty then
       hide me
       -- a game that is not in a library folder: somebody else may have made it, so ask first (27 Dec 2026)
@@ -113,11 +122,21 @@ function VL.GameArg
    return empty
 end VL.GameArg
 
+-- "tool" or "comfy" with a name after it; empty: neither
+function VL.ToolArg
+   local tErr
+   try
+      if ($1 is "tool" or $1 is "comfy") and $2 is not empty then return $1
+   catch tErr
+   end try
+   return empty
+end VL.ToolArg
+
 -- the number after -game <folder> or -mine <name>: never on the word of a command line alone
 function VL.PortArg
    local tPort, tErr
    try
-      if $1 is not "-game" and $1 is not "-mine" then return empty
+      if $1 is not among the items of "-game,-mine,tool,comfy" then return empty
       put $3 into tPort
    catch tErr
       return empty
@@ -267,6 +286,7 @@ command VL.Scan
       end repeat
    end repeat
    VL.ScanMine
+   VL.ScanTools
 end VL.Scan
 
 -- the user's own games: saved with "Save game as...", or whole ones
@@ -277,7 +297,7 @@ command VL.ScanMine
       if char 1 of tDir is "." or tDir is empty then next repeat
       put VL.ReadKV(VL.MineFolder() & "/" & tDir & "/game.txt") into tG
       if tG["base"] is empty and tG["script"] is empty then next repeat      -- only the user's changes to a game
-      if tG["base"] is not empty and VL.IdOfKey(tG["base"]) is empty then next repeat     -- the game it is made from is not here
+      if tG["base"] is not empty and VL.BaseFile(tG["base"]) is empty then next repeat     -- the game it is made from is not here
       put "mine:" & tDir into tId
       put tG into sGames[tId]
       if tG["name"] is empty then put tDir into sGames[tId]["name"]
@@ -298,9 +318,38 @@ function VL.IdOfKey pKey
    return empty
 end VL.IdOfKey
 
+-- the script file of a game by its key: one of the titles, or one of Comfy Games'; empty: not here
+function VL.BaseFile pKey
+   local tId, tFile
+   if pKey contains "/" or pKey contains "\" or pKey contains ".." then return empty
+   put VL.IdOfKey(pKey) into tId
+   if tId is not empty then return sGames[tId]["folder"] & "/" & sGames[tId]["script"]
+   put VL.Common() & "/LIB_COMFY/games/Vibecode3D_Play_" & pKey & ".livecodescript" into tFile
+   if there is a file tFile then return tFile
+   return empty
+end VL.BaseFile
+
+-- the tools: name <tab> file, from Vibecode3D Common <tab> what it is. Only those that are there
+command VL.ScanTools
+   local tLine, tId
+   repeat for each line tLine in VL.ReadText(VL.Common() & "/LIB_DEV/livecode/browser_tools.txt")
+      if tLine is empty or char 1 of tLine is "#" then next repeat
+      set the itemDelimiter to tab
+      if there is not a file (VL.Common() & "/" & item 2 of tLine) then next repeat
+      put "tool:" & item 2 of tLine into tId
+      put item 1 of tLine into sGames[tId]["name"]
+      put "tool" into sGames[tId]["kind"]
+      put item 2 of tLine into sGames[tId]["tool"]
+      put item 3 of tLine into sGames[tId]["about"]
+      set the itemDelimiter to "/"
+      put VL.Common() & "/" & item 1 to -2 of (item 1 to -1 of sGames[tId]["tool"]) into sGames[tId]["folder"]
+      put true into sGames[tId]["manifest"]
+   end repeat
+end VL.ScanTools
+
 -- a title's script file: a saved game has the one of the game it is made from
 function VL.ScriptOf pId
-   if sGames[pId]["base"] is not empty then return VL.ScriptOf(VL.IdOfKey(sGames[pId]["base"]))
+   if sGames[pId]["base"] is not empty then return VL.BaseFile(sGames[pId]["base"])
    return sGames[pId]["folder"] & "/" & sGames[pId]["script"]
 end VL.ScriptOf
 
@@ -356,6 +405,7 @@ end VL.Info
 function VL.Check pId
    local tOut, tF, tD
    put sGames[pId]["folder"] into tF
+   if sGames[pId]["tool"] is not empty then return empty      -- listed only when its file is there
    if there is not a file (tF & "/game.txt") then put "no game.txt" & return after tOut
    if sGames[pId]["script"] is empty and sGames[pId]["base"] is empty then
       put "game.txt names no script" & return after tOut
@@ -530,6 +580,7 @@ command VL.Refresh
       put tN & tab & sGames[tId]["name"] into tSel
       if sGames[tId]["branch"] is "beta" then put "   (beta)" after tSel
       if sGames[tId]["branch"] is "mine" then put "   (yours)" after tSel
+      if sGames[tId]["tool"] is not empty then put "   (tool)" after tSel
       put tSel & return after tList
    end repeat
    delete last char of tList
@@ -548,13 +599,20 @@ command VL.Refresh
 end VL.Refresh
 
 command VL.Select pLine
-   local tId, tInfo, tText
+   local tId, tInfo, tText, tSel
    put line pLine of sOrder into tId
    if tId is empty then exit VL.Select
    put tId into sSel
    VL.PortPage false
    set the hilitedLine of field "Games" of me to pLine
    put pLine & "  " & sGames[tId]["name"] into field "Title" of me
+   set the label of button "Play" of me to "PLAY"
+   if sGames[tId]["tool"] is not empty then
+      set the label of button "Play" of me to "OPEN"
+      put sGames[tId]["about"] & return & return & VL.WinPath(VL.Common() & "/" & sGames[tId]["tool"]) into field "Details" of me
+      set the enabled of button "Play" of me to true
+      exit VL.Select
+   end if
    put VL.Info(tId) into tInfo
    if tInfo["about"] is not empty then put tInfo["about"] & return after tText
    if tInfo["keys"] is not empty then put "CONTROLS" & return & tInfo["keys"] & return after tText
@@ -563,7 +621,9 @@ command VL.Select pLine
    if sGames[tId]["mine"] is empty then
       put "App" && tId && "|" && sGames[tId]["kind"] after tText
    else if sGames[tId]["base"] is not empty then
-      put "Your own, saved from" && sGames[VL.IdOfKey(sGames[tId]["base"])]["name"] after tText
+      put VL.IdOfKey(sGames[tId]["base"]) into tSel
+      if tSel is empty then put sGames[tId]["base"] into tSel else put sGames[tSel]["name"] into tSel
+      put "Your own, saved from" && tSel after tText
    else
       put "Your own game" after tText
    end if
@@ -655,6 +715,15 @@ end menuPick
 command VL.PlaySelected
    local tWhy
    if sSel is empty then exit VL.PlaySelected
+   if sGames[sSel]["tool"] is not empty then
+      if the environment is "standalone application" then
+         put VL.LaunchCopy(empty, empty, sGames[sSel]["tool"]) into tWhy
+      else
+         put "tools open from the program" into tWhy
+      end if
+      if tWhy is empty then VL.Say "Opening" && sGames[sSel]["name"] else VL.Say "Could not open" && sGames[sSel]["name"] & ":" && tWhy
+      exit VL.PlaySelected
+   end if
    if the environment is "standalone application" then
       put VL.LaunchCopy(sGames[sSel]["folder"], sGames[sSel]["mine"]) into tWhy
    else
@@ -672,7 +741,7 @@ end VL.PlaySelected
 -- waits for that answer). 'launch ... with' kept the library busy, and the first Play only
 -- opened another library (16 Nov).
 -- pMine: a game of the user's own goes by its name (its path may hold letters the command line loses)
-function VL.LaunchCopy pFolder, pMine
+function VL.LaunchCopy pFolder, pMine, pTool
    local tExe, tErr, tCmd, tOut
    put the effective filename of me into tExe
    if tExe is empty then return "this program's own file is unknown"
@@ -687,7 +756,9 @@ function VL.LaunchCopy pFolder, pMine
       return empty
    end if
    put "start " & quote & quote & space & quote & VL.WinPath(tExe) & quote into tCmd
-   if pMine is empty then
+   if pTool is not empty then
+      put " tool " & quote & pTool & quote after tCmd
+   else if pMine is empty then
       put " -game " & quote & VL.WinPath(pFolder) & quote after tCmd
    else
       put " -mine " & quote & pMine & quote after tCmd
@@ -776,10 +847,12 @@ function VL.Play pFolder, pQuitOnClose
       put item -1 of pFolder into tVersion
       set the itemDelimiter to comma
       if sGames is empty then VL.Scan
-      put VL.IdOfKey(tG["base"]) into tAt
+      put VL.BaseFile(tG["base"]) into tAt
       if tAt is empty then return "the game it is made from is not here:" && tG["base"]
-      put sGames[tAt]["folder"] into pFolder
-      put sGames[tAt]["script"] into tG["script"]
+      set the itemDelimiter to "/"
+      put item 1 to -2 of tAt into pFolder
+      put item -1 of tAt into tG["script"]
+      set the itemDelimiter to comma
    end if
    if tG["script"] is empty then return "not a game folder (no game.txt):" && pFolder
    if tG["script"] contains "/" or tG["script"] contains "\" then return "game.txt: the script is a file beside it, without a folder"
@@ -909,6 +982,88 @@ command VL.Log pText
    catch tErr
    end try
 end VL.Log
+
+-------------------------------------------------------------------- the tools (as LIB_PUBLIC/itch/launcher.livecodescript opens them)
+
+-- this copy is for one tool: pWhat tool (pName: its file, one of the list) or comfy (pName: one of Comfy Games' games)
+command VL.StartTool pWhat, pName, pPort
+   local tWhy, tErr, tTool
+   put pName into tTool
+   if pWhat is "comfy" then put "LIB_COMFY/Player/ComfyGames.livecode" into tTool
+   VL.ScanTools
+   if sGames["tool:" & tTool]["tool"] is empty then
+      answer "Vibecode3D has no" && pWhat && quote & pName & quote & "." & return & "Start it by itself and choose from its list."
+      quit
+      exit VL.StartTool
+   end if
+   put the effective filename of me into gVibeKit["exe"]
+   put VL.Common() into gVibeKit["projects"]
+   put "Vibecode3D" into gVibeKit["name"]
+   put false into gVibeKit["bench"]
+   -- the program was built without the window behind "ask"
+   if there is not a stack "Ask Dialog" and there is a file (VL.Common() & "/ask_dialog.livecodescript") then
+      set the visible of stack (VL.Common() & "/ask_dialog.livecodescript") to true
+   end if
+   try
+      if tTool contains "ComfyGames" then
+         if pWhat is "tool" then put empty into pName
+         put VL.OpenComfy(pName) into tWhy
+      else
+         go stack (VL.Common() & "/" & tTool)
+         put the short name of stack (VL.Common() & "/" & tTool) into gVibeKit["window"]
+         show stack gVibeKit["window"]
+      end if
+   catch tErr
+      put "error:" && line 1 to 3 of tErr into tWhy
+   end try
+   if tWhy is not empty then
+      VL.Log "could not open" && pName & ":" && tWhy
+      answer "Vibecode3D could not open" && pName & ":" & return & tWhy
+      quit
+      exit VL.StartTool
+   end if
+   if pPort is not empty and there is a file VL.PortLib() then
+      start using stack VL.PortLib()
+      DevServer.Start pPort, gVibeKit["window"]
+   end if
+   send "VL.ToolWatch" to me in 4 seconds
+end VL.StartTool
+
+-- Comfy Games, or one of its games; its script read from the text file beside it
+function VL.OpenComfy pGame
+   local tFile, tText
+   put empty into gVibeKit["game"]
+   put VL.Common() & "/LIB_COMFY/Player/" into tFile
+   lock messages
+   go invisible stack (tFile & "ComfyGames.livecode")
+   unlock messages
+   put VL.ReadText(tFile & "comfy_games.livecodescript") into tText
+   if line 1 of tText begins with "script " then put empty into line 1 of tText
+   set the script of stack "ComfyGames" to tText
+   if the result is not empty then return "comfy_games.livecodescript does not compile:" && the result
+   if pGame is empty then
+      show stack "ComfyGames"
+   else
+      put value("CG.FileOf(" & quote & pGame & quote & ")", stack "ComfyGames") into gVibeKit["game"]
+      if gVibeKit["game"] is empty then return "it is not in Comfy Games' list."
+   end if
+   put "ComfyGames" into gVibeKit["window"]
+   if pGame is not empty then put "Play" && pGame into gVibeKit["window"]      -- its list closes itself
+   dispatch "CG.Start" to stack "ComfyGames"
+   return empty
+end VL.OpenComfy
+
+-- the program ends with the tool's last window, its AI port with it
+command VL.ToolWatch
+   local tStack
+   repeat for each line tStack in the openStacks
+      if tStack is not the short name of me and the visible of stack tStack then
+         send "VL.ToolWatch" to me in 500 milliseconds
+         exit VL.ToolWatch
+      end if
+   end repeat
+   VL.Quit
+end VL.ToolWatch
 
 -------------------------------------------------------------------- the AI port (LIB_MCP), as in LIB_DEV's Game Browser
 
