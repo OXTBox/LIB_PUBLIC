@@ -1,7 +1,18 @@
 VIBECODE3D SETUP: what changed, newest first
 The first "Version" line below is the version of this installer.
 
-Version 0.9.2   27 December 2026
+Version 0.9.3   not finished
+  - The AI port (LIB_MCP), top right in the Library: an AI on your computer can write a game, start it and read its errors.
+    Off until you turn it on.
+  - Your own games are in the list: the ones kept with "Save game as...", and whole ones you or an AI wrote. New filter: My games.
+  - The tools are in the list: Menu Screen Maker, BitEditor, Energy Editor, Face Studio and Comfy Games with its 35 games.
+    What you make with them is saved in Documents. New filter: Tools.
+  - Amazing Couple plays the mazes you change in BitEditor.
+  - Comfy Games: "Make a new one" works (it needs Python 3 on your computer).
+  - How to write a game is in the install, and the map editing lessons (E01 to E15, text files to read).
+  - 66 titles: uDead Hiding Test, a test of our own, is out.
+
+Version 0.9.2   27 December 2026   (a trial, never public)
   - The first installer: one program, for Windows 10 and 11, 64-bit. Start Menu, Desktop shortcut, Uninstall.
   - 67 titles, 15 of them new to the library: Bank Shot Bounce, Cone Probe 3D, Corridor Lab, Eagle Dive, Firefly Jar,
     Lantern and Ladders, Meadow Marsh, Nine Ball, the Sonnet Arcade and its five games, uDead Hiding Test.
