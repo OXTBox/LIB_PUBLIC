@@ -5,6 +5,10 @@ The user turned the AI port on in the Vibecode3D Library. You can make games her
 **Connect.** `http://127.0.0.1:PORT` (8771 unless the user changed it). Every request needs the header `X-Token:` with line 1 of
 `C:\LIB_MCP\devtoken_PORT.txt`. A game started while the port is on listens on PORT + 1, with its own token file. Bodies are UTF-8 text.
 
+- **From WSL, use `curl.exe`, not `curl`.** WSL's `127.0.0.1` is usually not Windows' own, so plain `curl` is refused. The token is at `/mnt/c/LIB_MCP/`.
+- **A game that was already open when the port was turned on cannot be reached:** PORT + 1 refuses, even if an old token file for it is there.
+  Ask the user to close it and start it again from the Library, or start it yourself with `VL.PlayNamed` (below).
+
 | Request | What it does |
 |---|---|
 | `GET /ping` | is it there |
