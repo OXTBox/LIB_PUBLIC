@@ -1,7 +1,11 @@
 VIBECODE3D SETUP: what changed, newest first
 The first "Version" line below is the version of this installer.
 
-Version 0.9.3   28 December 2026
+Version 0.9.4   28 December 2026
+  - Comfy Games is out: "Make a new one" failed for some kinds of game. It will get an installer of its own.
+    Installing over 0.9.3 takes it away; games you made with it stay in Documents.
+
+Version 0.9.3   28 December 2026   (a trial, never public)
   - The AI port (LIB_MCP), top right in the Library: an AI on your computer can write a game, start it and read its errors.
     Off until you turn it on.
   - Your own games are in the list: the ones kept with "Save game as...", and whole ones you or an AI wrote. New filter: My games.
