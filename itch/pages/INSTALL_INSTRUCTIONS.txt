@@ -17,7 +17,6 @@ Both have the same games and tools. You need only one of them.
 
 If Windows complains about unknown unsigned app, I leave trusting me up to you.
 (More info > Run anyway)
-I have two anti-virus running at all times, so this should be cleaner than your keyboard.
 
 Choose A Game
 Double Click to open the game, or pick it and hit Return.
