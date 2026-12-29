@@ -1,0 +1,28 @@
+Install instructions
+FROM THE ZIP
+Download "Vibecode3D-0.9.4.zip"
+Unzip
+Open Vibecode3D-0.9.4 folder
+Open Vibecode3D.exe
+
+FROM THE INSTALLER* EXE
+*The installer is for people who prefer to install apps.
+Download Vibecode3D-Setup-0.9.4.exe
+Open Vibecode3D-Setup-0.9.4.exe
+Install
+Start Menu > Type Vibecode
+Open Vibecode3D
+
+Both have the same games and tools. You need only one of them.
+
+If Windows complains about unknown unsigned app, I leave trusting me up to you.
+(More info > Run anyway)
+I have two anti-virus running at all times, so this should be cleaner than your keyboard.
+
+Choose A Game
+Double Click to open the game, or pick it and hit Return.
+Most games show their keys next to the list.
+Note each game has a Three Dot Menu ". . ." in the top right corner, for some options.
+Close the window and try another game when you're ready for more action.
+
+Have fun!
