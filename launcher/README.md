@@ -44,6 +44,9 @@ It never uses a path to the owner's PC, but the games' own data lookups still do
 
 ## Build (OXT-Beyond)
 
+First: the program is built from `Vibecode3D_Launcher.livecode`. After a change in `vibe_launcher.livecodescript`, put that script (without its first line)
+into the stack and save it; `xtalk_py/tools/own_apps_check.py library` shows a difference when it was forgotten.
+
 The stack's `cRevStandaloneSettings` are: name `Vibecode3D Library`, Windows only, inclusions
 searched. Open the stack so that you see it (a hidden stack makes a program without a window). In the message box:
 `revIDESetUnedited the long id of stack "Vibecode3D_Launcher"`, then
