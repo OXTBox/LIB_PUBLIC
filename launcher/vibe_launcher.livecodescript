@@ -563,6 +563,9 @@ command VL.BuildUI
       set the borderWidth of it to 0
       set the rect of it to kListW + 24, 140, kW - 16, kH - 40
    end if
+   -- locked, and its text can be selected and copied
+   set the traversalOn of field "Details" of me to true
+   set the autoHilite of field "Details" of me to true
    if there is not a field "Status" of me then
       create field "Status" in card 1 of me
       set the lockText of it to true
@@ -698,6 +701,19 @@ on mouseDoubleUp
    if the short name of the target is "Games" then VL.PlaySelected
 end mouseDoubleUp
 
+-- Control-C on selected text: the program copies nothing by itself (seen 29 Dec 2026: this message came, the clipboard stayed as it was)
+on copyKey
+   if the selectedText is empty then pass copyKey
+   set the clipboardData["text"] to the selectedText
+   VL.Say "Copied."
+end copyKey
+
+-- the list moves its own line on an arrow key while it has the focus: the title beside it, and what Return plays, go along
+on selectionChanged
+   if the short name of the target is not "Games" then pass selectionChanged
+   if the hilitedLine of field "Games" of me is a number then VL.Select the hilitedLine of field "Games" of me
+end selectionChanged
+
 on arrowKey pDir
    local tL
    if the selectedField is not empty then pass arrowKey
@@ -708,9 +724,31 @@ on arrowKey pDir
    if pDir is not "down" and pDir is not "up" then pass arrowKey
 end arrowKey
 
+-- Return and Enter play the chosen title. A field that has the focus (the list has it from the start, the text after a click in it)
+-- gets returnInField or enterInField instead of returnKey or enterKey, so all four are here (29 Dec 2026: only returnKey was).
 on returnKey
-   VL.PlaySelected
+   if not VL.KeyPlays() then pass returnKey
 end returnKey
+
+on enterKey
+   if not VL.KeyPlays() then pass enterKey
+end enterKey
+
+on returnInField
+   if not VL.KeyPlays() then pass returnInField
+end returnInField
+
+on enterInField
+   if not VL.KeyPlays() then pass enterInField
+end enterInField
+
+-- not in the port's number, nor on the port's page, where no title is chosen
+function VL.KeyPlays
+   if the short name of the target is "PortNumber" then return false
+   if there is not a button "Play" of me or not the visible of button "Play" of me then return false
+   VL.PlaySelected
+   return true
+end VL.KeyPlays
 
 on menuPick pItem
    if the short name of the target is not "Filter" then pass menuPick
