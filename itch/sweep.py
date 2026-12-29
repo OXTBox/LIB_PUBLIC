@@ -16,7 +16,7 @@ F = Path(a.folder); exe = next(F.glob("*.exe"))
 out = F.parent / ("sweep_%s_%s" % (exe.stem, a.mode)); out.mkdir(exist_ok=True)
 win = lambda p: re.sub(r"^/mnt/(\w)/", lambda m: m.group(1).upper() + ":/", str(p))
 if a.mode == "tool":
-    names = [l.split("\t")[1] for l in (F / "projects/LIB_DEV/livecode/browser_tools.txt").read_text().splitlines() if l and l[0] != "#"]
+    names = [l.split("\t")[1] for l in (F / "projects/LIB_DEV/livecode/browser_tools.txt").read_text().splitlines() if l and l[0] != "#" and (F / "projects" / l.split("\t")[1]).exists()]
 else:
     names = sorted(p.name[16:-15] for p in (F / "projects/LIB_GAMES/Vibecode3D_Games").glob("Vibecode3D_Play_*.livecodescript"))
 if a.only:
