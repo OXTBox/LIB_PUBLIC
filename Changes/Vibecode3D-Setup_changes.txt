@@ -7,6 +7,7 @@ Version 0.9.4   29 December 2026
   - The Library's log now says when the AI port goes on or off, and why it did not start. Audit shows it.
   - The AI port works with LM Studio: Copy for LM Studio on its page (needs Python 3 and a model that can use tools). The page and the note
     that you copy now say which AI can use the port: a plain chat cannot.
+  - After an update or a new install the AI port is off, also when it was on before.
   - A game's AI port takes its password file along when the game is closed.
   - Comfy Games is out: "Make a new one" failed for some kinds of game. It will get an installer of its own.
     Installing over 0.9.3 takes it away; games you made with it stay in Documents.
