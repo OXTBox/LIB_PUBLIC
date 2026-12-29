@@ -57,7 +57,10 @@ end closeStackRequest
 
 -- the setting stays: a port left on is on again next time
 command VL.Quit
-   if VL.PortOn() then DevServer.Stop
+   if VL.PortOn() then
+      DevServer.Stop
+      VL.Log "the AI port closed with its window"
+   end if
    quit
 end VL.Quit
 
@@ -983,6 +986,12 @@ command VL.Log pText
    end try
 end VL.Log
 
+function VL.OneLine pText
+   replace return with " / " in pText
+   if pText is empty then return "it said nothing"
+   return pText
+end VL.OneLine
+
 -------------------------------------------------------------------- the tools (as LIB_PUBLIC/itch/launcher.livecodescript opens them)
 
 -- this copy is for one tool: pWhat tool (pName: its file, one of the list) or comfy (pName: one of Comfy Games' games)
@@ -1025,6 +1034,7 @@ command VL.StartTool pWhat, pName, pPort
    if pPort is not empty and there is a file VL.PortLib() then
       start using stack VL.PortLib()
       DevServer.Start pPort, gVibeKit["window"]
+      VL.Log "the tool's AI port:" && VL.OneLine(the result)
    end if
    send "VL.ToolWatch" to me in 4 seconds
 end VL.StartTool
@@ -1132,17 +1142,21 @@ command VL.PortSwitch pOn
    local tSaid
    if pOn then
       if there is not a file VL.PortLib() then
+         VL.Log "the Library's AI port: not on, not found:" && VL.PortLib()
          VL.Say "Not found:" && VL.WinPath(VL.PortLib())
          exit VL.PortSwitch
       end if
       if "LIB_MCP" is not among the lines of the stacksInUse then start using stack VL.PortLib()
       DevServer.Start VL.Port(), the short name of me
       put the result into tSaid
+      -- why a port did not start is in the log: the line in the window cuts a long message off (28 Dec, the laptop)
+      VL.Log "the Library's AI port:" && VL.OneLine(tSaid)
       if VL.PortOn() then
          put "The AI port is on, number" && VL.Port() & ". This computer only." into tSaid
       end if
    else if VL.PortOn() then
       DevServer.Stop
+      VL.Log "the Library's AI port: off"
       put "The AI port is closed. A game already open keeps its own until you close it." into tSaid
    end if
    if VL.UseConfig() then Config.Set "ai_port_library", "on", VL.PortOn()
@@ -1176,7 +1190,7 @@ command VL.GamePort pPort
       if tLine begins with "Play " then
          start using stack VL.PortLib()
          DevServer.Start pPort, tLine
-         VL.Log "the game's AI port:" && the result
+         VL.Log "the game's AI port:" && VL.OneLine(the result)
          exit repeat
       end if
    end repeat
