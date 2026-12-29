@@ -2,7 +2,7 @@ VIBECODE3D SETUP: what changed, newest first
 The first "Version" line below is the version of this installer.
 
 Version 0.9.4   28 December 2026
-  - Comfy Games is out: "Make a new one" could not make a game on a second PC. It will get an installer of its own.
+  - Comfy Games is out: "Make a new one" failed for some kinds of game. It will get an installer of its own.
     Installing over 0.9.3 takes it away; games you made with it stay in Documents.
 
 Version 0.9.3   28 December 2026   (a trial, never public)
