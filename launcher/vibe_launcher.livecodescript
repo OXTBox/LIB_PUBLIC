@@ -533,7 +533,7 @@ command VL.BuildUI
    set the label of button "Verify" of me to "Verify Files"
    set the rect of button "Verify" of me to kListW + 288, 96, kListW + 408, 128
    -- the AI port: its button at the top right, and its page's own controls, in the place of the three above
-   repeat for each item tObj in "AIPort,PortSwitch,PortCopy,PortChange"
+   repeat for each item tObj in "AIPort,PortSwitch,PortCopy,PortLM,PortChange"
       if there is not a button tObj of me then
          create button tObj in card 1 of me
          set the style of it to "standard"
@@ -542,15 +542,17 @@ command VL.BuildUI
    set the rect of button "AIPort" of me to kW - 196, 12, kW - 16, 40
    set the rect of button "PortSwitch" of me to kListW + 24, 96, kListW + 144, 128
    set the label of button "PortCopy" of me to "Copy How to Connect"
-   set the rect of button "PortCopy" of me to kListW + 156, 96, kListW + 336, 128
+   set the rect of button "PortCopy" of me to kListW + 152, 96, kListW + 312, 128
+   set the label of button "PortLM" of me to "Copy for LM Studio"
+   set the rect of button "PortLM" of me to kListW + 320, 96, kListW + 470, 128
    set the label of button "PortChange" of me to "Set Number"
-   set the rect of button "PortChange" of me to kListW + 416, 96, kListW + 516, 128
+   set the rect of button "PortChange" of me to kListW + 536, 96, kListW + 626, 128
    if there is not a field "PortNumber" of me then
       create field "PortNumber" in card 1 of me
       set the backgroundColor of it to "28,31,42"
       set the textSize of it to 16
       set the autoTab of it to true
-      set the rect of it to kListW + 348, 98, kListW + 410, 126
+      set the rect of it to kListW + 478, 98, kListW + 532, 126
    end if
    VL.PortPage false
    if there is not a field "Details" of me then
@@ -680,6 +682,11 @@ on mouseUp
       case "PortCopy"
          set the clipboardData["text"] to VL.PortHowTo()
          VL.Say "Copied. Paste it to your AI."
+         break
+      case "PortLM"
+         set the clipboardData["text"] to VL.LMStudio()
+         put VL.LMStudioText() into field "Details" of me
+         VL.Say "Copied. Paste it into LM Studio's mcp.json: the steps are above."
          break
       case "PortChange"
          VL.PortSet word 1 of field "PortNumber" of me
@@ -1125,7 +1132,7 @@ command VL.PortPage pOn
    repeat for each item tObj in "Play,Folder,Verify"
       set the visible of button tObj of me to not pOn
    end repeat
-   repeat for each item tObj in "PortSwitch,PortCopy,PortChange"
+   repeat for each item tObj in "PortSwitch,PortCopy,PortLM,PortChange"
       set the visible of button tObj of me to pOn
    end repeat
    set the visible of field "PortNumber" of me to pOn
@@ -1205,19 +1212,48 @@ function VL.PortText
          "BEFORE YOU TURN IT ON" & return & \
          "A program that uses it can run any script with the same rights as you: read, change and delete files." && \
          "It answers this computer only, and only with the password in its token file (new each time). Turn it off when you are done." & return & return & \
-         "Copy How to Connect: paste that to your AI." & return & \
+         "WHICH AI CAN USE IT" & return & \
+         "One that can run commands on this computer, such as Claude Code: Copy How to Connect, and paste that to it." & return & \
+         "One in LM Studio: Copy for LM Studio, once. The steps then stand here." & return & \
+         "A plain chat cannot use it, however good the AI is: it can only write text." & return & return & \
          "A game started while the port is on listens on the next number up." & return & \
          "Left on, it is on again the next time you open Vibecode3D." & return & return & \
          "Games made by you or your AI are in" & return & VL.WinPath(VL.MineFolder())
 end VL.PortText
 
 function VL.PortHowTo
-   return "Vibecode3D is running on this computer and listens on http://127.0.0.1:" & VL.Port() & return & \
+   return "This is for an AI that can run commands on this computer. Do the work yourself; nothing here is broken." & return & \
+         "If you have tools called list_games and open_game, use those and skip the rest of this." & return & \
+         "If you cannot run commands, say so in one sentence and stop: give no steps to the user." & return & \
+         "Vibecode3D is running on this computer and listens on http://127.0.0.1:" & VL.Port() & return & \
          "Every request needs the header X-Token: line 1 of C:\LIB_MCP\devtoken_" & VL.Port() & ".txt" & return & \
          "A game started from it listens on" && VL.Port() + 1 && "(its own token file, the same way)." & return & \
          "Read this first:" && VL.WinPath(VL.Common() & "/LIB_PUBLIC/launcher/FOR_AI.md") & return & \
          "New games go in" && VL.WinPath(VL.MineFolder())
 end VL.PortHowTo
+
+-- the tools for LM Studio (LIB_MCP/python): their entry for its file mcp.json, without the braces around it
+function VL.LMStudio
+   local tFile
+   put VL.WinPath(VL.Common() & "/LIB_MCP/python/lib_mcp/vibecode3d_mcp.py") into tFile
+   replace "\" with "\\" in tFile
+   return quote & "vibecode3d" & quote & ": {" & return & \
+         "  " & quote & "command" & quote & ": " & quote & "py" & quote & "," & return & \
+         "  " & quote & "args" & quote & ": [" & quote & "-3" & quote & ", " & quote & tFile & quote & ", " & \
+         quote & "--port" & quote & ", " & quote & VL.Port() & quote & "]" & return & "}"
+end VL.LMStudio
+
+function VL.LMStudioText
+   return "FOR LM STUDIO: copied. You do this once." & return & return & \
+         "1. You need Python 3 (python.org), LM Studio 0.3.17 or newer, and a model that can use tools." & return & \
+         "2. In LM Studio: the Program tab in the right hand sidebar, Install > Edit mcp.json." & return & \
+         "3. Paste it between the two inner braces, after " & quote & "mcpServers" & quote & ": {   If something stands there already, put a comma between the two. Save." & return & \
+         "4. See that vibecode3d is switched on for your chat." & return & \
+         "5. Turn the AI port on here, and ask in the chat: Open Simple Test1   Nothing else needs to be pasted there." & return & return & \
+         "The tools list, open, close, copy and change games. They write only in your own games folder; a game that came with Vibecode3D is copied first." && \
+         "Each change must compile, and the script before it is kept beside it." & return & return & \
+         "If you change the port's number here, copy this again. Click AI port to go back."
+end VL.LMStudioText
 
 -- what an AI needs of the library: the titles, and play one by its name
 function VL.Titles

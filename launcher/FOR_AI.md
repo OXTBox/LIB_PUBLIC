@@ -17,7 +17,9 @@ The user turned the AI port on in the Vibecode3D Library. You can make games her
 | `POST /compile` | a whole script: "COMPILES OK", or the errors with their lines |
 | `GET /snap?file=C:/some/folder/look.png` | a picture of the window, written to that file |
 
-If your program speaks MCP: `LIB_MCP/python/lib_mcp/mcp_server.py` (Python 3) turns this port into tools; its first lines say how.
+**You need to be able to run commands, or to have tools.** In a plain chat you cannot use any of this: say so and stop.
+If your program speaks MCP (LM Studio does): `LIB_MCP/python/lib_mcp/vibecode3d_mcp.py` (Python 3) turns both ports into tools: list, open, close, read, copy, change and write
+games, errors, a picture. The Library's "Copy for LM Studio" gives its entry; `--setup` prints it.
 
 **Where things are.** "Common" is the folder two above this file's own (`...\vibeapps\common\Vibecode3D Common`).
 - Games that came with Vibecode3D: beside Common, a folder each. Read them, do not change them: an update or Verify Files expects them as they are,
