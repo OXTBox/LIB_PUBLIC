@@ -1166,7 +1166,10 @@ command VL.PortSwitch pOn
       VL.Log "the Library's AI port: off"
       put "The AI port is closed. A game already open keeps its own until you close it." into tSaid
    end if
-   if VL.UseConfig() then Config.Set "ai_port_library", "on", VL.PortOn()
+   if VL.UseConfig() then
+      Config.Set "ai_port_library", "on", VL.PortOn()
+      Config.Set "ai_port_library", "install", VL.InstallMark()
+   end if
    VL.PortShow
    if the visible of button "PortSwitch" of me then put VL.PortText() into field "Details" of me
    VL.Say tSaid
@@ -1186,8 +1189,25 @@ command VL.PortSet pPort
 end VL.PortSet
 
 command VL.PortStart
-   if VL.UseConfig() and Config.Get("ai_port_library", "on", false) is true then VL.PortSwitch true
+   if not VL.UseConfig() or Config.Get("ai_port_library", "on", false) is not true then exit VL.PortStart
+   if Config.Get("ai_port_library", "install", empty) is VL.InstallMark() then
+      VL.PortSwitch true
+      exit VL.PortStart
+   end if
+   -- the setting is in Documents and outlives an uninstall: a new install, or an update, starts with the port off (owner, 29 Dec 2026)
+   Config.Set "ai_port_library", "on", false
+   VL.Log "the Library's AI port: off, this is a new install or an update"
+   VL.Say "The AI port was on before this install. It is off now: AI port, Turn on."
 end VL.PortStart
+
+-- which install this is: the version and the minute, from the installer's install.txt; empty: not installed by it
+function VL.InstallMark
+   local tLine, tMark
+   repeat for each line tLine in VL.ReadText(VL.Root() & "/install.txt")
+      if word 1 of tLine is among the items of "version,installed" then put word 2 to -1 of tLine & space after tMark
+   end repeat
+   return word 1 to -1 of tMark
+end VL.InstallMark
 
 -- the copy that plays a game: its own port, for as long as its window is open
 command VL.GamePort pPort
@@ -1217,7 +1237,7 @@ function VL.PortText
          "One in LM Studio: Copy for LM Studio, once. The steps then stand here." & return & \
          "A plain chat cannot use it, however good the AI is: it can only write text." & return & return & \
          "A game started while the port is on listens on the next number up." & return & \
-         "Left on, it is on again the next time you open Vibecode3D." & return & return & \
+         "Left on, it is on again the next time you open Vibecode3D. After an update or a new install it is off." & return & return & \
          "Games made by you or your AI are in" & return & VL.WinPath(VL.MineFolder())
 end VL.PortText
 
