@@ -1,6 +1,27 @@
 VIBECODE3D: what changed, newest first
 The first "Version" line below is the version of this download.
 
+Version 0.9.4   29 December 2026
+The same number and the same files as our new installer, Vibecode3D-Setup 0.9.4. (There was no zip 0.9.2 or 0.9.3.)
+  One window for everything
+  - Vibecode3D.exe opens the Vibecode3D Library now, in the place of the Game Browser: 66 titles and five tools in one list, with their keys
+    beside it. Double-click a title, or pick it and press PLAY, Return or Enter. The menu above the list shows only games, tools or your own.
+  - Your own games are in the list: the ones kept with "Save game as...", and whole ones that you or an AI wrote.
+  - The games are in   vibeapps\common   now, a folder each, still as text files you can open and change.
+  Tools
+  - New: Audit. It collects facts about your computer (processor, graphics, memory, screen, folders, Python, AI port) and the program's logs in
+    one text file that you save. It sends nothing, and takes your user name and the computer's name out.
+  - Menu Screen Maker, BitEditor, Energy Editor and Face Studio save what you make in Documents.
+  - The sound editor has its sound maker.
+  AI port (off until you turn it on)
+  - It works with LM Studio, too: Copy for LM Studio on its page (needs Python 3 and a model that can use tools).
+  - Its page says which AI can use the port: a plain chat cannot. A new copy of Vibecode3D starts with the port off.
+  Games
+  - New in the list: Genetic Anomaly, Simple Test1. Amazing Couple plays the mazes you change in BitEditor.
+  Out
+  - Comfy Games and its games, but for Comfy Pong 1: "Make a new one" failed. It will get a download of its own. Games you made stay in Documents.
+  - Games List, Vector Map and Vector Grid.
+
 Version 0.9.1   25 December 2026
   Safer
   - The program opens only its own front window script. It no longer opens a script because it was renamed after it, nor a file dropped on it

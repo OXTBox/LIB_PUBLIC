@@ -2,6 +2,9 @@ VIBECODE3D SETUP: what changed, newest first
 The first "Version" line below is the version of this installer.
 
 Version 0.9.4   29 December 2026
+  - Return and Enter start the title you picked: right after the start, after a click in the list, and after a click in the text beside it.
+    The arrow keys in the list pick a title, too.
+  - The text beside the list can be selected and copied (Control-C).
   - A new tool, Audit: collects facts about your computer (processor, graphics, memory, screen, folders, Python, AI port) and the program's logs
     in one text file that you save. It sends nothing, and takes your user name and the computer's name out.
   - The Library's log now says when the AI port goes on or off, and why it did not start. Audit shows it.
