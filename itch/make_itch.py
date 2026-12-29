@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """make_itch.py: build the itch.io downloads (plan: ../ITCH_DOWNLOADS_PLAN.md).
 
-    python3 -I make_itch.py vibecode3d|raylib|energy|examples [--out FOLDER] [--ref BRANCH]
+    python3 -I make_itch.py raylib|energy|examples [--out FOLDER] [--ref BRANCH]
     python3 -I make_itch.py posted FILE.zip WHERE        after an upload: the registry says where that zip went, and its number is closed
+
+Vibecode3D itself is made by LIB_INSTALLER/make_setup.py since 0.9.4: the installer and the zip together, from the same files.
 
 The version is the first "Version" line of ../Changes/<Product>_changes.txt (which goes into the zip too). ../Changes/OUTBOUND.tsv has a line
 for every zip that went out or may go out (README.md there); a number that was posted is never built again.
@@ -24,7 +26,6 @@ RAYLIB_ZIP = P / BRIDGE / "dist/raylib-xtalk-0.2.1-win64.zip"
 CHANGES = HERE.parent / "Changes"
 REGISTRY = CHANGES / "OUTBOUND.tsv"
 EDITIONS = {
-    "vibecode3d": dict(name="Vibecode3D", bench="false"),
     "raylib": dict(name="raylib-xtalk-games", bench="true"),
     "energy": dict(name="Energy_Editor", bench="false", launcher="launcher_energy.livecodescript", credits="CREDITS_energy.txt",
                    keep={"LIB_EMITTERS": [""], "LIB_POWERBAR": [""], "LIB_DATA": ["livecode/", "LICENSE", "README.md"],

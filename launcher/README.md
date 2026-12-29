@@ -17,7 +17,7 @@ Vibecode3D install on V:, made in OXT-Beyond. Draft 1, Opus, 15 Nov 2026.
 | with no arguments | the library: every title in every library folder (`vibeapps\` beside the exe, then `libraryfolders.txt`), filtered by All, Games, Betas or Tools, with the game's header text and its app id, size and folder |
 | `"Vibecode3D Library.exe" -game <folder>` (or just `<folder>`) | that game in its own window; closing the window ends the program |
 
-- **Play** (or Enter, or a double-click) starts a second copy of the program with the game's
+- **Play** (or Return, Enter, or a double-click; the arrow keys choose in the list) starts a second copy of the program with the game's
   folder. That's one game per program, because the engine keeps its state in globals.
   Closing the library leaves games running.
 - **Your own games** (Documents\Vibecode3D\Data\Games): the ones kept with "Save game as..." and whole ones, marked (yours).
