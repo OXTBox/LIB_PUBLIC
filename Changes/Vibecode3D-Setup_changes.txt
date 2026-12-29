@@ -2,9 +2,12 @@ VIBECODE3D SETUP: what changed, newest first
 The first "Version" line below is the version of this installer.
 
 Version 0.9.4   29 December 2026
-  - A new tool, Audit: collects facts about your computer (processor, graphics, memory, screen, folders, AI port) and the program's logs
+  - A new tool, Audit: collects facts about your computer (processor, graphics, memory, screen, folders, Python, AI port) and the program's logs
     in one text file that you save. It sends nothing, and takes your user name and the computer's name out.
   - The Library's log now says when the AI port goes on or off, and why it did not start. Audit shows it.
+  - The AI port works with LM Studio: Copy for LM Studio on its page (needs Python 3 and a model that can use tools). The page and the note
+    that you copy now say which AI can use the port: a plain chat cannot.
+  - A game's AI port takes its password file along when the game is closed.
   - Comfy Games is out: "Make a new one" failed for some kinds of game. It will get an installer of its own.
     Installing over 0.9.3 takes it away; games you made with it stay in Documents.
 
