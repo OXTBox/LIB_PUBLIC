@@ -40,6 +40,10 @@ games, errors, a picture. The Library's "Copy for LM Studio" gives its entry; `-
    `Soft Landing/Vibecode3D_Play_SoftLanding.livecodescript` shows both.
 5. Changed it? Close the game (`/run` with `quit`) and start it again. One game at a time has the port.
 
+**The tools open the same way:** `VL.PlayNamed("Audit")`, and so on with BitEditor, Energy Editor, Face Studio, Menu Screen Maker. A tool listens on PORT + 1 too, but
+its stack has a name of its own, not `Play <Name>`: ask `/eval?in=server` for `the openStacks`. `/run?in=server` works as `/eval?in=server` does. Do not press a button
+that opens a file window (Collect in Audit does): it waits for a person. Audit's `README.md` in Common says how to save its report without one.
+
 **Errors** are in two files: `%LOCALAPPDATA%\Vibecode3D\logs\game_errors.txt` has those that stop a game (it then shows STOPPED in its window);
 `C:\LIB_MCP\livecode_errors.txt` has the others. On PORT + 1, `/eval?in=server` with `the uLastError of stack "Play <Name>"` gives the last one.
 
